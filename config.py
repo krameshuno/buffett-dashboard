@@ -30,7 +30,7 @@ VALUATION_FILE = PROCESSED_DIR / "valuation.csv"     # one row per company
 MARKET_FILE = PROCESSED_DIR / "market.csv"           # Buffett Indicator history (quarterly)
 MARKET_NOW_FILE = PROCESSED_DIR / "market_now.csv"   # today's market reading
 
-DASHBOARD_URL = os.environ.get("DASHBOARD_URL", "https://buffett-dashboard.streamlit.app")
+DASHBOARD_URL = os.environ.get("DASHBOARD_URL", "https://buffett-value-check.streamlit.app")
 
 # ---------------------------------------------------------------------------
 # Watchlist: ticker -> display name. Edit freely; the next run picks up new tickers.

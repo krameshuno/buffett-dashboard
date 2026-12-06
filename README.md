@@ -13,7 +13,7 @@ It answers in the context of the whole market's valuation, the **Buffett Indicat
 (market value of U.S. corporate equities / GDP): the more expensive the market, the bigger
 the discount the dashboard asks for before calling a price good.
 
-Live dashboard: https://buffett-dashboard.streamlit.app
+Live dashboard: https://buffett-value-check.streamlit.app
 
 > A rule-based reading of Buffett's published principles, built for learning. It is not
 > investment advice, and a verdict is not a recommendation to buy or sell.
