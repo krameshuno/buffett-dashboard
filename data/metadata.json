@@ -11,6 +11,10 @@
     "latest_period": "2026-12-06",
     "updated_at": "2026-12-06 22:04 UTC"
   },
+  "damodaran_ratings": {
+    "latest_period": "2026-12-06",
+    "updated_at": "2026-12-06 22:22 UTC"
+  },
   "damodaran_tickers": {
     "latest_period": "2026-12-06",
     "updated_at": "2026-12-06 22:04 UTC"
@@ -21,7 +25,7 @@
   },
   "fundamentals_tags": {
     "latest_period": "e16fc6d816f0",
-    "updated_at": "2026-12-06 22:00 UTC"
+    "updated_at": "2026-12-06 22:18 UTC"
   },
   "market": {
     "latest_period": "2026-12-03",
