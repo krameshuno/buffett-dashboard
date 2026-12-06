@@ -81,6 +81,11 @@ jobs:
         continue-on-error: true
         run: python collect_berkshire.py
 
+      - name: Collect Damodaran's valuation inputs (NYU Stern)
+        id: damodaran
+        continue-on-error: true
+        run: python collect_damodaran.py
+
       - name: Run the Buffett tests and valuation
         id: process
         continue-on-error: true
@@ -109,6 +114,7 @@ jobs:
             ${{ steps.prices.outcome == 'failure' && 'Nasdaq prices,' || '' }}
             ${{ steps.market.outcome == 'failure' && 'FRED market data,' || '' }}
             ${{ steps.berkshire.outcome == 'failure' && 'Berkshire 13F filings,' || '' }}
+            ${{ steps.damodaran.outcome == 'failure' && 'Damodaran inputs,' || '' }}
             ${{ steps.process.outcome == 'failure' && 'Buffett tests and valuation' || '' }}
           NOTIFY_TEST: ${{ inputs.test_email }}
         run: python notify.py alert

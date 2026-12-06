@@ -228,3 +228,28 @@ BERKSHIRE_HOLDINGS_FILE = PROCESSED_DIR / "berkshire_holdings.csv"   # every hol
 BERKSHIRE_CHANGES_FILE = PROCESSED_DIR / "berkshire_changes.csv"     # buys and sales, quarter by quarter
 BERKSHIRE_CURRENT_FILE = PROCESSED_DIR / "berkshire_current.csv"     # latest holdings with their history
 BERKSHIRE_NO_CHANGE_PCT = 0.5   # share-count changes smaller than this (%) count as no change
+
+# ---------------------------------------------------------------------------
+# Damodaran-style valuation (Aswath Damodaran, NYU Stern)
+# ---------------------------------------------------------------------------
+DAMODARAN_HOME_URL = "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm"   # monthly implied ERP
+DAMODARAN_DATA_URL = "https://pages.stern.nyu.edu/~adamodar/pc/datasets/{name}"
+DAMODARAN_RATINGS_URL = "https://pages.stern.nyu.edu/~adamodar/pc/ratings.xls"
+# His datasets, by the figure the model takes from each (US files, updated every January).
+DAMODARAN_FILES = {
+    "betas": ["betas.xls", "betas.xlsx"],        # unlevered beta corrected for cash, by industry
+    "margin": ["margin.xls", "margin.xlsx"],     # pre-tax operating margin by industry
+    "capex": ["capex.xls", "capex.xlsx"],        # sales / invested capital by industry
+    "wacc": ["wacc.xls", "wacc.xlsx"],           # cost of capital by industry (for comparison)
+    "indname": ["indname.xlsx", "indname.xls"],  # company -> industry
+}
+DAMODARAN_ERP_RAW_FILE = RAW_DIR / "damodaran_erp.csv"
+DAMODARAN_INDUSTRY_FILE = RAW_DIR / "damodaran_industries.csv"
+DAMODARAN_TICKERS_FILE = RAW_DIR / "damodaran_tickers.csv"
+DAMODARAN_RATINGS_FILE = RAW_DIR / "damodaran_ratings.csv"
+DAMODARAN_REFRESH_DAYS = 30            # industry files change once a year; re-check monthly
+DEFAULT_ERP = 4.62                     # his implied ERP on December 1, 2026, used if his page is unreachable
+MARGINAL_TAX = 25.0                    # % US federal plus state, the rate taxes converge to by year 10
+MATURE_DEBT_SPREAD = 1.0               # % over the risk-free rate for a mature firm's debt (about an A rating)
+MATURE_DEBT_WEIGHT = 0.2               # debt share of capital for a mature firm
+SIMULATIONS = 1000
