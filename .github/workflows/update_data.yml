@@ -68,6 +68,11 @@ jobs:
         continue-on-error: true
         run: python collect_market.py
 
+      - name: Collect Berkshire Hathaway's holdings (SEC 13F filings)
+        id: berkshire
+        continue-on-error: true
+        run: python collect_berkshire.py
+
       - name: Run the Buffett tests and valuation
         id: process
         continue-on-error: true
@@ -95,6 +100,7 @@ jobs:
             ${{ steps.fundamentals.outcome == 'failure' && 'SEC financial statements,' || '' }}
             ${{ steps.prices.outcome == 'failure' && 'Nasdaq prices,' || '' }}
             ${{ steps.market.outcome == 'failure' && 'FRED market data,' || '' }}
+            ${{ steps.berkshire.outcome == 'failure' && 'Berkshire 13F filings,' || '' }}
             ${{ steps.process.outcome == 'failure' && 'Buffett tests and valuation' || '' }}
         run: python notify.py alert
 
@@ -112,5 +118,6 @@ jobs:
       - name: Mark the run failed if any step failed
         if: >-
           steps.fundamentals.outcome == 'failure' || steps.prices.outcome == 'failure' ||
-          steps.market.outcome == 'failure' || steps.process.outcome == 'failure'
+          steps.market.outcome == 'failure' || steps.berkshire.outcome == 'failure' ||
+          steps.process.outcome == 'failure'
         run: exit 1

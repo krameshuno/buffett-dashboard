@@ -296,6 +296,8 @@ def main() -> int:
         print(f"Buffett Indicator {now['buffett_pct'].iloc[0]:.0f}% ({now['band'].iloc[0]}), "
               f"margin of safety required {now['margin_of_safety'].iloc[0]:.0f}%")
 
+    import berkshire
+    berkshire.main()                                  # Berkshire's 13F portfolio
     import buffett                                    # tests and valuation use annual.csv
     return buffett.main()
 

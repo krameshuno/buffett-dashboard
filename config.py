@@ -213,3 +213,18 @@ BUFFETT_BANDS = [
     (115, "Modestly overvalued", 30),
     (float("inf"), "Significantly overvalued", 35),
 ]
+
+# ---------------------------------------------------------------------------
+# Berkshire Hathaway's portfolio (quarterly 13F filings)
+# ---------------------------------------------------------------------------
+BERKSHIRE_CIK = 1067983
+BERKSHIRE_FIRST_PERIOD = "2013-06-30"      # 13F filings are machine-readable XML from mid-2013
+SEC_SUBMISSIONS_PAGE_URL = "https://data.sec.gov/submissions/{name}"
+SEC_ARCHIVE_URL = "https://www.sec.gov/Archives/edgar/data/{cik}/{accn}/"
+OPENFIGI_URL = "https://api.openfigi.com/v3/mapping"     # free CUSIP -> ticker lookup
+BERKSHIRE_RAW_FILE = RAW_DIR / "berkshire_13f.csv"
+CUSIP_TICKERS_FILE = RAW_DIR / "cusip_tickers.csv"
+BERKSHIRE_HOLDINGS_FILE = PROCESSED_DIR / "berkshire_holdings.csv"   # every holding, every quarter
+BERKSHIRE_CHANGES_FILE = PROCESSED_DIR / "berkshire_changes.csv"     # buys and sales, quarter by quarter
+BERKSHIRE_CURRENT_FILE = PROCESSED_DIR / "berkshire_current.csv"     # latest holdings with their history
+BERKSHIRE_NO_CHANGE_PCT = 0.5   # share-count changes smaller than this (%) count as no change
