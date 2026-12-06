@@ -1974,7 +1974,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2023-09-30,2023Q3,150870103,CE,Celanese Corp,5.35854e+06,0,-100,Sold out,1,-6.20518e+08
 2023-09-30,2023Q3,16119P108,CHTR,Charter Communications Inc. (Class A),3.82894e+06,3.82894e+06,0,No change,1,0
 2023-09-30,2023Q3,166764100,CVX,Chevron,1.2312e+08,1.10248e+08,-10.4548,Trimmed,1,-2.17049e+09
-2023-09-30,2023Q3,H1467J104,,Chubb Limited,0,8.14353e+06,,New position,1,1.69532e+09
+2023-09-30,2023Q3,H1467J104,CB,Chubb,0,8.14353e+06,,New position,1,1.69532e+09
 2023-09-30,2023Q3,172967424,C,Citigroup Inc,5.52448e+07,5.52448e+07,0,No change,1,0
 2023-09-30,2023Q3,191216100,KO,Coca-Cola,4e+08,4e+08,0,No change,1,0
 2023-09-30,2023Q3,23918K108,DVA,Davita Inc.,3.60956e+07,3.60956e+07,0,No change,1,0
@@ -2027,7 +2027,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2023-12-31,2023Q4,14040H105,COF,Capital One Financial Corp,1.2471e+07,1.2471e+07,0,No change,1,0
 2023-12-31,2023Q4,16119P108,CHTR,Charter Communications Inc. (Class A),3.82894e+06,3.82894e+06,0,No change,1,0
 2023-12-31,2023Q4,166764100,CVX,Chevron,1.10248e+08,1.26093e+08,14.3721,Added,1,2.36345e+09
-2023-12-31,2023Q4,H1467J104,,Chubb Limited,8.14353e+06,2.01e+07,146.822,Added,1,2.70216e+09
+2023-12-31,2023Q4,H1467J104,CB,Chubb,8.14353e+06,2.01e+07,146.822,Added,1,2.70216e+09
 2023-12-31,2023Q4,172967424,C,Citigroup Inc,5.52448e+07,5.52448e+07,0,No change,1,0
 2023-12-31,2023Q4,191216100,KO,Coca-Cola,4e+08,4e+08,0,No change,1,0
 2023-12-31,2023Q4,23918K108,DVA,Davita Inc.,3.60956e+07,3.60956e+07,0,No change,1,0
@@ -2073,7 +2073,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2024-03-31,2024Q1,14040H105,COF,Capital One Financial Corp,1.2471e+07,1.2471e+07,0,No change,1,0
 2024-03-31,2024Q1,16119P108,CHTR,Charter Communications Inc. (Class A),3.82894e+06,3.82894e+06,0,No change,1,0
 2024-03-31,2024Q1,166764100,CVX,Chevron,1.26093e+08,1.2298e+08,-2.46881,Trimmed,1,-4.91046e+08
-2024-03-31,2024Q1,H1467J104,,Chubb Limited,2.01e+07,2.59238e+07,28.9741,Added,1,1.50912e+09
+2024-03-31,2024Q1,H1467J104,CB,Chubb,2.01e+07,2.59238e+07,28.9741,Added,1,1.50912e+09
 2024-03-31,2024Q1,172967424,C,Citigroup Inc,5.52448e+07,5.52448e+07,0,No change,1,0
 2024-03-31,2024Q1,191216100,KO,Coca-Cola,4e+08,4e+08,0,No change,1,0
 2024-03-31,2024Q1,23918K108,DVA,Davita Inc.,3.60956e+07,3.60956e+07,0,No change,1,0
@@ -2115,7 +2115,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2024-06-30,2024Q2,14040H105,COF,Capital One Financial Corp,1.2471e+07,9.81905e+06,-21.2649,Trimmed,1,-3.67163e+08
 2024-06-30,2024Q2,16119P108,CHTR,Charter Communications Inc. (Class A),3.82894e+06,3.82894e+06,0,No change,1,0
 2024-06-30,2024Q2,166764100,CVX,Chevron,1.2298e+08,1.18611e+08,-3.55261,Trimmed,1,-6.83398e+08
-2024-06-30,2024Q2,H1467J104,,Chubb Limited,2.59238e+07,2.70338e+07,4.28178,Added,1,2.83139e+08
+2024-06-30,2024Q2,H1467J104,CB,Chubb,2.59238e+07,2.70338e+07,4.28178,Added,1,2.83139e+08
 2024-06-30,2024Q2,172967424,C,Citigroup Inc,5.52448e+07,5.52448e+07,0,No change,1,0
 2024-06-30,2024Q2,191216100,KO,Coca-Cola,4e+08,4e+08,0,No change,1,0
 2024-06-30,2024Q2,23918K108,DVA,Davita Inc.,3.60956e+07,3.60956e+07,0,No change,1,0
@@ -2158,7 +2158,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2024-09-30,2024Q3,14040H105,COF,Capital One Financial Corp,9.81905e+06,9.1e+06,-7.32301,Trimmed,1,-1.07663e+08
 2024-09-30,2024Q3,16119P108,CHTR,Charter Communications Inc. (Class A),3.82894e+06,2.82188e+06,-26.3013,Trimmed,1,-3.26368e+08
 2024-09-30,2024Q3,166764100,CVX,Chevron,1.18611e+08,1.18611e+08,0,No change,1,0
-2024-09-30,2024Q3,H1467J104,,Chubb Limited,2.70338e+07,2.70338e+07,0,No change,1,0
+2024-09-30,2024Q3,H1467J104,CB,Chubb,2.70338e+07,2.70338e+07,0,No change,1,0
 2024-09-30,2024Q3,172967424,C,Citigroup Inc,5.52448e+07,5.52448e+07,0,No change,1,0
 2024-09-30,2024Q3,191216100,KO,Coca-Cola,4e+08,4e+08,0,No change,1,0
 2024-09-30,2024Q3,23918K108,DVA,Davita Inc.,3.60956e+07,3.60956e+07,0,No change,1,0
@@ -2202,7 +2202,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2024-12-31,2024Q4,14040H105,COF,Capital One Financial Corp,9.1e+06,7.45e+06,-18.1319,Trimmed,1,-2.94227e+08
 2024-12-31,2024Q4,16119P108,CHTR,Charter Communications Inc. (Class A),2.82188e+06,1.99176e+06,-29.4173,Trimmed,1,-2.8454e+08
 2024-12-31,2024Q4,166764100,CVX,Chevron,1.18611e+08,1.18611e+08,0,No change,1,0
-2024-12-31,2024Q4,H1467J104,,Chubb Limited,2.70338e+07,2.70338e+07,0,No change,1,0
+2024-12-31,2024Q4,H1467J104,CB,Chubb,2.70338e+07,2.70338e+07,0,No change,1,0
 2024-12-31,2024Q4,172967424,C,Citigroup Inc,5.52448e+07,1.46395e+07,-73.5007,Trimmed,1,-2.85819e+09
 2024-12-31,2024Q4,191216100,KO,Coca-Cola,4e+08,4e+08,0,No change,1,0
 2024-12-31,2024Q4,21036P108,STZ,Constellation Brands Inc. (Class A),0,5.62432e+06,,New position,1,1.24298e+09
@@ -2243,7 +2243,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2025-03-31,2025Q1,14040H105,COF,Capital One Financial Corp,7.45e+06,7.15e+06,-4.02685,Trimmed,1,-5.37902e+07
 2025-03-31,2025Q1,16119P108,CHTR,Charter Communications Inc. (Class A),1.99176e+06,1.98426e+06,-0.376551,No change,1,-2.76397e+06
 2025-03-31,2025Q1,166764100,CVX,Chevron,1.18611e+08,1.18611e+08,0,No change,1,0
-2025-03-31,2025Q1,H1467J104,,Chubb Limited,2.70338e+07,2.70338e+07,0,No change,1,0
+2025-03-31,2025Q1,H1467J104,CB,Chubb,2.70338e+07,2.70338e+07,0,No change,1,0
 2025-03-31,2025Q1,172967424,C,Citigroup Inc,1.46395e+07,0,-100,Sold out,1,-1.03047e+09
 2025-03-31,2025Q1,191216100,KO,Coca-Cola,4e+08,4e+08,0,No change,1,0
 2025-03-31,2025Q1,21036P108,STZ,Constellation Brands Inc. (Class A),5.62432e+06,1.2009e+07,113.519,Added,1,1.17172e+09
@@ -2285,7 +2285,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2025-06-30,2025Q2,14040H105,COF,Capital One Financial Corp,7.15e+06,7.15e+06,0,No change,1,0
 2025-06-30,2025Q2,16119P108,CHTR,Charter Communications Inc. (Class A),1.98426e+06,1.06088e+06,-46.5352,Trimmed,1,-3.77488e+08
 2025-06-30,2025Q2,166764100,CVX,Chevron,1.18611e+08,1.22065e+08,2.91204,Added,1,4.94579e+08
-2025-06-30,2025Q2,H1467J104,,Chubb Limited,2.70338e+07,2.70338e+07,0,No change,1,0
+2025-06-30,2025Q2,H1467J104,CB,Chubb,2.70338e+07,2.70338e+07,0,No change,1,0
 2025-06-30,2025Q2,191216100,KO,Coca-Cola,4e+08,4e+08,0,No change,1,0
 2025-06-30,2025Q2,21036P108,STZ,Constellation Brands Inc. (Class A),1.2009e+07,1.34e+07,11.583,Added,1,2.26288e+08
 2025-06-30,2025Q2,23918K108,DVA,Davita Inc.,3.51425e+07,3.37965e+07,-3.83012,Trimmed,1,-1.91738e+08
@@ -2328,7 +2328,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2025-09-30,2025Q3,14040H105,COF,Capital One Financial Corp,7.15e+06,7.15e+06,0,No change,1,0
 2025-09-30,2025Q3,16119P108,CHTR,Charter Communications Inc. (Class A),1.06088e+06,1.06088e+06,0,No change,1,0
 2025-09-30,2025Q3,166764100,CVX,Chevron,1.22065e+08,1.22065e+08,0,No change,1,0
-2025-09-30,2025Q3,H1467J104,,Chubb Limited,2.70338e+07,3.13329e+07,15.9027,Added,1,1.21342e+09
+2025-09-30,2025Q3,H1467J104,CB,Chubb,2.70338e+07,3.13329e+07,15.9027,Added,1,1.21342e+09
 2025-09-30,2025Q3,191216100,KO,Coca-Cola,4e+08,4e+08,0,No change,1,0
 2025-09-30,2025Q3,21036P108,STZ,Constellation Brands Inc. (Class A),1.34e+07,1.34e+07,0,No change,1,0
 2025-09-30,2025Q3,23918K108,DVA,Davita Inc.,3.37965e+07,3.21606e+07,-4.84044,Trimmed,1,-2.17362e+08
@@ -2370,7 +2370,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2025-12-31,2025Q4,14040H105,COF,Capital One Financial Corp,7.15e+06,7.15e+06,0,No change,1,0
 2025-12-31,2025Q4,16119P108,CHTR,Charter Communications Inc. (Class A),1.06088e+06,1.06088e+06,0,No change,1,0
 2025-12-31,2025Q4,166764100,CVX,Chevron,1.22065e+08,1.30156e+08,6.62844,Added,1,1.23315e+09
-2025-12-31,2025Q4,H1467J104,,Chubb Limited,3.13329e+07,3.42492e+07,9.30747,Added,1,9.10239e+08
+2025-12-31,2025Q4,H1467J104,CB,Chubb,3.13329e+07,3.42492e+07,9.30747,Added,1,9.10239e+08
 2025-12-31,2025Q4,191216100,KO,Coca-Cola,4e+08,4e+08,0,No change,1,0
 2025-12-31,2025Q4,21036P108,STZ,Constellation Brands Inc. (Class A),1.34e+07,1.3e+07,-2.98507,Trimmed,1,-5.5184e+07
 2025-12-31,2025Q4,23918K108,DVA,Davita Inc.,3.21606e+07,3.17591e+07,-1.24842,Trimmed,1,-4.56144e+07
@@ -2416,7 +2416,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2026-03-31,2026Q1,14040H105,COF,Capital One Financial Corp,7.15e+06,7.15e+06,0,No change,1,0
 2026-03-31,2026Q1,16119P108,CHTR,Charter Communications Inc. (Class A),1.06088e+06,0,-100,Sold out,1,-2.21459e+08
 2026-03-31,2026Q1,166764100,CVX,Chevron,1.30156e+08,8.43759e+07,-35.1733,Trimmed,1,-9.47192e+09
-2026-03-31,2026Q1,H1467J104,,Chubb Limited,3.42492e+07,3.42492e+07,0,No change,1,0
+2026-03-31,2026Q1,H1467J104,CB,Chubb,3.42492e+07,3.42492e+07,0,No change,1,0
 2026-03-31,2026Q1,191216100,KO,Coca-Cola,4e+08,4e+08,0,No change,1,0
 2026-03-31,2026Q1,21036P108,STZ,Constellation Brands Inc. (Class A),1.3e+07,632890,-95.1316,Trimmed,1,-1.85507e+09
 2026-03-31,2026Q1,23918K108,DVA,Davita Inc.,3.17591e+07,3.01006e+07,-5.22213,Trimmed,1,-2.54895e+08
@@ -2456,7 +2456,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2026-06-30,2026Q2,060505104,BAC,Bank of America,5.13624e+08,4.83394e+08,-5.88563,Trimmed,1,-1.72251e+09
 2026-06-30,2026Q2,14040H105,COF,Capital One Financial Corp,7.15e+06,3e+06,-58.042,Trimmed,1,-8.32573e+08
 2026-06-30,2026Q2,166764100,CVX,Chevron,8.43759e+07,8.43759e+07,0,No change,1,0
-2026-06-30,2026Q2,H1467J104,,Chubb Limited,3.42492e+07,3.42492e+07,0,No change,1,0
+2026-06-30,2026Q2,H1467J104,CB,Chubb,3.42492e+07,3.42492e+07,0,No change,1,0
 2026-06-30,2026Q2,191216100,KO,Coca-Cola,4e+08,4e+08,0,No change,1,0
 2026-06-30,2026Q2,21036P108,STZ,Constellation Brands Inc. (Class A),632890,0,-100,Sold out,1,-9.49335e+07
 2026-06-30,2026Q2,23918K108,DVA,Davita Inc.,3.01006e+07,2.88802e+07,-4.0544,Trimmed,1,-2.71515e+08
@@ -2487,7 +2487,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2026-09-30,2026Q3,T19377109,,Bending Spoons Spa,0,2.06897e+07,,New position,1,6.89379e+08
 2026-09-30,2026Q3,14040H105,COF,Capital One Financial Corp,3e+06,1.15e+06,-61.6667,Trimmed,1,-3.57179e+08
 2026-09-30,2026Q3,166764100,CVX,Chevron,8.43759e+07,8.43759e+07,0,No change,1,0
-2026-09-30,2026Q3,H1467J104,,Chubb Limited,3.42492e+07,3.42492e+07,0,No change,1,0
+2026-09-30,2026Q3,H1467J104,CB,Chubb,3.42492e+07,3.42492e+07,0,No change,1,0
 2026-09-30,2026Q3,191216100,KO,Coca-Cola,4e+08,4e+08,0,No change,1,0
 2026-09-30,2026Q3,23918K108,DVA,Davita Inc.,2.88802e+07,2.86972e+07,-0.633652,Trimmed,1,-3.20104e+07
 2026-09-30,2026Q3,247361702,DAL,Delta Air Lines Inc.,5.732e+07,6.445e+07,12.4389,Added,1,5.9507e+08
