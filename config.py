@@ -185,6 +185,7 @@ BOOK_GROWTH_MIN = 6.0          # % a year, book value per share
 QUALITY_STRONG = 75            # % of applicable tests passed
 QUALITY_MIXED = 50
 MIN_TESTS = 6                  # fewer applicable tests than this: "Not enough data"
+FIN_MIN_TESTS = 4              # banks and insurers have fewer tests
 
 # ---------------------------------------------------------------------------
 # Valuation

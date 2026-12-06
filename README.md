@@ -20,7 +20,7 @@ Live dashboard: https://buffett-value-check.streamlit.app
 
 ## Search any company
 
-The sidebar's search box lists every ticker that files with the SEC (about 10,000). The
+The search box at the top of the page lists every ticker that files with the SEC (about 10,000). The
 34 watchlist companies come first and update every weekday from the stored data. Pick any
 other company and the dashboard reads its 10-K figures from the SEC and its prices from
 Nasdaq on the spot (a few seconds), then runs exactly the same tests and valuation

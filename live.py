@@ -30,7 +30,8 @@ def _get_json(url: str) -> dict:
     for attempt in range(2):
         r = requests.get(url, headers=sec.headers(), timeout=30)
         if r.status_code == 404:
-            raise NotCovered("The SEC has no machine-readable financial statements for this company.")
+            raise NotCovered("the SEC has no 10-K financial statements for it. Funds, ETFs, and many "
+                             "foreign companies file other reports, which the Buffett tests cannot use.")
         if r.status_code in (429, 500, 502, 503, 504) and attempt == 0:
             time.sleep(1.5)
             continue

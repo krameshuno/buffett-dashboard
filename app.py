@@ -115,17 +115,16 @@ search_labels = dict(labels)
 search_labels.update({r.ticker: f"{r.ticker} · {r.name.title() if r.name.isupper() else r.name}"
                       for r in tick_list.itertuples() if r.ticker not in labels})
 
+default = order.index("KO") if "KO" in order else 0
+ticker = st.selectbox("Search any company by ticker or name", order + others, index=default,
+                      format_func=lambda t: search_labels.get(t, t),
+                      help="Every company that files with the SEC. The watchlist (listed first) updates every "
+                           "weekday; any other company is analyzed live from its 10-K filings and Nasdaq prices "
+                           "when you pick it, which takes a few seconds.")
+st.caption(f"Type a ticker or company name: {len(order)} watchlist companies first, then {len(others):,} more "
+           "that file with the SEC. Add a company to the daily watchlist (and its email alerts) in `config.py`.")
+
 with st.sidebar:
-    st.header("Company")
-    default = order.index("KO") if "KO" in order else 0
-    ticker = st.selectbox("Search any company by ticker or name", order + others, index=default,
-                          format_func=lambda t: search_labels.get(t, t),
-                          help="Every company that files with the SEC. The watchlist (listed first) updates "
-                               "every weekday; any other company is analyzed live from its 10-K filings and "
-                               "Nasdaq prices when you pick it, which takes a few seconds.")
-    st.caption(f"{len(order)} watchlist companies first, then {len(others):,} more. Add a company to the "
-               "daily watchlist (and its email alerts) in `config.py`.")
-    st.divider()
     st.subheader("Data status")
     for key, label in (("prices", "Prices"), ("fundamentals", "10-K figures checked"), ("market", "Market data")):
         if key in meta:
@@ -222,7 +221,8 @@ with tabs[0]:
                 help="Intrinsic value minus the margin of safety. The margin grows when the whole market "
                      "is expensive (see the Market tab).")
     t[3].metric("Buffett tests passed", f"{int(v['quality_passed'])} of {int(v['quality_total'])}",
-                delta=f"{v['quality_grade']} business", delta_arrow="off",
+                delta=(f"{v['quality_grade']} business" if v["quality_grade"] in ("Strong", "Mixed", "Weak")
+                       else v["quality_grade"]), delta_arrow="off",
                 delta_color="blue" if v["quality_grade"] == "Strong" else "orange" if v["quality_grade"] == "Weak" else "gray")
     t[4].metric("Price / earnings", f"{v['pe_now']:.1f}" if pd.notna(v["pe_now"]) else "n/a",
                 delta=f"10-year median {v['pe_median']:.1f}" if pd.notna(v["pe_median"]) else None,

@@ -211,10 +211,10 @@ def checks_for(ticker: str, d: pd.DataFrame, kind: str) -> list[Check]:
     return out
 
 
-def quality(checks: list[Check]) -> tuple[int, int, str]:
+def quality(checks: list[Check], min_tests: int | None = None) -> tuple[int, int, str]:
     applicable = [c for c in checks if c.passed is not None]
     passed = sum(c.passed for c in applicable)
-    if len(applicable) < config.MIN_TESTS:
+    if len(applicable) < (min_tests or config.MIN_TESTS):
         return passed, len(applicable), "Not enough data"
     pct = 100 * passed / len(applicable)
     grade = "Strong" if pct >= config.QUALITY_STRONG else "Mixed" if pct >= config.QUALITY_MIXED else "Weak"
@@ -379,7 +379,8 @@ def assess(ticker: str, name: str, kind: str, sector: str, d: pd.DataFrame, pric
     """Tests, valuation, and verdict for one company (d: its annual rows, oldest first)."""
     mos, band, treasury = market_terms(market_now)
     checks = checks_for(ticker, d, kind)
-    passed, total, grade = quality(checks)
+    fin = kind in ("bank", "insurer")
+    passed, total, grade = quality(checks, config.FIN_MIN_TESTS if fin else config.MIN_TESTS)
     v = value_company(d, kind, price, mos, treasury)
     text, tone = verdict(grade, v["valuation_grade"])
     notes = []
