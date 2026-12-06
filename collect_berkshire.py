@@ -185,7 +185,7 @@ def main() -> int:
     # Tickers for any security ID not mapped yet.
     if raw is not None and not raw.empty:
         mapping = read_csv_or_none(config.CUSIP_TICKERS_FILE, dtype={"cusip": str})
-        known = {} if mapping is None else dict(zip(mapping["cusip"], mapping["ticker"]))
+        known = {} if mapping is None else dict(zip(mapping["cusip"], mapping["ticker"].fillna("")))
         latest_names = raw.sort_values("period").groupby("cusip")["issuer"].last().to_dict()
         # Look up new securities, and try again for recent holdings still without a ticker.
         cutoff = sorted(raw["period"].unique())[-8:][0]          # the last eight quarters
