@@ -1,7 +1,11 @@
 {
   "fundamentals": {
     "latest_period": "2026-12-06",
-    "updated_at": "2026-12-06 16:41 UTC"
+    "updated_at": "2026-12-06 16:46 UTC"
+  },
+  "fundamentals_tags": {
+    "latest_period": "e16fc6d816f0",
+    "updated_at": "2026-12-06 16:46 UTC"
   },
   "market": {
     "latest_period": "2026-12-03",
@@ -9,6 +13,6 @@
   },
   "prices": {
     "latest_period": "2026-12-04",
-    "updated_at": "2026-12-06 16:43 UTC"
+    "updated_at": "2026-12-06 16:49 UTC"
   }
 }
