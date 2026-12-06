@@ -1,11 +1,15 @@
 {
+  "berkshire": {
+    "latest_period": "2026-09-30",
+    "updated_at": "2026-12-06 20:26 UTC"
+  },
   "fundamentals": {
     "latest_period": "2026-12-06",
     "updated_at": "2026-12-06 16:46 UTC"
   },
   "fundamentals_tags": {
     "latest_period": "e16fc6d816f0",
-    "updated_at": "2026-12-06 20:13 UTC"
+    "updated_at": "2026-12-06 20:21 UTC"
   },
   "market": {
     "latest_period": "2026-12-03",
