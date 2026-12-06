@@ -5,6 +5,8 @@ history: when it was first held, how long, and when and by how much it was trimm
 
 from __future__ import annotations
 
+import re
+
 import numpy as np
 import pandas as pd
 
@@ -12,6 +14,7 @@ import config
 from pipeline_utils import read_csv_or_none, write_csv_if_changed
 
 SPLITS = [2, 3, 4, 5, 7, 8, 10, 15, 20]
+ALIASES = {"GOOG": "GOOGL"}           # other share classes of watchlist companies
 COMMON = {"COM", "COMMON", "COMMON STOCK", "COM NEW", "SHS", "ORD", "ORD SHS", "COM STK", "COMMON SHS"}
 
 
@@ -19,19 +22,34 @@ def quarter(period: str) -> str:
     return str(pd.Period(period, freq="Q"))
 
 
-def display_name(issuer: str, cls: str) -> str:
-    small = {"Of", "And", "The", "De", "Del"}
+def tidy(name: str) -> str:
+    """'BANK OF AMERICA CORP /DE/' -> 'Bank of America Corp'; mixed-case names are kept."""
+    name = re.sub(r"\s*/[A-Z]{2,3}/?\s*$", "", str(name)).replace(",", "").strip()
+    if name != name.upper():
+        return name
+    small = {"Of", "And", "The", "De", "Del", "For"}
     words = []
-    for w in issuer.replace(",", "").split():
+    for w in name.split():
         t = w.title() if any(ch in "AEIOU" for ch in w.upper()) or len(w) > 3 else w.upper()   # keep IBM, HP
         words.append(t.lower() if t in small and words else t)
-    name = " ".join(words)
-    c = cls.upper().strip()
-    if c and c not in COMMON:
-        m = {"CL A": "Class A", "CAP STK CL A": "Class A", "CL B": "Class B", "CAP STK CL C": "Class C",
-             "CL C": "Class C", "SER A": "Series A", "SER C": "Series C", "CL K": "Class K"}
-        name += f" ({m.get(c, cls.title())})"
-    return name
+    return " ".join(words)
+
+
+def share_class(cls: str) -> str:
+    """'CAP STK CL A' -> 'Class A', 'COM SER C' -> 'Series C', common stock -> ''."""
+    c = str(cls).upper()
+    m = re.search(r"\bCL(?:ASS)?\s+([A-Z])\b", c)
+    if m:
+        return f"Class {m.group(1)}"
+    m = re.search(r"\bSER(?:IES)?\s+([A-Z])\b", c)
+    return f"Series {m.group(1)}" if m else ""
+
+
+def display_name(issuer: str, cls: str, preferred: str | None = None) -> str:
+    """The dashboard's own name for the company if it has one, else the SEC's, else the filing's."""
+    name = preferred or tidy(issuer)
+    sc = share_class(cls)
+    return f"{name} ({sc})" if sc else name
 
 
 def apply_amendments(raw: pd.DataFrame) -> pd.DataFrame:
@@ -53,12 +71,20 @@ def apply_amendments(raw: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(out)
 
 
-def build_holdings(raw: pd.DataFrame, tickers: pd.DataFrame | None) -> pd.DataFrame:
+def build_holdings(raw: pd.DataFrame, tickers: pd.DataFrame | None, listing: pd.DataFrame | None = None) -> pd.DataFrame:
     df = apply_amendments(raw)
     df = df[df["shares"] > 0].copy()
     tick = {} if tickers is None else dict(zip(tickers["cusip"], tickers["ticker"].fillna("")))
+    sec_names = {} if listing is None else dict(zip(listing["ticker"], listing["name"]))
     latest = df.sort_values("period").groupby("cusip")[["issuer", "title_of_class"]].last()
-    df["name"] = df["cusip"].map(lambda c: display_name(latest.loc[c, "issuer"], str(latest.loc[c, "title_of_class"])))
+
+    def name_for(c):
+        t = tick.get(c, "") or ""
+        base = t.split("-")[0] if t else ""
+        preferred = config.WATCHLIST.get(t) or config.WATCHLIST.get(base) or config.WATCHLIST.get(ALIASES.get(t, "")) or \
+            (tidy(sec_names[t]) if t in sec_names else tidy(sec_names[base]) if base in sec_names else None)
+        return display_name(latest.loc[c, "issuer"], str(latest.loc[c, "title_of_class"]), preferred)
+    df["name"] = df["cusip"].map(name_for)
     df["ticker"] = df["cusip"].map(lambda c: tick.get(c, "") or "")
     df["total"] = df.groupby("period")["value"].transform("sum")
     df["pct"] = 100 * df["value"] / df["total"]
@@ -150,7 +176,7 @@ def main() -> int:
         print("No Berkshire 13F data yet.")
         return 0
     tickers = read_csv_or_none(config.CUSIP_TICKERS_FILE, dtype={"cusip": str})
-    h = build_holdings(raw, tickers)
+    h = build_holdings(raw, tickers, read_csv_or_none(config.SEC_TICKERS_FILE))
     ch = build_changes(h)
     cur = build_current(h, ch)
     write_csv_if_changed(h, config.BERKSHIRE_HOLDINGS_FILE)

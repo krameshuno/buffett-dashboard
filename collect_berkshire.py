@@ -123,6 +123,10 @@ def openfigi_tickers(cusips: list[str]) -> dict[str, str]:
         try:
             r = requests.post(config.OPENFIGI_URL, json=jobs, timeout=30,
                               headers={"Content-Type": "application/json"})
+            if r.status_code == 429:                    # rate limit: wait a minute, try once more
+                time.sleep(61)
+                r = requests.post(config.OPENFIGI_URL, json=jobs, timeout=30,
+                                  headers={"Content-Type": "application/json"})
             if r.status_code != 200:
                 print(f"Warning: OpenFIGI returned HTTP {r.status_code}")
                 break
@@ -139,7 +143,7 @@ def openfigi_tickers(cusips: list[str]) -> dict[str, str]:
 
 def _norm(name: str) -> str:
     name = re.sub(r"[^A-Z0-9 ]", " ", name.upper())
-    stop = {"INC", "CORP", "CORPORATION", "CO", "COMPANY", "LTD", "PLC", "THE", "NEW", "DEL", "DE", "COM", "HLDGS",
+    stop = {"INC", "CORP", "CORPORATION", "CO", "COMPANY", "LTD", "LIMITED", "PLC", "THE", "NEW", "DEL", "DE", "COM", "HLDGS",
             "HOLDINGS", "GROUP", "CL", "A", "B", "N", "V", "SA", "AG"}
     return " ".join(w for w in name.split() if w not in stop)
 
@@ -183,13 +187,17 @@ def main() -> int:
         mapping = read_csv_or_none(config.CUSIP_TICKERS_FILE, dtype={"cusip": str})
         known = {} if mapping is None else dict(zip(mapping["cusip"], mapping["ticker"]))
         latest_names = raw.sort_values("period").groupby("cusip")["issuer"].last().to_dict()
-        missing = [c for c in latest_names if c not in known]
+        # Look up new securities, and try again for recent holdings still without a ticker.
+        cutoff = sorted(raw["period"].unique())[-8:][0]          # the last eight quarters
+        recent = set(raw[raw["period"] >= cutoff]["cusip"])
+        missing = [c for c in latest_names if c not in known or (not known.get(c) and c in recent)]
         if missing:
             found = openfigi_tickers(missing)
             rest = {c: latest_names[c] for c in missing if c not in found}
             found.update(name_tickers(rest, read_csv_or_none(config.SEC_TICKERS_FILE)))
             rows = [{"cusip": c, "ticker": found.get(c, "")} for c in missing]
-            out = pd.concat([mapping, pd.DataFrame(rows)], ignore_index=True) if mapping is not None else pd.DataFrame(rows)
+            keep = mapping[~mapping["cusip"].isin(missing)] if mapping is not None else None
+            out = pd.concat([keep, pd.DataFrame(rows)], ignore_index=True) if keep is not None else pd.DataFrame(rows)
             write_csv_if_changed(out.sort_values("cusip"), config.CUSIP_TICKERS_FILE)
             print(f"Tickers found for {sum(1 for c in missing if found.get(c))} of {len(missing)} new securities.")
     return 1 if failed and not frames else 0

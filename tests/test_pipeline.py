@@ -242,7 +242,7 @@ def test_dashboard_renders_every_tab():
     at = AppTest.from_file(str(config.ROOT / "app.py"), default_timeout=90).run()
     assert not at.exception, at.exception
     assert [t.label for t in at.tabs] == ["Verdict", "Moat", "Financial strength", "Management", "Valuation",
-                                          "Market", "Watchlist", "How we decide"]
+                                          "Market", "Watchlist", "Berkshire portfolio", "How we decide"]
     assert at.metric[0].label == "Share price"
     at.selectbox[0].set_value("BANK").run()
     assert not at.exception, at.exception

@@ -52,7 +52,32 @@ def current_state() -> dict:
     if config.MARKET_NOW_FILE.exists():
         m = pd.read_csv(config.MARKET_NOW_FILE).iloc[0]
         state["market"] = {"band": m["band"], "pct": float(m["buffett_pct"]), "mos": float(m["margin_of_safety"])}
+    if config.BERKSHIRE_HOLDINGS_FILE.exists():
+        h = pd.read_csv(config.BERKSHIRE_HOLDINGS_FILE)
+        state["berkshire_quarter"] = str(h["quarter"].max()) if not h.empty else None
     return state
+
+
+def berkshire_summary(quarter: str) -> str:
+    """One line on what Berkshire bought and sold in a quarter's 13F."""
+    if not config.BERKSHIRE_CHANGES_FILE.exists():
+        return f"Berkshire Hathaway filed its 13F for {quarter}."
+    ch = pd.read_csv(config.BERKSHIRE_CHANGES_FILE)
+    q = ch[ch["quarter"] == quarter]
+    cur = pd.read_csv(config.BERKSHIRE_CURRENT_FILE) if config.BERKSHIRE_CURRENT_FILE.exists() else None
+
+    def names(action, with_pct=True):
+        rows = q[q["action"] == action].sort_values("change_pct")
+        return [f"{r.name} ({r.change_pct:+.0f}%)" if with_pct else r.name for r in rows.itertuples()]
+    parts = []
+    for label, action, pct in (("new", "New position", False), ("added to", "Added", True),
+                               ("trimmed", "Trimmed", True), ("sold out of", "Sold out", False)):
+        items = names(action, pct)
+        if items:
+            parts.append(f"{label} {', '.join(items)}")
+    total = f" The stock portfolio was worth ${cur['value'].sum() / 1e9:,.1f}B." if cur is not None and not cur.empty else ""
+    what = "; ".join(parts) if parts else "no changes in its holdings"
+    return f"Berkshire Hathaway filed its 13F for {quarter}: {what}.{total}"
 
 
 def describe(before: dict, after: dict) -> list[str]:
@@ -77,6 +102,9 @@ def describe(before: dict, after: dict) -> list[str]:
                 lines.append(f"{name} rose back above its buy-below price: ${a['price']:,.2f} vs. ${ab:,.2f}.")
         if a["verdict"] != b["verdict"]:
             lines.append(f"{name} verdict changed: {b['verdict']} -> {a['verdict']}.")
+    bq, aq = before.get("berkshire_quarter"), after.get("berkshire_quarter")
+    if aq and bq and aq != bq:
+        lines.append(berkshire_summary(aq))
     bm, am = before.get("market"), after.get("market")
     if bm and am and bm["band"] != am["band"]:
         lines.append(f"The market moved from {bm['band'].lower()} to {am['band'].lower()} (Buffett Indicator "

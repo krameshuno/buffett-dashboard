@@ -61,6 +61,9 @@ market_now = load(config.MARKET_NOW_FILE)
 weekly = load(config.PRICES_RAW_FILE)
 companies = load(config.COMPANIES_FILE)
 listing = load(config.SEC_TICKERS_FILE)
+bh = load(config.BERKSHIRE_HOLDINGS_FILE)
+bch = load(config.BERKSHIRE_CHANGES_FILE)
+bcur = load(config.BERKSHIRE_CURRENT_FILE)
 meta = json.loads(config.METADATA_FILE.read_text()) if config.METADATA_FILE.exists() else {}
 
 st.title("Buffett Stock Dashboard")
@@ -200,7 +203,7 @@ def threshold_grid(rows: list[tuple[str, str, float, bool, str]]) -> None:
 
 # ---------------------------------------------------------------------------
 tabs = st.tabs(["Verdict", "Moat", "Financial strength", "Management", "Valuation", "Market",
-                "Watchlist", "How we decide"])
+                "Watchlist", "Berkshire portfolio", "How we decide"])
 
 # ---------------------------------------------------------------------------
 # Verdict
@@ -542,9 +545,147 @@ with tabs[6]:
     }), hide_index=True, width="stretch", key="t_watch")
 
 # ---------------------------------------------------------------------------
-# How we decide
+# Berkshire Hathaway's portfolio
 # ---------------------------------------------------------------------------
 with tabs[7]:
+    st.subheader("What Buffett's company owns")
+    if bh is None or bcur is None or bh.empty:
+        st.info("Berkshire's 13F data is not loaded yet. Run the workflow once to collect it.")
+    else:
+        quarters = sorted(bh["quarter"].unique())
+        last_q = quarters[-1]
+        period_end = pd.Timestamp(bh["period"].max())
+        total = bcur["value"].sum()
+        st.caption(f"From Berkshire Hathaway's 13F filings with the SEC, {quarters[0]} to {last_q} (holdings on "
+                   f"{period_end:%B} {period_end.day}, {period_end.year}). A 13F lists U.S.-listed stocks at quarter "
+                   "end and is filed up to 45 days later, so it shows what Berkshire owned then, not today. It leaves "
+                   "out cash, Treasury bills, wholly owned businesses, and stocks listed abroad (such as its Japanese "
+                   "trading houses). Values are at quarter-end prices.")
+        q_changes = bch[bch["quarter"] == last_q] if bch is not None else pd.DataFrame()
+        cnt = q_changes["action"].value_counts() if not q_changes.empty else pd.Series(dtype=int)
+        top5 = bcur["pct"].head(5).sum()
+        k = st.columns(4)
+        k[0].metric(f"Portfolio value, {last_q}", f"${total / 1e9:,.1f}B")
+        k[1].metric("Stocks held", f"{len(bcur)}", delta=f"Top 5 are {top5:.0f}% of the portfolio",
+                    delta_color="gray", delta_arrow="off")
+        k[2].metric(f"Stocks sold / bought in {last_q}",
+                    f"{int(cnt.get('Trimmed', 0) + cnt.get('Sold out', 0))} / "
+                    f"{int(cnt.get('Added', 0) + cnt.get('New position', 0))}",
+                    delta=f"{int(cnt.get('New position', 0))} new, {int(cnt.get('Sold out', 0))} sold out",
+                    delta_color="gray", delta_arrow="off")
+        steady = bcur[(bcur["trims"] == 0) & (bcur["quarters_held"] >= 12)]
+        k[3].metric("Never trimmed (3+ years held)", f"{len(steady)}",
+                    delta=", ".join(steady["name"].head(3)) if len(steady) else None, delta_color="gray", delta_arrow="off")
+
+        # Current holdings ------------------------------------------------------
+        st.markdown(f"**Holdings at the end of {last_q}**")
+        d3.hbar_chart(bcur["name"].head(20), bcur["pct"].head(20), fmt=".1f", suffix="%", signed=False,
+                      x_label="Percent of the stock portfolio", row_height=24)
+        verdicts = valuation.set_index("ticker")["verdict"].to_dict()
+
+        def last_move(r):
+            if r.last_quarter_action == "New position":
+                return "New"
+            if r.last_quarter_action in ("Trimmed", "Added"):
+                return f"{r.last_quarter_action} {r.last_quarter_change:+.0f}%"
+            return "No change"
+        table = pd.DataFrame({
+            "Company": bcur["name"], "Ticker": bcur["ticker"].fillna(""),
+            "% of portfolio": bcur["pct"].round(1), "Value ($B)": (bcur["value"] / 1e9).round(2),
+            "Shares (M)": (bcur["shares"] / 1e6).round(2),
+            f"{last_q}": [last_move(r) for r in bcur.itertuples()],
+            "Held since": bcur["held_since"], "Times trimmed": bcur["trims"].astype(int),
+            "Last trimmed": [f"{r.last_trim} ({r.last_trim_pct:+.0f}%)" if isinstance(r.last_trim, str) and r.last_trim
+                             else "Never" for r in bcur.itertuples()],
+            "Our verdict": [verdicts.get(t, "Search it above") if t else "" for t in bcur["ticker"].fillna("")],
+        })
+        st.dataframe(table, hide_index=True, width="stretch", key="t_brk_now")
+
+        # Heat maps -----------------------------------------------------------------
+        span = st.radio("Heat map period", ["Last 5 years", f"All quarters since {quarters[0]}"], horizontal=True)
+        cols = quarters[-20:] if span == "Last 5 years" else quarters
+        win = bh[bh["quarter"].isin(cols)]
+        peak = win.groupby("cusip")["pct"].max()
+        keep = set(peak[peak >= 1].index) | set(bcur["cusip"])
+        order_c = (win[win["cusip"].isin(keep)].groupby("cusip")["pct"]
+                   .agg(lambda s_: s_.iloc[-1] if len(s_) else 0))
+        cur_pct = bcur.set_index("cusip")["pct"]
+        rows_c = sorted(keep, key=lambda c: (-(cur_pct.get(c, 0)), -peak.get(c, 0)))
+        names_c = bh.drop_duplicates("cusip", keep="last").set_index("cusip")["name"]
+        pct_w = win.pivot_table(index="cusip", columns="quarter", values="pct", aggfunc="sum").reindex(index=rows_c, columns=cols)
+        st.markdown("**Share of the portfolio, quarter by quarter**")
+        st.caption("Each cell is the stock's percent of Berkshire's 13F portfolio at quarter end. Darker blue is a "
+                   "bigger position; empty cells are quarters it was not held. Shares can stay the same while the "
+                   "percent moves with the stock price.")
+        d3.heatmap([names_c[c] for c in rows_c], cols,
+                   [[None if pd.isna(x) else float(x) for x in pct_w.loc[c]] for c in rows_c],
+                   text=[["" if pd.isna(x) else (f"{x:.0f}" if x >= 1 else "<1") for x in pct_w.loc[c]] for c in rows_c],
+                   tips=[[None if pd.isna(x) else f"<b>{x:.1f}%</b> of the portfolio" for x in pct_w.loc[c]] for c in rows_c],
+                   center=0, high_color=BLUE, low_color=BLUE, legend_label="Percent of portfolio",
+                   legend_ticks=["0%", "", f"{np.nanmax(pct_w.to_numpy()):.0f}%"], missing_label="Not held",
+                   row_height=22, show_values="all", extremes=False, clamp_quantile=0.98)
+
+        if bch is not None and not bch.empty:
+            chw = bch[bch["quarter"].isin(cols) & bch["cusip"].isin(rows_c)]
+            val_w = chw.pivot_table(index="cusip", columns="quarter", values="change_pct", aggfunc="last").reindex(index=rows_c, columns=cols)
+            act_w = chw.pivot_table(index="cusip", columns="quarter", values="action", aggfunc="last").reindex(index=rows_c, columns=cols)
+            grid, text, tips = [], [], []
+            for c in rows_c:
+                g_, t_, p_ = [], [], []
+                for q in cols:
+                    a, x = act_w.loc[c, q], val_w.loc[c, q]
+                    if pd.isna(a):
+                        g_.append(None); t_.append(""); p_.append(None)
+                    elif a == "New position":
+                        g_.append(100.0); t_.append("New"); p_.append("<b>New position</b>")
+                    elif a == "Sold out":
+                        g_.append(-100.0); t_.append("Out"); p_.append("<b>Sold the whole position</b>")
+                    elif a == "No change":
+                        g_.append(0.0); t_.append(""); p_.append("No change in shares")
+                    else:
+                        g_.append(float(np.clip(x, -100, 100))); t_.append(f"{x:+.0f}")
+                        p_.append(f"<b>{a} {x:+.1f}%</b> of shares")
+                grid.append(g_); text.append(t_); tips.append(p_)
+            st.markdown("**Buying and selling, quarter by quarter**")
+            st.caption("Change in the number of shares held from the quarter before, in percent (stock splits are not "
+                       "counted as purchases). Blue cells are purchases, orange cells are sales; \"New\" is a new "
+                       "position and \"Out\" a stock sold completely.")
+            d3.heatmap([names_c[c] for c in rows_c], cols, grid, text=text, tips=tips, center=0,
+                       low_color=ORANGE, high_color=BLUE, legend_label="Change in shares",
+                       legend_ticks=["Sold", "No change", "Bought"], missing_label="Not held", row_height=22,
+                       show_values="all", extremes=False, clamp_quantile=0.9)
+
+            # Held steadily ------------------------------------------------------------
+            st.markdown("**Held steadily**")
+            st.caption("Current holdings by how long the share count has gone without a sale. Coca-Cola and American "
+                       f"Express shares have not changed since before {quarters[0]}, the first 13F in this data.")
+            hs = bcur.sort_values(["trims", "quarters_held"], ascending=[True, False])
+            st.dataframe(pd.DataFrame({
+                "Company": hs["name"], "Held since": hs["held_since"], "Quarters held": hs["quarters_held"],
+                "Times trimmed": hs["trims"].astype(int), "Times added to": hs["adds"].astype(int),
+                "Shares unchanged since": hs["unchanged_since"],
+                "Shares sold in total": [f"{x:.0f}%" if x else "None" for x in hs["total_trimmed_pct"]],
+            }), hide_index=True, width="stretch", key="t_brk_steady")
+
+            # Trims and sales log ---------------------------------------------------------
+            st.markdown("**Every trim and sale**")
+            sells = bch[bch["action"].isin(["Trimmed", "Sold out"])].sort_values("period", ascending=False)
+            pick = st.selectbox("Company", ["All companies"] + sorted(sells["name"].unique()), key="brk_pick")
+            if pick != "All companies":
+                sells = sells[sells["name"] == pick]
+            st.dataframe(pd.DataFrame({
+                "Quarter": sells["quarter"], "Company": sells["name"], "Action": sells["action"],
+                "Shares sold (%)": sells["change_pct"].round(1),
+                "Shares before (M)": (sells["shares_before"] / 1e6).round(2),
+                "Shares after (M)": (sells["shares_after"] / 1e6).round(2),
+                "Approx. value sold ($B)": (-sells["est_value"] / 1e9).round(2),
+            }), hide_index=True, width="stretch", key="t_brk_sells")
+            st.caption("Approximate value sold uses the quarter-end price; the actual sale prices are not reported.")
+
+# ---------------------------------------------------------------------------
+# How we decide
+# ---------------------------------------------------------------------------
+with tabs[8]:
     bands = "\n".join(f"| {lbl} | {'up to ' + format(u, '.0f') + '%' if np.isfinite(u) else 'above 115%'} | {m_:.0f}% |"
                       for u, lbl, m_ in config.BUFFETT_BANDS)
     st.markdown(f"""

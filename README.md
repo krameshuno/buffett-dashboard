@@ -30,6 +30,36 @@ funds, and ETFs are not covered: the tests need 10-K statements.
 On Streamlit Cloud the live search needs the SEC contact as an app secret:
 **App settings > Secrets**: `SEC_USER_AGENT = "Your Name you@example.com"`.
 
+## Berkshire Hathaway's portfolio
+
+The **Berkshire portfolio** tab reads every 13F filing Berkshire Hathaway has made since
+mid-2013, when the filings became machine-readable (about 54 quarters). A 13F lists the
+U.S.-listed stocks a manager holds at quarter end and is filed up to 45 days later. The tab shows:
+
+- **Current holdings:** shares, value, percent of the portfolio, last quarter's change, how
+  long each stock has been held, how often it has been trimmed, and the dashboard's own verdict.
+- **Heat map of portfolio weight:** each holding's percent of the portfolio, quarter by quarter
+  (last 5 years or all quarters).
+- **Heat map of buying and selling:** the percent change in shares each quarter, blue for
+  purchases and orange for sales, with new positions and complete sales marked.
+- **Held steadily:** holdings ranked by how long the share count has gone without a sale
+  (Coca-Cola and American Express have not changed since 2013).
+- **Every trim and sale:** quarter, percent of shares sold, shares before and after, and the
+  approximate value at the quarter-end price.
+
+How the filings are read (`collect_berkshire.py`, `berkshire.py`):
+
+- Each stock is reported once per Berkshire subsidiary; the rows are added together.
+- Values were in thousands of dollars until January 2023 and in dollars after; both become dollars.
+- Berkshire sometimes keeps a purchase confidential and discloses it later in an amended
+  filing; "new holdings" amendments are merged into their quarter, and restatements replace it.
+- A stock split multiplies the share count without a purchase (Apple's 4-for-1 in 2020), so a
+  change by a whole split ratio, with the price per share moving the other way, counts as a split.
+- Tickers come from OpenFIGI's free CUSIP lookup, with a name match against the SEC's list as a
+  fallback.
+
+A new 13F adds a line to the alert email listing what Berkshire bought and sold.
+
 ## How it works
 
 ```
@@ -47,6 +77,8 @@ FRED (market, Treasury)  ──┘           commits only when something changed
 | `collect_market.py` | Corporate equity values, GDP, the S&P 500, and the 10-year Treasury yield from FRED |
 | `process.py` | Builds one row per company per fiscal year (fixing stock splits and odd share-count units) and the Buffett Indicator |
 | `buffett.py` | The tests, the valuation methods, and the verdict |
+| `collect_berkshire.py` | Reads Berkshire Hathaway's 13F filings (holdings each quarter since 2013) |
+| `berkshire.py` | Holdings by quarter, purchases and sales (splits recognized), and each holding's history |
 | `live.py` | Analyzes any searched ticker on demand with the same code path as the daily pipeline |
 | `notify.py` | Emails alerts when something worth knowing changes |
 | `app.py` | The dashboard (eight tabs) |
@@ -64,6 +96,7 @@ FRED (market, Treasury)  ──┘           commits only when something changed
 | Valuation | Interactive intrinsic value (growth, required return, margin of safety, maintenance spending), every method side by side, P/E and P/B history |
 | Market | The Buffett Indicator since 1950 with its trend, today's estimate, and the margin of safety it sets |
 | Watchlist | Every company against every test in one heat map, with intrinsic value and buy-below prices |
+| Berkshire portfolio | Berkshire Hathaway's holdings from its 13F filings: weights and trades by quarter, long-held positions, every trim |
 | How we decide | Every rule and threshold |
 
 ## The tests
