@@ -497,7 +497,11 @@ function drawBar(spec, W, H) {
 // ---------- horizontal ranked bars ----------
 function drawHBar(spec, W, H) {
   const base = spec.signed === false ? makeFmt(spec) : signedFmt(spec);
-  const fmt = v => (v < 0 ? "-" : "") + (spec.prefix || "") + base(spec.signed === false ? Math.abs(v) : v).replace(/^-/, "");
+  const fmt = v => {
+    const txt = base(spec.signed === false ? Math.abs(v) : v);
+    const sign = /^[-+\u2212]/.test(txt) ? txt[0] : (v < 0 ? "-" : "");
+    return sign + (spec.prefix || "") + txt.replace(/^[-+\u2212]/, "");
+  };
   const labels = spec.labels, vals = spec.values;
   const tmp = d3.select("#chart").append("svg").attr("width", 10).attr("height", 10);
   const lw = d3.max(labels, l => { const t = tmp.append("text").attr("font-size", 12.5).text(l); const n = t.node().getComputedTextLength(); t.remove(); return n; }) || 80;

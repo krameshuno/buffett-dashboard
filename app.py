@@ -20,6 +20,7 @@ import streamlit as st
 
 import buffett
 import config
+import damodaran
 import d3charts as d3
 import live
 import os
@@ -28,7 +29,7 @@ import sec
 
 # Streamlit Cloud reruns app.py after each push but can keep older copies of the project's
 # own modules in memory; reloading them keeps rules and charts in step with app.py.
-for _module in (config, d3, sec, process, buffett, live):
+for _module in (config, d3, sec, process, damodaran, buffett, live):
     importlib.reload(_module)
 # The SEC asks for a contact on every request; on Streamlit Cloud it comes from the app's secrets.
 try:
@@ -202,13 +203,14 @@ def threshold_grid(rows: list[tuple[str, str, float, bool, str]]) -> None:
 
 
 # ---------------------------------------------------------------------------
-tabs = st.tabs(["Verdict", "Moat", "Financial strength", "Management", "Valuation", "Market",
-                "Watchlist", "Berkshire portfolio", "How we decide"])
+tabs = st.tabs(["Verdict", "Moat", "Financial strength", "Management", "Valuation", "Damodaran view",
+                "Market", "Watchlist", "Berkshire portfolio", "How we decide"])
+T_VERDICT, T_MOAT, T_STRENGTH, T_MGMT, T_VALUE, T_DAM, T_MARKET, T_WATCH, T_BRK, T_HOW = tabs
 
 # ---------------------------------------------------------------------------
 # Verdict
 # ---------------------------------------------------------------------------
-with tabs[0]:
+with T_VERDICT:
     if live_error:
         st.warning(live_error + f" Showing {v['name']} instead.")
     if live_note:
@@ -290,10 +292,37 @@ with tabs[0]:
              "blue" if v["valuation_grade"] == "Below buy-below price" else "gray" if v["valuation_grade"] == "Fair price" else "orange",
              ["  \n".join(lines)])
 
+    # Two schools of value ------------------------------------------------------
+    dv, dverdict = v.get("dam_value", np.nan), v.get("dam_verdict", "Not valued")
+    if isinstance(dverdict, str):
+        b_good = v["valuation_grade"] in ("Below buy-below price", "Fair price")
+        d_good = dverdict.startswith(("Undervalued", "Modestly undervalued"))
+        if b_good and d_good:
+            agree = "Both approaches find the price reasonable: the business passes Buffett's tests and the cash flows Damodaran's story projects are worth more than the price."
+        elif not b_good and not d_good:
+            agree = "Both approaches say the price is too high today, for different reasons: Buffett's asks for a margin of safety below intrinsic value; Damodaran's finds the market already paying for more than the next decade's cash flows deliver."
+        elif b_good:
+            agree = "They disagree. Buffett's tests see a sound business at a sensible price; Damodaran's model, which lets competition erode excess returns after year 10, finds less value. The question is how long the company's edge lasts."
+        else:
+            agree = "They disagree. Damodaran's cash-flow story finds the stock cheap, while Buffett's approach holds back, usually on business quality or the margin of safety the expensive market demands."
+        with st.container(border=True):
+            st.markdown("**Two schools of value**")
+            cols2 = st.columns(2)
+            with cols2[0]:
+                st.caption("Buffett (quality first, margin of safety)")
+                st.badge(v["verdict"], color=TONE.get(v["verdict_tone"], "gray"))
+                st.markdown(f"Intrinsic value **{fmt_money(v['iv_base'])}**, buy below **{fmt_money(v['buy_below'])}**")
+            with cols2[1]:
+                st.caption("Damodaran (story, cash flows, price vs. value)")
+                st.badge(dverdict, color=TONE.get(v.get("dam_tone", "gray"), "gray"))
+                if pd.notna(dv):
+                    st.markdown(f"Value **{fmt_money(dv)}** (range {fmt_money(v.get('dam_p10'))} to {fmt_money(v.get('dam_p90'))})")
+            st.markdown(agree + " See the Damodaran view tab for his reasoning.")
+
 # ---------------------------------------------------------------------------
 # Moat
 # ---------------------------------------------------------------------------
-with tabs[1]:
+with T_MOAT:
     st.subheader("Does it have a durable competitive advantage?")
     st.caption("Buffett looks for businesses that earn high returns year after year without needing much new "
                "capital. Each cell is one fiscal year: blue clears the test's bar, orange falls short.")
@@ -331,7 +360,7 @@ with tabs[1]:
 # ---------------------------------------------------------------------------
 # Financial strength
 # ---------------------------------------------------------------------------
-with tabs[2]:
+with T_STRENGTH:
     st.subheader("Is it conservatively financed?")
     if fin:
         st.info("For banks and insurers, borrowed money is the raw material of the business, so the debt, "
@@ -357,7 +386,7 @@ with tabs[2]:
 # ---------------------------------------------------------------------------
 # Management
 # ---------------------------------------------------------------------------
-with tabs[3]:
+with T_MGMT:
     st.subheader("Is management treating owners well?")
     st.caption("Good managers shrink the share count when the stock is cheap, pay out what they cannot reinvest "
                "well, and turn every dollar they keep into at least a dollar of market value.")
@@ -378,7 +407,7 @@ with tabs[3]:
 # ---------------------------------------------------------------------------
 # Valuation
 # ---------------------------------------------------------------------------
-with tabs[4]:
+with T_VALUE:
     st.subheader("What is it worth?")
     if fin:
         st.caption("Banks and insurers are valued at the price-to-book their return on equity justifies: "
@@ -462,9 +491,126 @@ with tabs[4]:
                       tip_date_format="Fiscal year ending %b %-d, %Y")
 
 # ---------------------------------------------------------------------------
+# Damodaran view
+# ---------------------------------------------------------------------------
+with T_DAM:
+    st.subheader("Damodaran's view: what is the story worth?")
+    ctx = damodaran.context(mkt["treasury_10y"] if mkt is not None else None)
+    st.caption("A Damodaran-style intrinsic valuation, following the approach Aswath Damodaran (NYU Stern) teaches: "
+               "tell a story about the business, turn it into revenue growth, margins, reinvestment, and risk, value "
+               f"the cash flows, and act on the gap between price and value. Inputs he publishes: his implied equity "
+               f"risk premium ({ctx['erp']:.2f}% on {ctx['erp_date']}) and his industry data (betas, margins, "
+               "sales-to-capital), with the 10-year Treasury rate as the risk-free rate.")
+    base_story = damodaran.story(ticker, d, v["financial_type"], float(v["price"]), ctx)
+    s_ = dict(base_story)
+    fin_d = v["financial_type"] in damodaran.FIN
+    with st.expander("Change the story", expanded=False):
+        c = st.columns(4)
+        if fin_d:
+            s_["roe"] = c[0].slider("Return on equity today (%)", 0.0, 40.0, float(round(base_story["roe"], 1))
+                                    if pd.notna(base_story["roe"]) else 10.0, 0.5)
+            s_["cost_of_equity"] = c[1].slider("Cost of equity (%)", 4.0, 16.0, float(round(base_story["cost_of_equity"], 2)), 0.25)
+            s_["payout"] = c[2].slider("Payout (% of earnings)", 0.0, 100.0, float(round(base_story["payout"], 0)), 5.0)
+        else:
+            s_["growth"] = c[0].slider("Revenue growth, years 1-5 (%)", -10.0, 40.0, float(round(base_story["growth"], 1)), 0.5)
+            s_["margin_target"] = c[1].slider("Target operating margin (%)", -10.0, 70.0,
+                                              float(round(base_story["margin_target"], 1)), 0.5,
+                                              help=f"Today {base_story['margin_now']:.1f}%; industry "
+                                                   f"({base_story['industry']}) {base_story['pretax_margin']:.1f}%.")
+            s_["sales_to_capital"] = c[2].slider("Sales to capital", 0.2, 8.0, float(round(base_story["sales_to_capital"], 2)), 0.05,
+                                                 help=f"Company {base_story['sales_to_capital_company']:.2f}; industry "
+                                                      f"{base_story['sales_to_capital_industry']:.2f}.")
+            s_["wacc"] = c[3].slider("Cost of capital, years 1-5 (%)", 4.0, 16.0, float(round(base_story["wacc"], 2)), 0.25)
+            roic = base_story.get("roic_company")
+            if roic is not None and np.isfinite(roic) and roic > base_story["wacc_mature"]:
+                if st.checkbox(f"The edge lasts: keep earning {roic:.0f}% on new capital after year 10 "
+                               f"(Damodaran's default: returns fall to the {base_story['wacc_mature']:.1f}% cost of capital)"):
+                    s_["roic_terminal"] = roic
+    val_d = damodaran.value(s_)
+    sims = damodaran.simulate(s_, n=config.SIMULATIONS)
+    vd = damodaran.verdict(float(v["price"]), sims, val_d["value_per_share"])
+    k = st.columns(4)
+    vps = val_d["value_per_share"]
+    k[0].metric("Value per share", fmt_money(vps),
+                delta=f"{100 * (vps / v['price'] - 1):+.0f}% vs. price" if np.isfinite(vps) and vps > 0 else None,
+                delta_color="blue" if np.isfinite(vps) and vps > v["price"] else "orange", delta_arrow="off")
+    k[1].metric("Share price", fmt_money(v["price"]))
+    k[2].metric("Outcomes worth more than the price", pct(vd["pct_above"]),
+                help=f"Share of {config.SIMULATIONS:,} simulations of the story's uncertain inputs "
+                     "in which the value per share exceeds today's price.")
+    k[3].metric("Cost of capital", pct(s_.get("wacc", s_.get("cost_of_equity")), 2),
+                delta=f"Risk premium {ctx['erp']:.2f}%", delta_color="gray", delta_arrow="off")
+    st.badge(vd["label"], color=TONE.get(vd["tone"], "gray"))
+    for line in damodaran.rationale(s_, val_d, vd):
+        st.markdown(line)
+
+    if len(sims) >= 50 and np.isfinite(vps) and vps > 0:
+        st.markdown("**Range of values from the simulation**")
+        lo, hi = np.percentile(sims, [2, 98])
+        edges = np.linspace(lo, hi, 13)
+        counts, _ = np.histogram(np.clip(sims, lo, hi), bins=edges)
+        labels_h, colors_h = [], []
+        for a, b in zip(edges[:-1], edges[1:]):
+            labels_h.append(f"${a:,.0f} to ${b:,.0f}")
+            colors_h.append(GOLD if a <= v["price"] < b else (BLUE if a >= v["price"] else ORANGE))
+        st.caption("Each bar is the share of simulated values in that range. Blue ranges are above today's price "
+                   "(the stock would be cheap), orange below it, gold holds the price.")
+        d3.hbar_chart(labels_h[::-1], (100 * counts / counts.sum())[::-1], fmt=".0f", suffix="%", signed=False,
+                      colors=colors_h[::-1], x_label="Share of simulations", row_height=22)
+
+    tbl = val_d.get("table")
+    if isinstance(tbl, pd.DataFrame) and not tbl.empty:
+        st.markdown("**Year by year**")
+        if fin_d:
+            view = pd.DataFrame({"Year": tbl["year"], "Return on equity (%)": tbl["roe"].round(1),
+                                 "Book value ($B)": (tbl["book_value"] / 1e9).round(1),
+                                 "Excess return ($B)": (tbl["excess_return"] / 1e9).round(2),
+                                 "Present value ($B)": (tbl["pv"] / 1e9).round(2)})
+        else:
+            view = pd.DataFrame({"Year": tbl["year"], "Revenue growth (%)": tbl["growth"].round(1),
+                                 "Revenue ($B)": (tbl["revenue"] / 1e9).round(1), "Operating margin (%)": tbl["margin"].round(1),
+                                 "After-tax operating income ($B)": (tbl["nopat"] / 1e9).round(2),
+                                 "Reinvestment ($B)": (tbl["reinvestment"] / 1e9).round(2),
+                                 "Free cash flow ($B)": (tbl["fcff"] / 1e9).round(2),
+                                 "Cost of capital (%)": tbl["cost_of_capital"].round(2),
+                                 "Present value ($B)": (tbl["pv"] / 1e9).round(2)})
+        st.dataframe(view, hide_index=True, width="stretch", key="t_dam_years")
+        if not fin_d:
+            bridge_l = ["Cash flows, years 1-10", "Terminal value", "Minus debt", "Plus cash", "Equity value"]
+            bridge_v = [val_d["pv_years"] / 1e9, val_d["pv_terminal"] / 1e9, -s_["debt"] / 1e9, s_["cash"] / 1e9,
+                        val_d["equity"] / 1e9]
+            st.markdown("**From cash flows to the value of the shares** (billions of dollars, present value)")
+            d3.hbar_chart(bridge_l, bridge_v, fmt=",.1f", suffix="B", prefix="$", signed=False, x_label="Billions of dollars",
+                          row_height=28)
+
+    with st.expander("How Damodaran thinks about buying, and how it differs from Buffett"):
+        st.markdown(f"""
+- **Every valuation starts with a story.** The numbers (growth, margins, reinvestment, risk) have to fit a
+  coherent story about the business, and each should be checked against the company's history and its industry.
+- **Growth is not free.** A company grows by reinvesting; the sales-to-capital ratio sets the price of growth,
+  and growth adds value only when the return on that capital beats the cost of capital.
+- **Risk is priced by the market.** Instead of a fixed discount rate, he uses the equity risk premium implied by
+  current stock prices ({ctx['erp']:.2f}% now), updated every month, with bottom-up industry betas.
+- **Nothing grows faster than the economy forever.** Growth falls to the risk-free rate, and excess returns fade:
+  his default assumes a company earns its cost of capital on new investment after year 10.
+- **Act on the gap between price and value.** There is no fixed margin of safety; uncertainty is shown as a range
+  of values, and he buys when the price is well below value (here, below the 25th percentile of the simulations,
+  or below the median for a lean buy).
+- **Where it differs from this dashboard's Buffett approach.** Buffett screens for business quality first and
+  asks for a margin of safety that grows when the whole market is expensive (the Buffett Indicator). Damodaran
+  values any business, good or bad; a mediocre company can be a buy if the price is low enough, and a great one
+  a pass if the price assumes too much. The market's mood enters only through the implied risk premium.
+- **Be ready to be wrong.** He revisits a valuation when the story changes, not when the price moves.
+
+This is a simplified, rule-based version of his method for learning: it leaves out employee options, minority
+interests, cross-holdings, and a probability of failure, and the default story follows the company's own record.
+It is not investment advice.
+""")
+
+# ---------------------------------------------------------------------------
 # Market
 # ---------------------------------------------------------------------------
-with tabs[5]:
+with T_MARKET:
     st.subheader("How expensive is the whole market?")
     if mkt is None:
         st.info("Market data is not loaded yet.")
@@ -506,7 +652,7 @@ with tabs[5]:
 # ---------------------------------------------------------------------------
 # Watchlist
 # ---------------------------------------------------------------------------
-with tabs[6]:
+with T_WATCH:
     st.subheader("The whole watchlist")
     st.caption("Every company against every test. Blue passes, orange fails, hatched does not apply. "
                "Sorted by the share of tests passed.")
@@ -542,12 +688,14 @@ with tabs[6]:
         "Price": table["price"].round(2), "Intrinsic value": table["iv_base"].round(2),
         "Buy-below": table["buy_below"].round(2), "Value vs. price (%)": table["upside_pct"].round(0),
         "P/E": table["pe_now"].round(1), "P/B": table["pb_now"].round(1),
+        "Damodaran value": table["dam_value"].round(2) if "dam_value" in table else None,
+        "Damodaran verdict": table["dam_verdict"] if "dam_verdict" in table else None,
     }), hide_index=True, width="stretch", key="t_watch")
 
 # ---------------------------------------------------------------------------
 # Berkshire Hathaway's portfolio
 # ---------------------------------------------------------------------------
-with tabs[7]:
+with T_BRK:
     st.subheader("What Buffett's company owns")
     if bh is None or bcur is None or bh.empty:
         st.info("Berkshire's 13F data is not loaded yet. Run the workflow once to collect it.")
@@ -685,7 +833,7 @@ with tabs[7]:
 # ---------------------------------------------------------------------------
 # How we decide
 # ---------------------------------------------------------------------------
-with tabs[8]:
+with T_HOW:
     bands = "\n".join(f"| {lbl} | {'up to ' + format(u, '.0f') + '%' if np.isfinite(u) else 'above 115%'} | {m_:.0f}% |"
                       for u, lbl, m_ in config.BUFFETT_BANDS)
     st.markdown(f"""

@@ -383,6 +383,8 @@ def assess(ticker: str, name: str, kind: str, sector: str, d: pd.DataFrame, pric
     passed, total, grade = quality(checks, config.FIN_MIN_TESTS if fin else config.MIN_TESTS)
     v = value_company(d, kind, price, mos, treasury)
     text, tone = verdict(grade, v["valuation_grade"])
+    import damodaran                       # a second, independent valuation of the same stock
+    dam = damodaran.assess(ticker, d, kind, price, treasury)
     notes = []
     if bool(d["shares_estimated"].any()):
         notes.append("Share count estimated from Nasdaq's market value: the company reports shares only by class.")
@@ -392,7 +394,7 @@ def assess(ticker: str, name: str, kind: str, sector: str, d: pd.DataFrame, pric
            "quality_pct": round(100 * passed / total, 1) if total else np.nan,
            "quality_grade": grade, **v, "verdict": text, "verdict_tone": tone,
            "market_band": band, "headline": headline(name, passed, total, grade, v, band),
-           "notes": " ".join(notes)}
+           "notes": " ".join(notes), **dam}
     return checks, row
 
 

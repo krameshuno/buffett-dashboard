@@ -89,13 +89,14 @@ FRED (market, Treasury)  ──┘           commits only when something changed
 
 | Tab | Shows |
 | --- | --- |
-| Verdict | The verdict, a plain-language summary, price vs. intrinsic value and buy-below price, and one card per question |
+| Verdict | The verdict, a plain-language summary, price vs. intrinsic value and buy-below price, one card per question, and "Two schools of value" (Buffett vs. Damodaran) |
 | Moat | Returns on capital, margins, and earnings over 10 years, with a heat map of every year against every test |
 | Financial strength | Debt against earnings, interest coverage, current ratio (banks and insurers: book value growth) |
 | Management | Share count, buybacks and dividends, the $1 test, and the return on retained earnings |
 | Valuation | Interactive intrinsic value (growth, required return, margin of safety, maintenance spending), every method side by side, P/E and P/B history |
+| Damodaran view | A Damodaran-style cash-flow valuation: the story as inputs you can change, his rationale, the range of values from 1,000 simulations, the year-by-year cash flows, and the decision |
 | Market | The Buffett Indicator since 1950 with its trend, today's estimate, and the margin of safety it sets |
-| Watchlist | Every company against every test in one heat map, with intrinsic value and buy-below prices |
+| Watchlist | Every company against every test in one heat map, with intrinsic value, buy-below prices, and the Damodaran value and verdict |
 | Berkshire portfolio | Berkshire Hathaway's holdings from its 13F filings: weights and trades by quarter, long-held positions, every trim |
 | How we decide | Every rule and threshold |
 
@@ -146,6 +147,37 @@ passes 75% or more of the tests that apply, **Mixed** from 50% to 75%, **Weak** 
 | Strong | Wonderful company at a good price | Wonderful company at a fair price | Wonderful company, wait for a better price |
 | Mixed | Cheap, but is the moat real? | No clear edge | Pass: mixed quality, full price |
 | Weak | Value trap risk | Pass: fails most tests | Pass: fails most tests |
+
+## Damodaran's view
+
+A second, independent opinion on each stock, following the intrinsic valuation approach that
+Aswath Damodaran (NYU Stern) teaches. Where the Buffett tabs screen for business quality first
+and ask for a margin of safety, Damodaran values any business from a story about it and acts on
+the gap between price and value.
+
+- **The story.** Revenue grows at its five-year pace (held between -5% and 25%) for five years,
+  then slows to the risk-free rate by year 10. The operating margin moves from today's to its
+  five-year median by year 5. Growth costs reinvestment: new revenue divided by the
+  sales-to-capital ratio (the company's own last three years, or his industry figure).
+- **The risk.** Cost of equity = 10-year Treasury + bottom-up beta (his industry unlevered beta,
+  relevered for the company's debt) x his implied equity risk premium, which he updates each
+  month. Cost of debt = Treasury + the default spread for a synthetic rating from interest
+  coverage. The cost of capital drifts to a mature company's by year 10, and the tax rate to 25%.
+- **The end game.** After year 10 the company earns its cost of capital on new investment, so
+  growth adds no further value. A checkbox lets the company's current return on capital last
+  forever instead (the Buffett view of a durable moat), to show what that disagreement is worth.
+- **Banks and insurers.** Book value plus the present value of returns on equity above the cost
+  of equity, fading to zero by year 10.
+- **The decision.** 1,000 simulations vary the uncertain inputs. Price at or below the 25th
+  percentile: "Undervalued: buy"; up to the median: "Modestly undervalued: lean buy"; up to
+  the 75th: "Fairly valued: no edge"; above: "Overvalued: pass". A story whose cash flows are
+  worth less than the debt reads "Equity worth nothing on this story".
+
+`collect_damodaran.py` reads his implied ERP from his home page and his industry datasets
+(betas, margins, sales-to-capital, cost of capital, company-industry list) and synthetic rating
+table, refreshing the datasets every 30 days. The daily summary email lists the stocks his
+method finds below value. This is a simplified, rule-based version for learning; it leaves out
+employee options, minority interests, cross-holdings, and a probability of failure.
 
 ## Update schedule
 
@@ -226,8 +258,13 @@ pytest
 - Buybacks funded with debt can push equity below zero (Apple, McDonald's, Home Depot);
   return on equity is then not meaningful, and return on invested capital carries the moat test.
 - One-time charges distort single years, which is why most tests look at ten years.
+- Damodaran's default story extrapolates the company's own record; companies with large
+  finance arms (Ford) or heavy debt can come out worth nothing until the story is changed.
 
 ## Data sources
+
+- Aswath Damodaran, NYU Stern, [Damodaran Online](https://pages.stern.nyu.edu/~adamodar/):
+  implied equity risk premium, industry datasets, and synthetic rating table
 
 - U.S. Securities and Exchange Commission, [EDGAR XBRL APIs](https://www.sec.gov/search-filings/edgar-application-programming-interfaces)
   (companyfacts and submissions)

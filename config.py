@@ -253,3 +253,10 @@ MARGINAL_TAX = 25.0                    # % US federal plus state, the rate taxes
 MATURE_DEBT_SPREAD = 1.0               # % over the risk-free rate for a mature firm's debt (about an A rating)
 MATURE_DEBT_WEIGHT = 0.2               # debt share of capital for a mature firm
 SIMULATIONS = 1000
+# Fallback when his rating table cannot be read: his interest-coverage bands for large
+# non-financial firms, with approximate default spreads (%). Used only if the download fails.
+FALLBACK_RATINGS = [
+    (8.5, "AAA", 0.6), (6.5, "AA", 0.8), (5.5, "A+", 1.0), (4.25, "A", 1.1), (3.0, "A-", 1.2),
+    (2.5, "BBB", 1.6), (2.25, "BB+", 2.0), (2.0, "BB", 2.4), (1.75, "B+", 2.8), (1.5, "B", 3.2),
+    (1.25, "B-", 3.8), (0.8, "CCC", 6.0), (0.65, "CC", 9.0), (0.2, "C", 13.0), (-1e9, "D", 17.0),
+]

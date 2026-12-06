@@ -135,7 +135,8 @@ def ticker_industries() -> pd.DataFrame:
 def rating_table() -> pd.DataFrame:
     """His interest-coverage table for large non-financial firms: coverage band -> rating, spread."""
     sheets = pd.read_excel(io.BytesIO(fetch(config.DAMODARAN_RATINGS_URL)), sheet_name=None, header=None)
-    rating_re = re.compile(r"^(AAA|AA|A\+|A|A-|BBB|BB\+|BB|B\+|B|B-|CCC|CC|C|D)(/[A-Za-z0-9]+)?$")
+    sp = r"(AAA|AA|A\+|A|A-|BBB|BB\+|BB|B\+|B|B-|CCC|CC|C|D)"
+    rating_re = re.compile(rf"^(?:{sp}(?:/[A-Za-z0-9]+)?|[A-Za-z0-9]+/{sp})$")       # "AAA" or "Aaa/AAA"
     for df in sheets.values():
         rows = []
         for r in df.itertuples(index=False):
@@ -144,7 +145,8 @@ def rating_table() -> pd.DataFrame:
             rating = next((str(v).strip() for v in vals if isinstance(v, str) and rating_re.match(str(v).strip())), None)
             if rating and len(nums) >= 3:
                 lo, hi, spread = nums[0][1], nums[1][1], nums[-1][1]
-                rows.append({"coverage_low": lo, "coverage_high": hi, "rating": rating.split("/")[0],
+                m = rating_re.match(rating)
+                rows.append({"coverage_low": lo, "coverage_high": hi, "rating": m.group(1) or m.group(2),
                              "spread": spread * 100 if spread < 0.5 else spread})
             elif rows:
                 break                      # the first block is the large-firm table
@@ -195,7 +197,8 @@ def main() -> int:
             update_metadata(key, today)
             print(f"Damodaran {label}: {len(df)} rows.")
         except Exception as err:
-            ok = ok and path.exists()               # an older copy is still usable
+            # An older copy is still usable, and the rating table has a built-in fallback.
+            ok = ok and (path.exists() or key == "damodaran_ratings")
             print(f"Warning: Damodaran {label} failed: {err}")
     return 0 if ok else 1
 

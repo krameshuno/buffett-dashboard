@@ -134,5 +134,6 @@ jobs:
         if: >-
           steps.fundamentals.outcome == 'failure' || steps.prices.outcome == 'failure' ||
           steps.market.outcome == 'failure' || steps.berkshire.outcome == 'failure' ||
+          steps.damodaran.outcome == 'failure' ||
           steps.process.outcome == 'failure'
         run: exit 1

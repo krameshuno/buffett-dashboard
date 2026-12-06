@@ -242,10 +242,14 @@ def test_dashboard_renders_every_tab():
     at = AppTest.from_file(str(config.ROOT / "app.py"), default_timeout=90).run()
     assert not at.exception, at.exception
     assert [t.label for t in at.tabs] == ["Verdict", "Moat", "Financial strength", "Management", "Valuation",
-                                          "Market", "Watchlist", "Berkshire portfolio", "How we decide"]
+                                          "Damodaran view", "Market", "Watchlist", "Berkshire portfolio",
+                                          "How we decide"]
     assert at.metric[0].label == "Share price"
+    assert any("Two schools of value" in m.value for m in at.markdown)
+    assert any(m.value.startswith("**The story.**") for m in at.markdown)
     at.selectbox[0].set_value("BANK").run()
     assert not at.exception, at.exception
+    assert any("return on equity and the cost of equity" in m.value for m in at.markdown)
 
 
 def test_test_email_is_sent_even_without_changes(monkeypatch):

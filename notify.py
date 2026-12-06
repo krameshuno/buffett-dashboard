@@ -30,6 +30,7 @@ import sys
 from email.message import EmailMessage
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import requests
 
@@ -50,6 +51,8 @@ def current_state() -> dict:
                 "iv": None if pd.isna(r.iv_base) else float(r.iv_base),
                 "grade": r.quality_grade, "passed": int(r.quality_passed), "total": int(r.quality_total),
                 "latest_fy": int(r.latest_fy),
+                "dam_verdict": getattr(r, "dam_verdict", None) if isinstance(getattr(r, "dam_verdict", None), str) else None,
+                "dam_value": None if pd.isna(getattr(r, "dam_value", np.nan)) else float(r.dam_value),
             }
     if config.MARKET_NOW_FILE.exists():
         m = pd.read_csv(config.MARKET_NOW_FILE).iloc[0]
@@ -229,6 +232,10 @@ def build_alert(before: dict, after: dict, failed: list[str]) -> tuple[str, str]
         counts: dict[str, int] = {}
         for a in after.get("companies", {}).values():
             counts[a["verdict"]] = counts.get(a["verdict"], 0) + 1
+        dam = [f"{t} ({a['name']}): value ${a['dam_value']:,.2f} vs. price ${a['price']:,.2f}, {a['dam_verdict'].lower()}"
+               for t, a in after.get("companies", {}).items()
+               if (a.get("dam_verdict") or "").startswith(("Undervalued", "Modestly undervalued")) and a.get("dam_value")]
+        lines += ["", "Damodaran-style cash-flow valuation finds these below value:"] + ([f"  - {x}" for x in dam] or ["  - None today."])
         lines += ["", "Watchlist verdicts today:"] + [f"  - {k}: {v}" for k, v in
                                                       sorted(counts.items(), key=lambda kv: -kv[1])]
     lines += ["", f"Dashboard: {config.DASHBOARD_URL}"]
