@@ -1,0 +1,418 @@
+ticker,group,key,name,rule,value,passed,note
+KO,Moat,roe,Return on equity,15% or more in 8 of 10 years,9 of 10 years (latest 46%),True,
+KO,Moat,roic,Return on invested capital,12% or more in 8 of 10 years,8 of 10 years (latest 18%),True,
+KO,Moat,gross_margin,Gross margin,40% or more (10-year median),61%,True,
+KO,Moat,net_margin,Net profit margin,10% or more (10-year median),23%,True,20% or more is excellent.
+KO,Moat,capex,Capital spending / net income,50% or less (10-year median),18%,True,
+KO,Moat,eps,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 5,False,
+KO,Financial strength,debt_years,Years of earnings to repay debt,4 years or fewer,3.5 years,True,
+KO,Financial strength,debt_to_equity,Debt / equity,0.5 or less,1.41,False,
+KO,Financial strength,interest_cover,Interest coverage,Operating income 8x interest or more,8.3x,True,
+KO,Financial strength,current_ratio,Current ratio,1.0 or more,1.46,True,
+KO,Management,shares,Share count,Flat or falling over 10 years,-2% over 10 years,True,Falling means buybacks; rising means owners are being diluted.
+KO,Management,dollar_test,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$4.66 of market value per $1 retained,True,"Kept $13.8B, market value changed $64.3B."
+KO,Management,retained_return,Return on retained earnings,12% or more over 5 years,39%,True,Growth in earnings per share per dollar of earnings kept.
+AAPL,Moat,roe,Return on equity,15% or more in 8 of 10 years,10 of 10 years (latest 142%),True,
+AAPL,Moat,roic,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 90%),True,
+AAPL,Moat,gross_margin,Gross margin,40% or more (10-year median),43%,True,
+AAPL,Moat,net_margin,Net profit margin,10% or more (10-year median),25%,True,20% or more is excellent.
+AAPL,Moat,capex,Capital spending / net income,50% or less (10-year median),12%,True,
+AAPL,Moat,eps,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 2,True,
+AAPL,Financial strength,debt_years,Years of earnings to repay debt,4 years or fewer,0.6 years,True,
+AAPL,Financial strength,debt_to_equity,Debt / equity,0.5 or less,0.71,False,
+AAPL,Financial strength,interest_cover,Interest coverage,Operating income 8x interest or more,Little debt,True,Interest expense is not reported separately and debt is under one year of earnings.
+AAPL,Financial strength,current_ratio,Current ratio,1.0 or more,1.02,True,
+AAPL,Management,shares,Share count,Flat or falling over 10 years,-33% over 10 years,True,Falling means buybacks; rising means owners are being diluted.
+AAPL,Management,dollar_test,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$5.55 of market value per $1 retained,True,"Kept $458.5B, market value changed $2.5T."
+AAPL,Management,retained_return,Return on retained earnings,12% or more over 5 years,11%,False,Growth in earnings per share per dollar of earnings kept.
+AXP,Moat,roe,Return on equity,10% or more in 8 of 10 years,10 of 10 years (latest 34%),True,
+AXP,Moat,roa,Return on assets,1% or more (10-year median),3.40%,True,
+AXP,Moat,eps,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 4,False,
+AXP,Financial strength,book_growth,Book value per share growth,6% a year or more,8.8% a year,True,"For banks and insurers, debt and margin tests do not apply: borrowing is their raw material."
+AXP,Management,shares,Share count,Flat or falling over 10 years,-31% over 10 years,True,Falling means buybacks; rising means owners are being diluted.
+AXP,Management,dollar_test,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$4.68 of market value per $1 retained,True,"Kept $35.8B, market value changed $167.8B."
+AXP,Management,retained_return,Return on retained earnings,12% or more over 5 years,24%,True,Growth in earnings per share per dollar of earnings kept.
+MCO,Moat,roe,Return on equity,15% or more in 8 of 10 years,8 of 8 years (latest 65%),True,
+MCO,Moat,roic,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 31%),True,
+MCO,Moat,gross_margin,Gross margin,40% or more (10-year median),72%,True,
+MCO,Moat,net_margin,Net profit margin,10% or more (10-year median),29%,True,20% or more is excellent.
+MCO,Moat,capex,Capital spending / net income,50% or less (10-year median),11%,True,
+MCO,Moat,eps,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 2,True,
+MCO,Financial strength,debt_years,Years of earnings to repay debt,4 years or fewer,2.8 years,True,
+MCO,Financial strength,debt_to_equity,Debt / equity,0.5 or less,1.73,False,
+MCO,Financial strength,interest_cover,Interest coverage,Operating income 8x interest or more,15.7x,True,
+MCO,Financial strength,current_ratio,Current ratio,1.0 or more,1.74,True,
+MCO,Management,shares,Share count,Flat or falling over 10 years,-12% over 10 years,True,Falling means buybacks; rising means owners are being diluted.
+MCO,Management,dollar_test,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$5.64 of market value per $1 retained,True,"Kept $6.8B, market value changed $38.6B."
+MCO,Management,retained_return,Return on retained earnings,12% or more over 5 years,11%,False,Growth in earnings per share per dollar of earnings kept.
+OXY,Moat,roe,Return on equity,15% or more in 8 of 10 years,3 of 10 years (latest 5%),False,
+OXY,Moat,roic,Return on invested capital,12% or more in 8 of 10 years,2 of 10 years (latest 5%),False,
+OXY,Moat,gross_margin,Gross margin,40% or more (10-year median),87%,True,
+OXY,Moat,net_margin,Net profit margin,10% or more (10-year median),10%,False,
+OXY,Moat,capex,Capital spending / net income,50% or less (10-year median),124%,False,
+OXY,Moat,eps,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 5,False,
+OXY,Financial strength,debt_years,Years of earnings to repay debt,4 years or fewer,13.3 years,False,
+OXY,Financial strength,debt_to_equity,Debt / equity,0.5 or less,0.59,False,
+OXY,Financial strength,interest_cover,Interest coverage,Operating income 8x interest or more,3.9x,False,
+OXY,Financial strength,current_ratio,Current ratio,1.0 or more,0.94,False,
+OXY,Management,shares,Share count,Flat or falling over 10 years,+31% over 10 years,False,Falling means buybacks; rising means owners are being diluted.
+OXY,Management,dollar_test,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$1.34 of market value per $1 retained,True,"Kept $17.9B, market value changed $24.0B."
+OXY,Management,retained_return,Return on retained earnings,12% or more over 5 years,122%,True,Growth in earnings per share per dollar of earnings kept.
+CVX,Moat,roe,Return on equity,15% or more in 8 of 10 years,1 of 10 years (latest 7%),False,
+CVX,Moat,roic,Return on invested capital,12% or more in 8 of 10 years,2 of 10 years (latest 7%),False,
+CVX,Moat,gross_margin,Gross margin,40% or more (10-year median),43%,True,
+CVX,Moat,net_margin,Net profit margin,10% or more (10-year median),8%,False,
+CVX,Moat,capex,Capital spending / net income,50% or less (10-year median),93%,False,
+CVX,Moat,eps,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 6,False,
+CVX,Financial strength,debt_years,Years of earnings to repay debt,4 years or fewer,3.3 years,True,
+CVX,Financial strength,debt_to_equity,Debt / equity,0.5 or less,0.22,True,
+CVX,Financial strength,interest_cover,Interest coverage,Operating income 8x interest or more,17.2x,True,
+CVX,Financial strength,current_ratio,Current ratio,1.0 or more,1.15,True,
+CVX,Management,shares,Share count,Flat or falling over 10 years,-1% over 10 years,True,Falling means buybacks; rising means owners are being diluted.
+CVX,Management,dollar_test,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$2.66 of market value per $1 retained,True,"Kept $45.4B, market value changed $120.5B."
+CVX,Management,retained_return,Return on retained earnings,12% or more over 5 years,40%,True,Growth in earnings per share per dollar of earnings kept.
+KHC,Moat,roe,Return on equity,15% or more in 8 of 10 years,1 of 10 years (latest -13%),False,
+KHC,Moat,roic,Return on invested capital,12% or more in 8 of 10 years,0 of 10 years (latest -7%),False,
+KHC,Moat,gross_margin,Gross margin,40% or more (10-year median),34%,False,
+KHC,Moat,net_margin,Net profit margin,10% or more (10-year median),8%,False,
+KHC,Moat,capex,Capital spending / net income,50% or less (10-year median),38%,True,
+KHC,Moat,eps,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Down over 10 years; fell in 4,False,
+KHC,Financial strength,debt_years,Years of earnings to repay debt,4 years or fewer,Loss in the latest year,False,
+KHC,Financial strength,debt_to_equity,Debt / equity,0.5 or less,0.51,False,
+KHC,Financial strength,interest_cover,Interest coverage,Operating income 8x interest or more,-4.9x,False,
+KHC,Financial strength,current_ratio,Current ratio,1.0 or more,1.15,True,
+KHC,Management,shares,Share count,Flat or falling over 10 years,+1% over 10 years,True,Falling means buybacks; rising means owners are being diluted.
+KHC,Management,dollar_test,The $1 test (5 years),Each $1 retained adds $1 of market value,n/a,,Needs five years of prices and earnings kept in the business.
+KHC,Management,retained_return,Return on retained earnings,12% or more,n/a,,
+PEP,Moat,roe,Return on equity,15% or more in 8 of 10 years,10 of 10 years (latest 43%),True,
+PEP,Moat,roic,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 17%),True,
+PEP,Moat,gross_margin,Gross margin,40% or more (10-year median),55%,True,
+PEP,Moat,net_margin,Net profit margin,10% or more (10-year median),10%,True,
+PEP,Moat,capex,Capital spending / net income,50% or less (10-year median),58%,False,
+PEP,Moat,eps,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 4,False,
+PEP,Financial strength,debt_years,Years of earnings to repay debt,4 years or fewer,5.6 years,False,
+PEP,Financial strength,debt_to_equity,Debt / equity,0.5 or less,2.27,False,
+PEP,Financial strength,interest_cover,Interest coverage,Operating income 8x interest or more,10.3x,True,
+PEP,Financial strength,current_ratio,Current ratio,1.0 or more,0.85,False,
+PEP,Management,shares,Share count,Flat or falling over 10 years,-8% over 10 years,True,Falling means buybacks; rising means owners are being diluted.
+PEP,Management,dollar_test,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$-0.46 of market value per $1 retained,False,"Kept $9.9B, market value changed -$4.5B."
+PEP,Management,retained_return,Return on retained earnings,12% or more over 5 years,12%,True,Growth in earnings per share per dollar of earnings kept.
+PG,Moat,roe,Return on equity,15% or more in 8 of 10 years,9 of 10 years (latest 30%),True,
+PG,Moat,roic,Return on invested capital,12% or more in 8 of 10 years,9 of 10 years (latest 20%),True,
+PG,Moat,gross_margin,Gross margin,40% or more (10-year median),50%,True,
+PG,Moat,net_margin,Net profit margin,10% or more (10-year median),18%,True,
+PG,Moat,capex,Capital spending / net income,50% or less (10-year median),23%,True,
+PG,Moat,eps,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 2,True,
+PG,Financial strength,debt_years,Years of earnings to repay debt,4 years or fewer,2.1 years,True,
+PG,Financial strength,debt_to_equity,Debt / equity,0.5 or less,0.63,False,
+PG,Financial strength,interest_cover,Interest coverage,Operating income 8x interest or more,22.5x,True,
+PG,Financial strength,current_ratio,Current ratio,1.0 or more,0.68,False,
+PG,Management,shares,Share count,Flat or falling over 10 years,-15% over 10 years,True,Falling means buybacks; rising means owners are being diluted.
+PG,Management,dollar_test,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$0.35 of market value per $1 retained,False,"Kept $29.1B, market value changed $10.1B."
+PG,Management,retained_return,Return on retained earnings,12% or more over 5 years,10%,False,Growth in earnings per share per dollar of earnings kept.
+CL,Moat,roe,Return on equity,15% or more in 8 of 10 years,7 of 7 years (latest 1603%),True,
+CL,Moat,roic,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 38%),True,
+CL,Moat,gross_margin,Gross margin,40% or more (10-year median),60%,True,
+CL,Moat,net_margin,Net profit margin,10% or more (10-year median),14%,True,
+CL,Moat,capex,Capital spending / net income,50% or less (10-year median),25%,True,
+CL,Moat,eps,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 4,False,
+CL,Financial strength,debt_years,Years of earnings to repay debt,4 years or fewer,3.7 years,True,
+CL,Financial strength,debt_to_equity,Debt / equity,0.5 or less,145.17,False,
+CL,Financial strength,interest_cover,Interest coverage,Operating income 8x interest or more,12.4x,True,
+CL,Financial strength,current_ratio,Current ratio,1.0 or more,0.83,False,
+CL,Management,shares,Share count,Flat or falling over 10 years,-11% over 10 years,True,Falling means buybacks; rising means owners are being diluted.
+CL,Management,dollar_test,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$-3.47 of market value per $1 retained,False,"Kept $2.5B, market value changed -$8.8B."
+CL,Management,retained_return,Return on retained earnings,12% or more over 5 years,-17%,False,Growth in earnings per share per dollar of earnings kept.
+HSY,Moat,roe,Return on equity,15% or more in 8 of 10 years,10 of 10 years (latest 19%),True,
+HSY,Moat,roic,Return on invested capital,12% or more in 8 of 10 years,9 of 10 years (latest 12%),True,
+HSY,Moat,gross_margin,Gross margin,40% or more (10-year median),45%,True,
+HSY,Moat,net_margin,Net profit margin,10% or more (10-year median),15%,True,
+HSY,Moat,capex,Capital spending / net income,50% or less (10-year median),33%,True,
+HSY,Moat,eps,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 2,True,
+HSY,Financial strength,debt_years,Years of earnings to repay debt,4 years or fewer,6.1 years,False,
+HSY,Financial strength,debt_to_equity,Debt / equity,0.5 or less,1.17,False,
+HSY,Financial strength,interest_cover,Interest coverage,Operating income 8x interest or more,6.4x,False,
+HSY,Financial strength,current_ratio,Current ratio,1.0 or more,1.19,True,
+HSY,Management,shares,Share count,Flat or falling over 10 years,Not reported,,The company reports share counts only by share class.
+HSY,Management,dollar_test,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$1.80 of market value per $1 retained,True,"Kept $3.6B, market value changed $6.4B."
+HSY,Management,retained_return,Return on retained earnings,12% or more over 5 years,-11%,False,Growth in earnings per share per dollar of earnings kept.
+JNJ,Moat,roe,Return on equity,15% or more in 8 of 10 years,9 of 10 years (latest 35%),True,
+JNJ,Moat,roic,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 28%),True,
+JNJ,Moat,gross_margin,Gross margin,40% or more (10-year median),68%,True,
+JNJ,Moat,net_margin,Net profit margin,10% or more (10-year median),21%,True,20% or more is excellent.
+JNJ,Moat,capex,Capital spending / net income,50% or less (10-year median),23%,True,
+JNJ,Moat,eps,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 4,False,
+JNJ,Financial strength,debt_years,Years of earnings to repay debt,4 years or fewer,1.9 years,True,
+JNJ,Financial strength,debt_to_equity,Debt / equity,0.5 or less,0.61,False,
+JNJ,Financial strength,interest_cover,Interest coverage,Operating income 8x interest or more,34.6x,True,
+JNJ,Financial strength,current_ratio,Current ratio,1.0 or more,1.03,True,
+JNJ,Management,shares,Share count,Flat or falling over 10 years,-14% over 10 years,True,Falling means buybacks; rising means owners are being diluted.
+JNJ,Management,dollar_test,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$1.50 of market value per $1 retained,True,"Kept $56.2B, market value changed $84.1B."
+JNJ,Management,retained_return,Return on retained earnings,12% or more over 5 years,25%,True,Growth in earnings per share per dollar of earnings kept.
+COST,Moat,roe,Return on equity,15% or more in 8 of 10 years,10 of 10 years (latest 28%),True,
+COST,Moat,roic,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 41%),True,
+COST,Moat,gross_margin,Gross margin,40% or more (10-year median),13%,False,
+COST,Moat,net_margin,Net profit margin,10% or more (10-year median),3%,False,
+COST,Moat,capex,Capital spending / net income,50% or less (10-year median),70%,False,
+COST,Moat,eps,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 0,True,
+COST,Financial strength,debt_years,Years of earnings to repay debt,4 years or fewer,0.7 years,True,
+COST,Financial strength,debt_to_equity,Debt / equity,0.5 or less,0.17,True,
+COST,Financial strength,interest_cover,Interest coverage,Operating income 8x interest or more,80.6x,True,
+COST,Financial strength,current_ratio,Current ratio,1.0 or more,1.06,True,
+COST,Management,shares,Share count,Flat or falling over 10 years,+1% over 10 years,True,Falling means buybacks; rising means owners are being diluted.
+COST,Management,dollar_test,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$10.79 of market value per $1 retained,True,"Kept $20.4B, market value changed $220.1B."
+COST,Management,retained_return,Return on retained earnings,12% or more over 5 years,21%,True,Growth in earnings per share per dollar of earnings kept.
+WMT,Moat,roe,Return on equity,15% or more in 8 of 10 years,7 of 10 years (latest 23%),False,
+WMT,Moat,roic,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 18%),True,
+WMT,Moat,gross_margin,Gross margin,40% or more (10-year median),25%,False,
+WMT,Moat,net_margin,Net profit margin,10% or more (10-year median),2%,False,
+WMT,Moat,capex,Capital spending / net income,50% or less (10-year median),112%,False,
+WMT,Moat,eps,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 5,False,
+WMT,Financial strength,debt_years,Years of earnings to repay debt,4 years or fewer,2.0 years,True,
+WMT,Financial strength,debt_to_equity,Debt / equity,0.5 or less,0.45,True,
+WMT,Financial strength,interest_cover,Interest coverage,Operating income 8x interest or more,12.9x,True,
+WMT,Financial strength,current_ratio,Current ratio,1.0 or more,0.79,False,
+WMT,Management,shares,Share count,Flat or falling over 10 years,-17% over 10 years,True,Falling means buybacks; rising means owners are being diluted.
+WMT,Management,dollar_test,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$11.21 of market value per $1 retained,True,"Kept $49.6B, market value changed $555.8B."
+WMT,Management,retained_return,Return on retained earnings,12% or more over 5 years,19%,True,Growth in earnings per share per dollar of earnings kept.
+HD,Moat,roe,Return on equity,15% or more in 8 of 10 years,7 of 7 years (latest 146%),True,
+HD,Moat,roic,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 26%),True,
+HD,Moat,gross_margin,Gross margin,40% or more (10-year median),34%,False,
+HD,Moat,net_margin,Net profit margin,10% or more (10-year median),10%,False,
+HD,Moat,capex,Capital spending / net income,50% or less (10-year median),22%,True,
+HD,Moat,eps,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 3,False,
+HD,Financial strength,debt_years,Years of earnings to repay debt,4 years or fewer,3.8 years,True,
+HD,Financial strength,debt_to_equity,Debt / equity,0.5 or less,4.20,False,
+HD,Financial strength,interest_cover,Interest coverage,Operating income 8x interest or more,8.7x,True,
+HD,Financial strength,current_ratio,Current ratio,1.0 or more,1.06,True,
+HD,Management,shares,Share count,Flat or falling over 10 years,-22% over 10 years,True,Falling means buybacks; rising means owners are being diluted.
+HD,Management,dollar_test,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$2.22 of market value per $1 retained,True,"Kept $36.4B, market value changed $80.8B."
+HD,Management,retained_return,Return on retained earnings,12% or more over 5 years,6%,False,Growth in earnings per share per dollar of earnings kept.
+LOW,Moat,roe,Return on equity,15% or more in 8 of 10 years,5 of 5 years (latest 342%),True,
+LOW,Moat,roic,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 32%),True,
+LOW,Moat,gross_margin,Gross margin,40% or more (10-year median),33%,False,
+LOW,Moat,net_margin,Net profit margin,10% or more (10-year median),7%,False,
+LOW,Moat,capex,Capital spending / net income,50% or less (10-year median),32%,True,
+LOW,Moat,eps,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 4,False,
+LOW,Financial strength,debt_years,Years of earnings to repay debt,4 years or fewer,6.0 years,False,
+LOW,Financial strength,debt_to_equity,Debt / equity,0.5 or less,Negative equity,False,"Liabilities exceed assets on the balance sheet, usually after large buybacks funded with debt."
+LOW,Financial strength,interest_cover,Interest coverage,Operating income 8x interest or more,7.2x,False,
+LOW,Financial strength,current_ratio,Current ratio,1.0 or more,1.08,True,
+LOW,Management,shares,Share count,Flat or falling over 10 years,-40% over 10 years,True,Falling means buybacks; rising means owners are being diluted.
+LOW,Management,dollar_test,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$1.01 of market value per $1 retained,True,"Kept $24.1B, market value changed $24.4B."
+LOW,Management,retained_return,Return on retained earnings,12% or more over 5 years,10%,False,Growth in earnings per share per dollar of earnings kept.
+MCD,Moat,roe,Return on equity,15% or more in 8 of 10 years,Negative equity,,"Buybacks have pushed shareholders' equity below zero, so return on equity is not meaningful. Return on invested capital is used instead."
+MCD,Moat,roic,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 27%),True,
+MCD,Moat,gross_margin,Gross margin,40% or more (10-year median),Not reported,,The company does not report a cost of revenue line.
+MCD,Moat,net_margin,Net profit margin,10% or more (10-year median),28%,True,20% or more is excellent.
+MCD,Moat,capex,Capital spending / net income,50% or less (10-year median),35%,True,
+MCD,Moat,eps,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 3,False,
+MCD,Financial strength,debt_years,Years of earnings to repay debt,4 years or fewer,4.8 years,False,
+MCD,Financial strength,debt_to_equity,Debt / equity,0.5 or less,Negative equity,False,"Liabilities exceed assets on the balance sheet, usually after large buybacks funded with debt."
+MCD,Financial strength,interest_cover,Interest coverage,Operating income 8x interest or more,7.8x,False,
+MCD,Financial strength,current_ratio,Current ratio,1.0 or more,0.95,False,
+MCD,Management,shares,Share count,Flat or falling over 10 years,-24% over 10 years,True,Falling means buybacks; rising means owners are being diluted.
+MCD,Management,dollar_test,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$3.76 of market value per $1 retained,True,"Kept $16.4B, market value changed $61.6B."
+MCD,Management,retained_return,Return on retained earnings,12% or more over 5 years,25%,True,Growth in earnings per share per dollar of earnings kept.
+NKE,Moat,roe,Return on equity,15% or more in 8 of 10 years,10 of 10 years (latest 22%),True,
+NKE,Moat,roic,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 21%),True,
+NKE,Moat,gross_margin,Gross margin,40% or more (10-year median),44%,True,
+NKE,Moat,net_margin,Net profit margin,10% or more (10-year median),10%,True,
+NKE,Moat,capex,Capital spending / net income,50% or less (10-year median),21%,True,
+NKE,Moat,eps,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Down over 10 years; fell in 5,False,
+NKE,Financial strength,debt_years,Years of earnings to repay debt,4 years or fewer,2.6 years,True,
+NKE,Financial strength,debt_to_equity,Debt / equity,0.5 or less,0.53,False,
+NKE,Financial strength,interest_cover,Interest coverage,Operating income 8x interest or more,Not reported,,
+NKE,Financial strength,current_ratio,Current ratio,1.0 or more,1.96,True,
+NKE,Management,shares,Share count,Flat or falling over 10 years,-15% over 10 years,True,Falling means buybacks; rising means owners are being diluted.
+NKE,Management,dollar_test,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$-12.17 of market value per $1 retained,False,"Kept $12.4B, market value changed -$151.2B."
+NKE,Management,retained_return,Return on retained earnings,12% or more over 5 years,-18%,False,Growth in earnings per share per dollar of earnings kept.
+V,Moat,roe,Return on equity,15% or more in 8 of 10 years,10 of 10 years (latest 64%),True,
+V,Moat,roic,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 52%),True,
+V,Moat,gross_margin,Gross margin,40% or more (10-year median),Not reported,,The company does not report a cost of revenue line.
+V,Moat,net_margin,Net profit margin,10% or more (10-year median),51%,True,20% or more is excellent.
+V,Moat,capex,Capital spending / net income,50% or less (10-year median),7%,True,
+V,Moat,eps,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 1,True,
+V,Financial strength,debt_years,Years of earnings to repay debt,4 years or fewer,0.9 years,True,
+V,Financial strength,debt_to_equity,Debt / equity,0.5 or less,0.61,False,
+V,Financial strength,interest_cover,Interest coverage,Operating income 8x interest or more,37.1x,True,
+V,Financial strength,current_ratio,Current ratio,1.0 or more,0.97,False,
+V,Management,shares,Share count,Flat or falling over 10 years,Not reported,,The company reports share counts only by share class.
+V,Management,dollar_test,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$3.28 of market value per $1 retained,True,"Kept $74.6B, market value changed $244.8B."
+V,Management,retained_return,Return on retained earnings,12% or more over 5 years,15%,True,Growth in earnings per share per dollar of earnings kept.
+MA,Moat,roe,Return on equity,15% or more in 8 of 10 years,10 of 10 years (latest 210%),True,
+MA,Moat,roic,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 94%),True,
+MA,Moat,gross_margin,Gross margin,40% or more (10-year median),Not reported,,The company does not report a cost of revenue line.
+MA,Moat,net_margin,Net profit margin,10% or more (10-year median),45%,True,20% or more is excellent.
+MA,Moat,capex,Capital spending / net income,50% or less (10-year median),5%,True,
+MA,Moat,eps,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 2,True,
+MA,Financial strength,debt_years,Years of earnings to repay debt,4 years or fewer,1.3 years,True,
+MA,Financial strength,debt_to_equity,Debt / equity,0.5 or less,2.46,False,
+MA,Financial strength,interest_cover,Interest coverage,Operating income 8x interest or more,26.2x,True,
+MA,Financial strength,current_ratio,Current ratio,1.0 or more,1.03,True,
+MA,Management,shares,Share count,Flat or falling over 10 years,-20% over 10 years,True,Falling means buybacks; rising means owners are being diluted.
+MA,Management,dollar_test,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$3.56 of market value per $1 retained,True,"Kept $46.6B, market value changed $166.0B."
+MA,Management,retained_return,Return on retained earnings,12% or more over 5 years,20%,True,Growth in earnings per share per dollar of earnings kept.
+MSFT,Moat,roe,Return on equity,15% or more in 8 of 10 years,10 of 10 years (latest 34%),True,
+MSFT,Moat,roic,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 31%),True,
+MSFT,Moat,gross_margin,Gross margin,40% or more (10-year median),68%,True,
+MSFT,Moat,net_margin,Net profit margin,10% or more (10-year median),35%,True,20% or more is excellent.
+MSFT,Moat,capex,Capital spending / net income,50% or less (10-year median),37%,True,
+MSFT,Moat,eps,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 1,True,
+MSFT,Financial strength,debt_years,Years of earnings to repay debt,4 years or fewer,0.3 years,True,
+MSFT,Financial strength,debt_to_equity,Debt / equity,0.5 or less,0.09,True,
+MSFT,Financial strength,interest_cover,Interest coverage,Operating income 8x interest or more,50.9x,True,
+MSFT,Financial strength,current_ratio,Current ratio,1.0 or more,1.23,True,
+MSFT,Management,shares,Share count,Flat or falling over 10 years,-7% over 10 years,True,Falling means buybacks; rising means owners are being diluted.
+MSFT,Management,dollar_test,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$2.13 of market value per $1 retained,True,"Kept $358.6B, market value changed $763.5B."
+MSFT,Management,retained_return,Return on retained earnings,12% or more over 5 years,21%,True,Growth in earnings per share per dollar of earnings kept.
+GOOGL,Moat,roe,Return on equity,15% or more in 8 of 10 years,9 of 10 years (latest 36%),True,
+GOOGL,Moat,roic,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 29%),True,
+GOOGL,Moat,gross_margin,Gross margin,40% or more (10-year median),57%,True,
+GOOGL,Moat,net_margin,Net profit margin,10% or more (10-year median),22%,True,20% or more is excellent.
+GOOGL,Moat,capex,Capital spending / net income,50% or less (10-year median),54%,False,
+GOOGL,Moat,eps,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 9 years; fell in 2,True,
+GOOGL,Financial strength,debt_years,Years of earnings to repay debt,4 years or fewer,0.4 years,True,
+GOOGL,Financial strength,debt_to_equity,Debt / equity,0.5 or less,0.12,True,
+GOOGL,Financial strength,interest_cover,Interest coverage,Operating income 8x interest or more,175.3x,True,
+GOOGL,Financial strength,current_ratio,Current ratio,1.0 or more,2.01,True,
+GOOGL,Management,shares,Share count,Flat or falling over 10 years,-13% over 9 years,True,Falling means buybacks; rising means owners are being diluted.
+GOOGL,Management,dollar_test,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$6.19 of market value per $1 retained,True,"Kept $424.7B, market value changed $2.6T."
+GOOGL,Management,retained_return,Return on retained earnings,12% or more over 5 years,24%,True,Growth in earnings per share per dollar of earnings kept.
+AMZN,Moat,roe,Return on equity,15% or more in 8 of 10 years,7 of 10 years (latest 22%),False,
+AMZN,Moat,roic,Return on invested capital,12% or more in 8 of 10 years,9 of 10 years (latest 20%),True,
+AMZN,Moat,gross_margin,Gross margin,40% or more (10-year median),42%,True,
+AMZN,Moat,net_margin,Net profit margin,10% or more (10-year median),5%,False,
+AMZN,Moat,capex,Capital spending / net income,50% or less (10-year median),173%,False,
+AMZN,Moat,eps,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 1,True,
+AMZN,Financial strength,debt_years,Years of earnings to repay debt,4 years or fewer,0.9 years,True,
+AMZN,Financial strength,debt_to_equity,Debt / equity,0.5 or less,0.17,True,
+AMZN,Financial strength,interest_cover,Interest coverage,Operating income 8x interest or more,35.2x,True,
+AMZN,Financial strength,current_ratio,Current ratio,1.0 or more,1.05,True,
+AMZN,Management,shares,Share count,Flat or falling over 10 years,+13% over 10 years,False,Falling means buybacks; rising means owners are being diluted.
+AMZN,Management,dollar_test,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$4.33 of market value per $1 retained,True,"Kept $198.0B, market value changed $856.8B."
+AMZN,Management,retained_return,Return on retained earnings,12% or more over 5 years,27%,True,Growth in earnings per share per dollar of earnings kept.
+META,Moat,roe,Return on equity,15% or more in 8 of 10 years,10 of 10 years (latest 30%),True,
+META,Moat,roic,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 29%),True,
+META,Moat,gross_margin,Gross margin,40% or more (10-year median),82%,True,
+META,Moat,net_margin,Net profit margin,10% or more (10-year median),34%,True,20% or more is excellent.
+META,Moat,capex,Capital spending / net income,50% or less (10-year median),61%,False,
+META,Moat,eps,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 3,False,
+META,Financial strength,debt_years,Years of earnings to repay debt,4 years or fewer,1.0 years,True,
+META,Financial strength,debt_to_equity,Debt / equity,0.5 or less,0.27,True,
+META,Financial strength,interest_cover,Interest coverage,Operating income 8x interest or more,71.5x,True,
+META,Financial strength,current_ratio,Current ratio,1.0 or more,2.60,True,
+META,Management,shares,Share count,Flat or falling over 10 years,-10% over 10 years,True,Falling means buybacks; rising means owners are being diluted.
+META,Management,dollar_test,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$4.29 of market value per $1 retained,True,"Kept $214.1B, market value changed $918.4B."
+META,Management,retained_return,Return on retained earnings,12% or more over 5 years,17%,True,Growth in earnings per share per dollar of earnings kept.
+NVDA,Moat,roe,Return on equity,15% or more in 8 of 10 years,10 of 10 years (latest 101%),True,
+NVDA,Moat,roic,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 94%),True,
+NVDA,Moat,gross_margin,Gross margin,40% or more (10-year median),62%,True,
+NVDA,Moat,net_margin,Net profit margin,10% or more (10-year median),33%,True,20% or more is excellent.
+NVDA,Moat,capex,Capital spending / net income,50% or less (10-year median),5%,True,
+NVDA,Moat,eps,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 2,True,
+NVDA,Financial strength,debt_years,Years of earnings to repay debt,4 years or fewer,0.1 years,True,
+NVDA,Financial strength,debt_to_equity,Debt / equity,0.5 or less,0.05,True,
+NVDA,Financial strength,interest_cover,Interest coverage,Operating income 8x interest or more,503.4x,True,
+NVDA,Financial strength,current_ratio,Current ratio,1.0 or more,3.91,True,
+NVDA,Management,shares,Share count,Flat or falling over 10 years,+8% over 10 years,False,Falling means buybacks; rising means owners are being diluted.
+NVDA,Management,dollar_test,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$18.28 of market value per $1 retained,True,"Kept $233.8B, market value changed $4.3T."
+NVDA,Management,retained_return,Return on retained earnings,12% or more over 5 years,50%,True,Growth in earnings per share per dollar of earnings kept.
+ORCL,Moat,roe,Return on equity,15% or more in 8 of 10 years,7 of 8 years (latest 54%),True,
+ORCL,Moat,roic,Return on invested capital,12% or more in 8 of 10 years,9 of 10 years (latest 13%),True,
+ORCL,Moat,gross_margin,Gross margin,40% or more (10-year median),Not reported,,The company does not report a cost of revenue line.
+ORCL,Moat,net_margin,Net profit margin,10% or more (10-year median),23%,True,20% or more is excellent.
+ORCL,Moat,capex,Capital spending / net income,50% or less (10-year median),57%,False,
+ORCL,Moat,eps,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 2,True,
+ORCL,Financial strength,debt_years,Years of earnings to repay debt,4 years or fewer,7.6 years,False,
+ORCL,Financial strength,debt_to_equity,Debt / equity,0.5 or less,3.05,False,
+ORCL,Financial strength,interest_cover,Interest coverage,Operating income 8x interest or more,4.5x,False,
+ORCL,Financial strength,current_ratio,Current ratio,1.0 or more,1.11,True,
+ORCL,Management,shares,Share count,Flat or falling over 10 years,-32% over 10 years,True,Falling means buybacks; rising means owners are being diluted.
+ORCL,Management,dollar_test,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$12.66 of market value per $1 retained,True,"Kept $33.2B, market value changed $420.0B."
+ORCL,Management,retained_return,Return on retained earnings,12% or more over 5 years,11%,False,Growth in earnings per share per dollar of earnings kept.
+ADBE,Moat,roe,Return on equity,15% or more in 8 of 10 years,10 of 10 years (latest 55%),True,
+ADBE,Moat,roic,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 62%),True,
+ADBE,Moat,gross_margin,Gross margin,40% or more (10-year median),87%,True,
+ADBE,Moat,net_margin,Net profit margin,10% or more (10-year median),27%,True,20% or more is excellent.
+ADBE,Moat,capex,Capital spending / net income,50% or less (10-year median),9%,True,
+ADBE,Moat,eps,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 1,True,
+ADBE,Financial strength,debt_years,Years of earnings to repay debt,4 years or fewer,0.9 years,True,
+ADBE,Financial strength,debt_to_equity,Debt / equity,0.5 or less,0.53,False,
+ADBE,Financial strength,interest_cover,Interest coverage,Operating income 8x interest or more,33.1x,True,
+ADBE,Financial strength,current_ratio,Current ratio,1.0 or more,1.00,False,
+ADBE,Management,shares,Share count,Flat or falling over 10 years,-16% over 10 years,True,Falling means buybacks; rising means owners are being diluted.
+ADBE,Management,dollar_test,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$-3.43 of market value per $1 retained,False,"Kept $27.7B, market value changed -$94.9B."
+ADBE,Management,retained_return,Return on retained earnings,12% or more over 5 years,10%,False,Growth in earnings per share per dollar of earnings kept.
+TXN,Moat,roe,Return on equity,15% or more in 8 of 10 years,10 of 10 years (latest 30%),True,
+TXN,Moat,roic,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 19%),True,
+TXN,Moat,gross_margin,Gross margin,40% or more (10-year median),64%,True,
+TXN,Moat,net_margin,Net profit margin,10% or more (10-year median),35%,True,20% or more is excellent.
+TXN,Moat,capex,Capital spending / net income,50% or less (10-year median),26%,True,
+TXN,Moat,eps,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 3,False,
+TXN,Financial strength,debt_years,Years of earnings to repay debt,4 years or fewer,2.8 years,True,
+TXN,Financial strength,debt_to_equity,Debt / equity,0.5 or less,0.86,False,
+TXN,Financial strength,interest_cover,Interest coverage,Operating income 8x interest or more,11.1x,True,
+TXN,Financial strength,current_ratio,Current ratio,1.0 or more,4.35,True,
+TXN,Management,shares,Share count,Flat or falling over 10 years,-12% over 10 years,True,Falling means buybacks; rising means owners are being diluted.
+TXN,Management,dollar_test,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$0.81 of market value per $1 retained,False,"Kept $10.3B, market value changed $8.4B."
+TXN,Management,retained_return,Return on retained earnings,12% or more over 5 years,-5%,False,Growth in earnings per share per dollar of earnings kept.
+UNP,Moat,roe,Return on equity,15% or more in 8 of 10 years,10 of 10 years (latest 40%),True,
+UNP,Moat,roic,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 16%),True,
+UNP,Moat,gross_margin,Gross margin,40% or more (10-year median),Not reported,,The company does not report a cost of revenue line.
+UNP,Moat,net_margin,Net profit margin,10% or more (10-year median),28%,True,20% or more is excellent.
+UNP,Moat,capex,Capital spending / net income,50% or less (10-year median),54%,False,
+UNP,Moat,eps,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 4,False,
+UNP,Financial strength,debt_years,Years of earnings to repay debt,4 years or fewer,4.5 years,False,
+UNP,Financial strength,debt_to_equity,Debt / equity,0.5 or less,1.72,False,
+UNP,Financial strength,interest_cover,Interest coverage,Operating income 8x interest or more,7.5x,False,
+UNP,Financial strength,current_ratio,Current ratio,1.0 or more,0.91,False,
+UNP,Management,shares,Share count,Flat or falling over 10 years,-31% over 10 years,True,Falling means buybacks; rising means owners are being diluted.
+UNP,Management,dollar_test,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$-0.13 of market value per $1 retained,False,"Kept $18.2B, market value changed -$2.3B."
+UNP,Management,retained_return,Return on retained earnings,12% or more over 5 years,14%,True,Growth in earnings per share per dollar of earnings kept.
+INTC,Moat,roe,Return on equity,15% or more in 8 of 10 years,5 of 10 years (latest -0%),False,
+INTC,Moat,roic,Return on invested capital,12% or more in 8 of 10 years,6 of 10 years (latest -1%),False,
+INTC,Moat,gross_margin,Gross margin,40% or more (10-year median),56%,True,
+INTC,Moat,net_margin,Net profit margin,10% or more (10-year median),16%,True,
+INTC,Moat,capex,Capital spending / net income,50% or less (10-year median),94%,False,
+INTC,Moat,eps,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Down over 10 years; fell in 6,False,
+INTC,Financial strength,debt_years,Years of earnings to repay debt,4 years or fewer,Loss in the latest year,False,
+INTC,Financial strength,debt_to_equity,Debt / equity,0.5 or less,0.41,True,
+INTC,Financial strength,interest_cover,Interest coverage,Operating income 8x interest or more,-2.0x,False,
+INTC,Financial strength,current_ratio,Current ratio,1.0 or more,2.02,True,
+INTC,Management,shares,Share count,Flat or falling over 10 years,-7% over 10 years,True,Falling means buybacks; rising means owners are being diluted.
+INTC,Management,dollar_test,The $1 test (5 years),Each $1 retained adds $1 of market value,n/a,,Needs five years of prices and earnings kept in the business.
+INTC,Management,retained_return,Return on retained earnings,12% or more,n/a,,
+F,Moat,roe,Return on equity,15% or more in 8 of 10 years,3 of 10 years (latest -20%),False,
+F,Moat,roic,Return on invested capital,12% or more in 8 of 10 years,7 of 10 years (latest -37%),False,
+F,Moat,gross_margin,Gross margin,40% or more (10-year median),15%,False,
+F,Moat,net_margin,Net profit margin,10% or more (10-year median),2%,False,
+F,Moat,capex,Capital spending / net income,50% or less (10-year median),152%,False,
+F,Moat,eps,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Down over 10 years; fell in 6,False,
+F,Financial strength,debt_years,Years of earnings to repay debt,4 years or fewer,Loss in the latest year,False,
+F,Financial strength,debt_to_equity,Debt / equity,0.5 or less,n/a,,
+F,Financial strength,interest_cover,Interest coverage,Operating income 8x interest or more,-7.3x,False,
+F,Financial strength,current_ratio,Current ratio,1.0 or more,1.07,True,
+F,Management,shares,Share count,Flat or falling over 10 years,-1% over 10 years,True,Falling means buybacks; rising means owners are being diluted.
+F,Management,dollar_test,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$4.02 of market value per $1 retained,True,"Kept $4.5B, market value changed $18.0B."
+F,Management,retained_return,Return on retained earnings,12% or more over 5 years,-162%,False,Growth in earnings per share per dollar of earnings kept.
+JPM,Moat,roe,Return on equity,10% or more in 8 of 10 years,8 of 10 years (latest 16%),True,
+JPM,Moat,roa,Return on assets,1% or more (10-year median),1.26%,True,
+JPM,Moat,eps,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 2,True,
+JPM,Financial strength,book_growth,Book value per share growth,6% a year or more,7.1% a year,True,"For banks and insurers, debt and margin tests do not apply: borrowing is their raw material."
+JPM,Management,shares,Share count,Flat or falling over 10 years,-26% over 10 years,True,Falling means buybacks; rising means owners are being diluted.
+JPM,Management,dollar_test,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$2.89 of market value per $1 retained,True,"Kept $179.8B, market value changed $519.8B."
+JPM,Management,retained_return,Return on retained earnings,12% or more over 5 years,19%,True,Growth in earnings per share per dollar of earnings kept.
+BAC,Moat,roe,Return on equity,10% or more in 8 of 10 years,5 of 10 years (latest 10%),False,
+BAC,Moat,roa,Return on assets,1% or more (10-year median),0.86%,False,
+BAC,Moat,eps,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 3,False,
+BAC,Financial strength,book_growth,Book value per share growth,6% a year or more,5.7% a year,False,"For banks and insurers, debt and margin tests do not apply: borrowing is their raw material."
+BAC,Management,shares,Share count,Flat or falling over 10 years,-32% over 10 years,True,Falling means buybacks; rising means owners are being diluted.
+BAC,Management,dollar_test,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$1.67 of market value per $1 retained,True,"Kept $98.5B, market value changed $164.8B."
+BAC,Management,retained_return,Return on retained earnings,12% or more over 5 years,17%,True,Growth in earnings per share per dollar of earnings kept.
+CB,Moat,roe,Return on equity,10% or more in 8 of 10 years,5 of 10 years (latest 15%),False,
+CB,Moat,eps,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 3,False,
+CB,Financial strength,book_growth,Book value per share growth,6% a year or more,12.0% a year,True,"For banks and insurers, debt and margin tests do not apply: borrowing is their raw material."
+CB,Management,shares,Share count,Flat or falling over 10 years,-19% over 10 years,True,Falling means buybacks; rising means owners are being diluted.
+CB,Management,dollar_test,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$1.59 of market value per $1 retained,True,"Kept $35.3B, market value changed $56.1B."
+CB,Management,retained_return,Return on retained earnings,12% or more over 5 years,21%,True,Growth in earnings per share per dollar of earnings kept.
