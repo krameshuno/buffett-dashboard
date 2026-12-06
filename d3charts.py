@@ -1,4 +1,4 @@
-"""D3.js charts for the Streamlit dashboard.
+"""D3.js charts for the Streamlit dashboard (shared design with the econ dashboard).
 
 Each function builds a small self-contained HTML page (D3 from a CDN plus the
 chart code below) and renders it with st.iframe. Charts use a
@@ -134,12 +134,17 @@ def bar_chart(categories, values, *, dates: bool = True, y_label: str = "", fmt:
 
 
 def hbar_chart(labels, values, *, x_label: str = "", fmt: str = ".1f", suffix: str = "",
-               row_height: int = 26) -> None:
+               row_height: int = 26, signed: bool = True, prefix: str = "",
+               highlight: Sequence[str] = (), colors: Sequence[str] | None = None) -> None:
+    """Horizontal bars. signed=False drops the + sign (for levels such as prices);
+    highlight: labels drawn in gold to stand apart (for example, today's price);
+    colors: one color per bar, overriding the blue/orange default."""
     labels = [str(l) for l in labels]
     height = 40 + row_height * len(labels) + 30
     _render("hbar", {
         "labels": labels, "values": _nums(values),
-        "xLabel": x_label, "fmt": fmt, "suffix": suffix,
+        "xLabel": x_label, "fmt": fmt, "suffix": suffix, "signed": signed, "prefix": prefix,
+        "highlight": list(highlight), "colors": list(colors) if colors else None,
     }, height)
 
 
@@ -147,12 +152,17 @@ def heatmap(rows: Sequence[str], cols: Sequence, values, *, cols_are_dates: bool
             fmt: str = ".1f", suffix: str = "", center: float = 0.0, legend_label: str = "",
             low_color: str = ORANGE, high_color: str = BLUE, row_height: int = 24,
             clamp_quantile: float = 0.95, show_values: str = "auto", signed: bool = False,
-            hide=None, calendar: bool = False) -> None:
+            hide=None, calendar: bool = False, text=None, tips=None, extremes: bool = True,
+            legend_ticks: Sequence[str] | None = None, missing_label: str = "Not published") -> None:
     """values: list of rows, each a list of numbers (None = not published).
 
     low_color is used below `center`, high_color above it. Extreme values beyond the
     clamp quantile saturate; the tooltip always shows the true value.
     hide: same shape as values; True cells are left empty (e.g. months not reached yet).
+    text / tips: same shape as values; labels drawn in the cells and shown on hover, when the
+    color encodes something other than the number itself (for example, a value's distance
+    from a test's threshold). extremes=False skips the highest/lowest outlines.
+    legend_ticks: three labels for the legend's low, middle, and high ends.
     """
     height = 58 + row_height * len(rows) + 48
     _render("heatmap", {
@@ -164,6 +174,8 @@ def heatmap(rows: Sequence[str], cols: Sequence, values, *, cols_are_dates: bool
         "lowColor": low_color, "highColor": high_color, "clampQuantile": clamp_quantile,
         "showValues": show_values, "signed": signed, "calendar": calendar,
         "hide": hide or [[False] * len(cols) for _ in rows],
+        "text": text, "tips": tips, "extremes": extremes, "legendTicks": legend_ticks,
+        "missingLabel": missing_label,
     }, height)
 
 
@@ -484,7 +496,8 @@ function drawBar(spec, W, H) {
 
 // ---------- horizontal ranked bars ----------
 function drawHBar(spec, W, H) {
-  const fmt = signedFmt(spec);
+  const base = spec.signed === false ? makeFmt(spec) : signedFmt(spec);
+  const fmt = v => (v < 0 ? "-" : "") + (spec.prefix || "") + base(spec.signed === false ? Math.abs(v) : v).replace(/^-/, "");
   const labels = spec.labels, vals = spec.values;
   const tmp = d3.select("#chart").append("svg").attr("width", 10).attr("height", 10);
   const lw = d3.max(labels, l => { const t = tmp.append("text").attr("font-size", 12.5).text(l); const n = t.node().getComputedTextLength(); t.remove(); return n; }) || 80;
@@ -508,7 +521,7 @@ function drawHBar(spec, W, H) {
   g.selectAll(".bar").data(rows.filter(d => d[1] != null)).join("rect")
     .attr("x", d => Math.min(x(0), x(d[1]))).attr("width", d => Math.abs(x(d[1]) - x(0)))
     .attr("y", d => y(d[0])).attr("height", y.bandwidth()).attr("rx", 3)
-    .attr("fill", d => d[1] >= 0 ? THEME.positive : THEME.negative)
+    .attr("fill", d => spec.colors ? spec.colors[labels.indexOf(d[0])] : (spec.highlight || []).includes(d[0]) ? "#C98A00" : d[1] >= 0 ? THEME.positive : THEME.negative)
     .on("mousemove", (ev, d) => showTip(`<b>${d[0]}</b><br>${fmt(d[1])}`, ev)).on("mouseleave", hideTip);
   g.selectAll(".val").data(rows.filter(d => d[1] != null)).join("text")
     .attr("x", d => d[1] >= 0 ? x(d[1]) + 6 : x(d[1]) - 6).attr("y", d => y(d[0]) + y.bandwidth() / 2)
@@ -556,7 +569,8 @@ function drawHeatmap(spec, W, H) {
   g.selectAll(".cell").data(cells).join("rect")
     .attr("x", d => x(d.j)).attr("y", d => y(d.i)).attr("width", x.bandwidth()).attr("height", y.bandwidth()).attr("rx", 2)
     .attr("fill", d => d.v == null ? "url(#hatch)" : color(d.v))
-    .on("mousemove", (ev, d) => showTip(`<b>${rows[d.i]}</b><br><span class="k">${colLabel(cols[d.j])}</span><br>${d.v == null ? "Not published" : "<b>" + fmt(d.v) + "</b>"}`, ev))
+    .on("mousemove", (ev, d) => showTip(`<b>${rows[d.i]}</b><br><span class="k">${colLabel(cols[d.j])}</span><br>${
+        spec.tips && spec.tips[d.i][d.j] ? spec.tips[d.i][d.j] : d.v == null ? spec.missingLabel : "<b>" + (spec.text ? spec.text[d.i][d.j] : fmt(d.v)) + "</b>"}`, ev))
     .on("mouseleave", hideTip);
 
   const textColor = v => (d3.lab(color(v)).l > 62 ? "#161616" : "#F4F4F4");
@@ -565,7 +579,7 @@ function drawHeatmap(spec, W, H) {
     g.selectAll(".cv").data(cells.filter(d => d.v != null)).join("text")
       .attr("x", d => x(d.j) + x.bandwidth() / 2).attr("y", d => y(d.i) + y.bandwidth() / 2)
       .attr("text-anchor", "middle").attr("dominant-baseline", "central").attr("font-size", 11)
-      .attr("fill", d => textColor(d.v)).style("pointer-events", "none").text(d => fmt(d.v));
+      .attr("fill", d => textColor(d.v)).style("pointer-events", "none").text(d => spec.text ? spec.text[d.i][d.j] : fmt(d.v));
   }
 
   // x axis labels
@@ -579,6 +593,7 @@ function drawHeatmap(spec, W, H) {
     .attr("fill", THEME.muted).attr("font-size", 11.5).text(tf);
 
   // extremes: outline the highest and lowest cells, describe them under the grid
+  if (spec.extremes !== false) {
   const hiC = flat.reduce((a, b) => (b.v > a.v ? b : a)), loC = flat.reduce((a, b) => (b.v < a.v ? b : a));
   [[hiC, "▲"], [loC, "▼"]].forEach(([d, sym]) => {
     g.append("rect").attr("x", x(d.j) - 1.5).attr("y", y(d.i) - 1.5).attr("width", x.bandwidth() + 3).attr("height", y.bandwidth() + 3)
@@ -594,6 +609,7 @@ function drawHeatmap(spec, W, H) {
     note.append("tspan").text(spec.calendar ? ` ${cols[d.j]} ${rows[d.i]}     ` : ` ${rows[d.i]}, ${colLabel(cols[d.j])}     `);
   };
   part("▲", "Highest", hiC); part("▼", "Lowest", loC);
+  }
 
   // color legend
   const lgW = Math.min(220, w * 0.4), lgX = w - lgW, lgY = -34;
@@ -602,14 +618,14 @@ function drawHeatmap(spec, W, H) {
   d3.range(0, 1.0001, 0.1).forEach(t => lg.append("stop").attr("offset", t).attr("stop-color", interp(t)));
   g.append("rect").attr("x", lgX).attr("y", lgY).attr("width", lgW).attr("height", 9).attr("rx", 2).attr("fill", `url(#${gid})`);
   const lf = makeFmt(spec);
-  [[0, c - span, "start"], [0.5, c, "middle"], [1, c + span, "end"]].forEach(([t, v, a]) =>
+  [[0, c - span, "start"], [0.5, c, "middle"], [1, c + span, "end"]].forEach(([t, v, a], k) =>
     g.append("text").attr("x", lgX + t * lgW).attr("y", lgY + 22).attr("text-anchor", a).attr("fill", THEME.muted)
-      .attr("font-size", 11).text((t === 0 ? "≤ " : t === 1 ? "≥ " : "") + lf(v)));
+      .attr("font-size", 11).text(spec.legendTicks ? spec.legendTicks[k] : (t === 0 ? "≤ " : t === 1 ? "≥ " : "") + lf(v)));
   if (spec.legendLabel) g.append("text").attr("x", lgX - 10).attr("y", lgY + 8).attr("text-anchor", "end")
     .attr("fill", THEME.muted).attr("font-size", 11.5).text(spec.legendLabel);
   if (hasMissing) {
     g.append("rect").attr("x", 0).attr("y", lgY).attr("width", 12).attr("height", 9).attr("fill", "url(#hatch)").attr("stroke", "#5A5A5A");
-    g.append("text").attr("x", 17).attr("y", lgY + 8).attr("fill", THEME.muted).attr("font-size", 11.5).text("Not published");
+    g.append("text").attr("x", 17).attr("y", lgY + 8).attr("fill", THEME.muted).attr("font-size", 11.5).text(spec.missingLabel);
   }
 }
 

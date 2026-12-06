@@ -20,6 +20,15 @@ jobs:
     env:
       # The SEC asks automated requests to declare a name and contact email.
       SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
+      # Email alerts (see "Email alerts" in the README). Each may be a secret or a variable.
+      EMAIL_API_URL: ${{ secrets.EMAIL_API_URL || vars.EMAIL_API_URL }}
+      EMAIL_SOURCE: ${{ secrets.EMAIL_SOURCE || vars.EMAIL_SOURCE }}
+      EMAIL_TO: ${{ secrets.EMAIL_TO || vars.EMAIL_TO }}
+      EMAIL_SENDER_NAME: ${{ vars.EMAIL_SENDER_NAME }}
+      SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+      SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+      NOTIFY_EVERY_RUN: ${{ vars.NOTIFY_EVERY_RUN }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -32,6 +41,9 @@ jobs:
 
       - name: Install dependencies
         run: pip install -r requirements.txt
+
+      - name: Remember today's verdicts before updating
+        run: python notify.py snapshot
 
       - name: Collect financial statements (SEC)
         id: fundamentals
@@ -48,6 +60,11 @@ jobs:
         continue-on-error: true
         run: python collect_market.py
 
+      - name: Run the Buffett tests and valuation
+        id: process
+        continue-on-error: true
+        run: python process.py
+
       - name: Commit and push if data changed
         id: commit
         run: |
@@ -63,8 +80,18 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Email alerts
+        if: always()
+        env:
+          FAILED_STEPS: >-
+            ${{ steps.fundamentals.outcome == 'failure' && 'SEC financial statements,' || '' }}
+            ${{ steps.prices.outcome == 'failure' && 'Nasdaq prices,' || '' }}
+            ${{ steps.market.outcome == 'failure' && 'FRED market data,' || '' }}
+            ${{ steps.process.outcome == 'failure' && 'Buffett tests and valuation' || '' }}
+        run: python notify.py alert
+
       - name: Mark the run failed if any step failed
         if: >-
           steps.fundamentals.outcome == 'failure' || steps.prices.outcome == 'failure' ||
-          steps.market.outcome == 'failure'
+          steps.market.outcome == 'failure' || steps.process.outcome == 'failure'
         run: exit 1

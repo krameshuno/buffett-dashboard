@@ -1,0 +1,180 @@
+# Buffett Stock Dashboard
+
+A Streamlit dashboard that reads each company's 10-K filings and asks Warren Buffett's
+four questions:
+
+1. **Is it a good business?** Does it have a durable competitive advantage (a "moat")?
+2. **Is it conservatively financed?**
+3. **Is management treating owners well?**
+4. **Is the price sensible?** What is the business worth, and does today's price leave a
+   margin of safety?
+
+It answers in the context of the whole market's valuation, the **Buffett Indicator**
+(market value of U.S. corporate equities / GDP): the more expensive the market, the bigger
+the discount the dashboard asks for before calling a price good.
+
+Live dashboard: https://buffett-dashboard.streamlit.app
+
+> A rule-based reading of Buffett's published principles, built for learning. It is not
+> investment advice, and a verdict is not a recommendation to buy or sell.
+
+## How it works
+
+```
+SEC EDGAR (10-K figures) ──┐
+Nasdaq (prices)            ├─> GitHub Action (every weekday) ─> collect_*.py ─> process.py ─> buffett.py ─> data/*.csv ─> Streamlit app
+FRED (market, Treasury)  ──┘           commits only when something changed; emails alerts
+```
+
+| File | What it does |
+| --- | --- |
+| `config.py` | The watchlist, data sources, XBRL tags, and every Buffett threshold, in one place |
+| `sec.py` | Reads the SEC's free XBRL APIs and keeps the annual 10-K figures |
+| `collect_fundamentals.py` | Downloads each company's financials, but only after it files a new 10-K |
+| `collect_prices.py` | Daily and weekly closing prices and market value from Nasdaq |
+| `collect_market.py` | Corporate equity values, GDP, the S&P 500, and the 10-year Treasury yield from FRED |
+| `process.py` | Builds one row per company per fiscal year (fixing stock splits and odd share-count units) and the Buffett Indicator |
+| `buffett.py` | The tests, the valuation methods, and the verdict |
+| `notify.py` | Emails alerts when something worth knowing changes |
+| `app.py` | The dashboard (eight tabs) |
+| `d3charts.py` | D3.js charts: dark theme, IBM colorblind-safe palette, labeled peaks and lows |
+| `tests/` | Tests with fake SEC, Nasdaq, and FRED responses, so they run without network access |
+
+## The tabs
+
+| Tab | Shows |
+| --- | --- |
+| Verdict | The verdict, a plain-language summary, price vs. intrinsic value and buy-below price, and one card per question |
+| Moat | Returns on capital, margins, and earnings over 10 years, with a heat map of every year against every test |
+| Financial strength | Debt against earnings, interest coverage, current ratio (banks and insurers: book value growth) |
+| Management | Share count, buybacks and dividends, the $1 test, and the return on retained earnings |
+| Valuation | Interactive intrinsic value (growth, required return, margin of safety, maintenance spending), every method side by side, P/E and P/B history |
+| Market | The Buffett Indicator since 1950 with its trend, today's estimate, and the margin of safety it sets |
+| Watchlist | Every company against every test in one heat map, with intrinsic value and buy-below prices |
+| How we decide | Every rule and threshold |
+
+## The tests
+
+| Group | Test | Passes when |
+| --- | --- | --- |
+| Moat | Return on equity | 15% or more in 8 of 10 years |
+| Moat | Return on invested capital | 12% or more in 8 of 10 years |
+| Moat | Gross margin | 40% or more (10-year median) |
+| Moat | Net profit margin | 10% or more (10-year median) |
+| Moat | Capital spending / net income | 50% or less (10-year median) |
+| Moat | Earnings consistency | EPS higher than 10 years ago, down in no more than 2 years |
+| Financial strength | Years of earnings to repay debt | 4 or fewer |
+| Financial strength | Debt / equity | 0.5 or less |
+| Financial strength | Interest coverage | Operating income at least 8x interest |
+| Financial strength | Current ratio | 1.0 or more |
+| Management | Share count | Flat or falling over 10 years |
+| Management | The $1 test | Market value rose $1 or more for each $1 of earnings kept (5 years) |
+| Management | Return on retained earnings | 12% or more (5 years) |
+
+Banks and insurers (SEC industry codes 6000 to 6411) keep return on equity (10% or more),
+add return on assets for banks (1% or more) and book value per share growth (6% a year),
+and skip the margin, capital-spending, and debt tests. A company is **Strong** when it
+passes 75% or more of the tests that apply, **Mixed** from 50% to 75%, **Weak** below 50%.
+
+## Valuation
+
+- **Owner earnings** (Buffett, 1986 letter): net income + depreciation and amortization -
+  maintenance capital spending. Maintenance spending is not reported, so spending up to
+  the depreciation charge counts as maintenance and the rest as growth investment (the
+  Valuation tab can switch to the strictest version, all capital spending).
+- **Intrinsic value:** the 3-year average owner earnings per share, grown at the company's
+  historical rate (the lower of owner-earnings and EPS growth, capped at 12%) for five
+  years, fading to 3% by year 10 and 3% after that, discounted at 10% a year. Bear and
+  bull cases move the growth rate down and up.
+- **Banks and insurers:** justified price-to-book, (ROE - 3%) / (10% - 3%) x book value.
+- **Cross-checks:** earnings yield vs. the 10-year Treasury, the Graham number, price-to-book
+  vs. the level return on equity justifies, and the equity-bond method from *Buffettology*.
+- **Buy-below price** = intrinsic value x (1 - margin of safety). The margin of safety
+  follows the Buffett Indicator: 15% when the market is significantly undervalued, 20%,
+  25% at fair value, 30%, and 35% when it is significantly overvalued.
+
+## Verdicts
+
+| | Below buy-below price | Fair price | Expensive |
+| --- | --- | --- | --- |
+| Strong | Wonderful company at a good price | Wonderful company at a fair price | Wonderful company, wait for a better price |
+| Mixed | Cheap, but is the moat real? | No clear edge | Pass: mixed quality, full price |
+| Weak | Value trap risk | Pass: fails most tests | Pass: fails most tests |
+
+## Update schedule
+
+The workflow runs every weekday at 22:45 UTC (5:45 p.m. Eastern in winter), after the
+market closes. It updates prices every run and downloads a company's financial statements
+only when it has filed a new annual report. Any run can be started by hand from the
+Actions tab.
+
+## Email alerts
+
+An email goes out only when something worth knowing happens: a company crosses below (or
+back above) its buy-below price, a verdict changes, a new annual report is processed, the
+market moves to another Buffett Indicator band, or a step fails. Each email also lists the
+strong businesses trading at or below intrinsic value. Set the repository variable
+`NOTIFY_EVERY_RUN` to `true` to get an email after every run.
+
+Settings live in **Settings > Secrets and variables > Actions** (secrets or variables):
+
+| Name | Value |
+| --- | --- |
+| `EMAIL_API_URL` | The email web service URL (keep it a secret: it sends without a login) |
+| `EMAIL_SOURCE` | The address the service sends from |
+| `EMAIL_TO` | Recipients, comma-separated |
+| `EMAIL_SENDER_NAME` | Optional sender name (default "Buffett dashboard") |
+
+`SMTP_USERNAME` and `SMTP_PASSWORD` (for example a Gmail app password) work instead of the
+web service.
+
+## Setup
+
+1. **SEC contact.** The SEC requires automated requests to name a contact. Add a repository
+   variable `SEC_USER_AGENT` with a name and email, for example `Buffett Dashboard you@example.com`.
+2. **Run the workflow** once from the Actions tab to load the data.
+3. **Deploy** on [Streamlit Community Cloud](https://share.streamlit.io): new app, this
+   repository, branch `main`, file `app.py`.
+
+To change the watchlist, edit `WATCHLIST` in `config.py`; the next run adds the new companies.
+
+## Run it locally
+
+```bash
+python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+export SEC_USER_AGENT="Your Name you@example.com"
+python collect_fundamentals.py
+python collect_prices.py
+python collect_market.py
+python process.py
+streamlit run app.py
+```
+
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+## Limits
+
+- Companies tag the same line differently in XBRL; the dashboard tries several tags per
+  figure and shows "not reported" when none fits.
+- Companies that report share counts only by share class (Visa, Hershey) use a share count
+  estimated from Nasdaq's market value, and the share-count test is skipped for them.
+- Buybacks funded with debt can push equity below zero (Apple, McDonald's, Home Depot);
+  return on equity is then not meaningful, and return on invested capital carries the moat test.
+- One-time charges distort single years, which is why most tests look at ten years.
+
+## Data sources
+
+- U.S. Securities and Exchange Commission, [EDGAR XBRL APIs](https://www.sec.gov/search-filings/edgar-application-programming-interfaces)
+  (companyfacts and submissions)
+- Nasdaq historical quotes and quote summary
+- Board of Governors of the Federal Reserve System, [Nonfinancial Corporate Business; Corporate
+  Equities; Liability, Level (NCBEILQ027S)](https://fred.stlouisfed.org/series/NCBEILQ027S);
+  U.S. Bureau of Economic Analysis, [GDP](https://fred.stlouisfed.org/series/GDP);
+  S&P Dow Jones Indices, [S&P 500](https://fred.stlouisfed.org/series/SP500); Board of Governors,
+  [10-Year Treasury Constant Maturity (DGS10)](https://fred.stlouisfed.org/series/DGS10); retrieved from FRED

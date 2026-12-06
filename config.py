@@ -192,7 +192,10 @@ DISCOUNT_RATE = 10.0           # % a year: the return we require
 TERMINAL_GROWTH = 3.0          # % a year after year 10
 GROWTH_CAP = 12.0              # % a year: the highest growth the base case will assume
 GROWTH_FLOOR = -5.0
-MAINTENANCE_CAPEX_SHARE = 100  # % of capital spending treated as needed to stay in place
+# Maintenance capital spending (what it costs to stay in place) is not reported. "depreciation"
+# counts spending up to the depreciation charge as maintenance and the rest as growth
+# investment; "all" treats every dollar of capital spending as maintenance (strictest).
+MAINTENANCE_CAPEX = "depreciation"
 SCENARIOS = {"Bear": 0.5, "Base": 1.0, "Bull": 1.5}   # multiples of the base growth rate
 PE_CAP = 25.0                  # highest P/E the equity-bond method assumes in 10 years
 GRAHAM_MULTIPLE = 22.5         # Graham number: sqrt(22.5 x EPS x book value per share)

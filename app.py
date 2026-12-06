@@ -1,0 +1,562 @@
+"""Streamlit dashboard: Buffett-style stock analysis.
+
+Reads the CSV files in data/processed (refreshed by GitHub Actions every weekday) and
+shows, for each company on the watchlist, whether it passes Buffett's tests for a good
+business, what it is worth, and whether today's price leaves a margin of safety, in the
+context of the whole market's valuation (the Buffett Indicator).
+
+Run locally:  streamlit run app.py
+"""
+
+from __future__ import annotations
+
+import importlib
+import json
+
+import numpy as np
+import pandas as pd
+import streamlit as st
+
+import buffett
+import config
+import d3charts as d3
+
+# Streamlit Cloud reruns app.py after each push but can keep older copies of the project's
+# own modules in memory; reloading them keeps rules and charts in step with app.py.
+for _module in (config, d3, buffett):
+    importlib.reload(_module)
+from d3charts import BLUE, GOLD, MAGENTA, ORANGE, PURPLE  # noqa: E402
+
+st.set_page_config(page_title="Buffett Stock Dashboard", layout="wide")
+
+
+# ---------------------------------------------------------------------------
+# Data
+# ---------------------------------------------------------------------------
+@st.cache_data
+def _read(path: str, mtime: float) -> pd.DataFrame:
+    return pd.read_csv(path)
+
+
+def load(path) -> pd.DataFrame | None:
+    return _read(str(path), path.stat().st_mtime).copy() if path.exists() else None
+
+
+annual = load(config.ANNUAL_FILE)
+checks = load(config.CHECKS_FILE)
+valuation = load(config.VALUATION_FILE)
+market = load(config.MARKET_FILE)
+market_now = load(config.MARKET_NOW_FILE)
+weekly = load(config.PRICES_RAW_FILE)
+companies = load(config.COMPANIES_FILE)
+meta = json.loads(config.METADATA_FILE.read_text()) if config.METADATA_FILE.exists() else {}
+
+st.title("Buffett Stock Dashboard")
+st.caption("Does the company pass Warren Buffett's tests for a wonderful business, what is it worth, and does "
+           "today's price leave a margin of safety? Figures come from each company's 10-K filings with the "
+           "SEC, daily prices, and the Federal Reserve. Blue marks a pass or a favorable reading, orange a fail. "
+           "This is a rule-based reading of Buffett's published principles for learning, not investment advice.")
+
+if valuation is None or annual is None or valuation.empty:
+    st.info("No data yet. Run the collectors and `python process.py`, or trigger the GitHub Action once.")
+    st.stop()
+
+annual["fy_end"] = pd.to_datetime(annual["fy_end"])
+weekly["date"] = pd.to_datetime(weekly["date"])
+mkt = market_now.iloc[0] if market_now is not None and not market_now.empty else None
+
+
+def fmt_money(v, digits: int = 2) -> str:
+    return "n/a" if v is None or pd.isna(v) else f"${v:,.{digits}f}"
+
+
+def pct(v, digits: int = 0, signed: bool = False) -> str:
+    return "n/a" if v is None or pd.isna(v) else (f"{v:+.{digits}f}%" if signed else f"{v:.{digits}f}%")
+
+
+def big(v) -> str:
+    return buffett.money(v)
+
+
+TONE = {"blue": "blue", "orange": "orange", "gray": "gray"}
+
+# Sidebar --------------------------------------------------------------------
+order = valuation.sort_values(["quality_pct", "upside_pct"], ascending=False)["ticker"].tolist()
+labels = {r.ticker: f"{r.ticker} · {r.name}" for r in valuation.itertuples()}
+with st.sidebar:
+    st.header("Company")
+    default = order.index("KO") if "KO" in order else 0
+    ticker = st.selectbox("Choose a company", order, index=default, format_func=lambda t: labels[t])
+    st.caption("Sorted by share of Buffett tests passed. Add or remove companies in `config.py`; "
+               "the next daily run picks them up.")
+    st.divider()
+    st.subheader("Data status")
+    for key, label in (("prices", "Prices"), ("fundamentals", "10-K figures checked"), ("market", "Market data")):
+        if key in meta:
+            st.caption(f"{label}: {meta[key]['latest_period']}, updated {meta[key]['updated_at']}")
+    st.download_button("Download the watchlist summary (CSV)", valuation.to_csv(index=False),
+                       "buffett_watchlist.csv", "text/csv")
+
+v = valuation.set_index("ticker").loc[ticker]
+d = annual[annual["ticker"] == ticker].sort_values("fy_end").reset_index(drop=True)
+ck = checks[checks["ticker"] == ticker]
+p = weekly[weekly["ticker"] == ticker].sort_values("date")
+fin = v["financial_type"] in ("bank", "insurer")
+years = [f"FY{y}" for y in d["fiscal_year"]]
+
+
+def checks_table(group: str) -> None:
+    rows = ck[ck["group"] == group]
+    if rows.empty:
+        return
+    view = pd.DataFrame({
+        "Test": rows["name"], "Rule": rows["rule"], "Result": rows["value"],
+        "Pass": rows["passed"].map({True: "✓ Pass", False: "✗ Fail"}).fillna("Not applicable"),
+        "Note": rows["note"].fillna(""),
+    })
+    st.dataframe(view, hide_index=True, width="stretch")
+
+
+def threshold_grid(rows: list[tuple[str, str, float, bool, str]]) -> None:
+    """Heat map of fiscal years: each cell is colored by how far the value is from the test's
+    threshold (blue above the bar, orange below), and labeled with the value itself."""
+    vals, text, tips, names = [], [], [], []
+    for label, col, thr, higher_good, unit in rows:
+        s = d[col]
+        if s.notna().sum() == 0:
+            continue
+        names.append(label)
+        scale = max(abs(thr) * 0.5, 1e-9)
+        vals.append([None if pd.isna(x) else ((x - thr) if higher_good else (thr - x)) / scale for x in s])
+        text.append(["" if pd.isna(x) else f"{x:.0f}{unit}" if abs(x) >= 10 or unit == "%" else f"{x:.1f}{unit}"
+                     for x in s])
+        tips.append([None if pd.isna(x) else f"<b>{x:,.1f}{unit}</b><br>Test: {'at least' if higher_good else 'at most'} "
+                     f"{thr:g}{unit}<br>{'✓ passes' if (x >= thr if higher_good else x <= thr) else '✗ fails'}"
+                     for x in s])
+    if names:
+        d3.heatmap(names, years, vals, text=text, tips=tips, extremes=False, center=0, low_color=ORANGE,
+                   high_color=BLUE, legend_label="Against the test", legend_ticks=["Fails", "At the bar", "Passes"],
+                   missing_label="Not reported", row_height=34, show_values="all", clamp_quantile=0.9)
+
+
+# ---------------------------------------------------------------------------
+tabs = st.tabs(["Verdict", "Moat", "Financial strength", "Management", "Valuation", "Market",
+                "Watchlist", "How we decide"])
+
+# ---------------------------------------------------------------------------
+# Verdict
+# ---------------------------------------------------------------------------
+with tabs[0]:
+    st.subheader(f"{v['name']} ({ticker})")
+    st.caption(f"{v['sector']} · latest annual report: fiscal {int(v['latest_fy'])} · "
+               f"price as of {v['price_date']}")
+    st.badge(v["verdict"], color=TONE.get(v["verdict_tone"], "gray"))
+    st.markdown(v["headline"])
+    if isinstance(v.get("notes"), str) and v["notes"]:
+        st.caption(v["notes"])
+    t = st.columns(3) + st.columns(3)
+    t[0].metric("Share price", fmt_money(v["price"]), help=f"Closing price on {v['price_date']}.")
+    t[1].metric("Intrinsic value (base case)", fmt_money(v["iv_base"]),
+                delta=f"{v['upside_pct']:+.0f}% vs. price" if pd.notna(v["upside_pct"]) else None,
+                delta_color="blue" if pd.notna(v["upside_pct"]) and v["upside_pct"] > 0 else "orange",
+                delta_arrow="off", help=f"Method: {v['method']}. See the Valuation tab.")
+    t[2].metric("Buy-below price", fmt_money(v["buy_below"]),
+                delta=f"{v['mos']:.0f}% margin of safety", delta_color="gray", delta_arrow="off",
+                help="Intrinsic value minus the margin of safety. The margin grows when the whole market "
+                     "is expensive (see the Market tab).")
+    t[3].metric("Buffett tests passed", f"{int(v['quality_passed'])} of {int(v['quality_total'])}",
+                delta=f"{v['quality_grade']} business", delta_arrow="off",
+                delta_color="blue" if v["quality_grade"] == "Strong" else "orange" if v["quality_grade"] == "Weak" else "gray")
+    t[4].metric("Price / earnings", f"{v['pe_now']:.1f}" if pd.notna(v["pe_now"]) else "n/a",
+                delta=f"10-year median {v['pe_median']:.1f}" if pd.notna(v["pe_median"]) else None,
+                delta_color="gray", delta_arrow="off")
+    t[5].metric("Price / book", f"{v['pb_now']:.1f}" if pd.notna(v["pb_now"]) else "n/a",
+                delta=(f"Justified by ROE: {v['justified_pb']:.1f}" if pd.notna(v["justified_pb"]) else None),
+                delta_color="gray", delta_arrow="off",
+                help="The price-to-book a company's 5-year average return on equity supports: (ROE - 3%) / (10% - 3%).")
+
+    st.subheader("Price against value")
+    st.caption("Weekly closing price over 10 years, with today's base-case intrinsic value and buy-below price.")
+    series = [{"label": "Price", "color": BLUE, "values": p["close"]}]
+    if pd.notna(v["iv_base"]):
+        series.append({"label": "Intrinsic value", "color": PURPLE, "dashed": True, "annotate": False,
+                       "values": [v["iv_base"]] * len(p)})
+        series.append({"label": "Buy-below price", "color": GOLD, "dashed": True, "annotate": False,
+                       "values": [v["buy_below"]] * len(p)})
+    d3.line_chart(p["date"], series, y_label="Dollars per share", fmt=",.2f", suffix="", height=360,
+                  date_format="%b %Y", tip_date_format="Week ending %b %-d, %Y")
+
+    def card(title: str, status: str, tone: str, lines: list[str]) -> None:
+        with st.container(border=True):
+            st.markdown(f"**{title}**")
+            st.badge(status, color=tone)
+            for ln in lines:
+                st.markdown(ln)
+
+    def group_card(group: str) -> None:
+        rows = ck[ck["group"] == group]
+        app = rows[rows["passed"].notna()]
+        n_pass = int(app["passed"].astype(bool).sum())
+        tone = "blue" if len(app) and n_pass == len(app) else "orange" if len(app) and n_pass < len(app) / 2 else "gray"
+        lines = [f"{'✓' if r.passed is True else '✗' if r.passed is False else '–'} {r.name}: **{r.value}**"
+                 for r in rows.itertuples()]
+        card(group, f"{n_pass} of {len(app)} tests passed", tone, ["  \n".join(lines)])
+
+    left, right = st.columns(2)
+    with left:
+        group_card("Moat")
+        group_card("Management")
+    with right:
+        group_card("Financial strength")
+        lines = [f"Base-case intrinsic value **{fmt_money(v['iv_base'])}** "
+                 f"(bear {fmt_money(v['iv_bear'])}, bull {fmt_money(v['iv_bull'])})"]
+        if pd.notna(v["earnings_yield"]) and mkt is not None:
+            gap = v["earnings_yield"] - mkt["treasury_10y"]
+            lines.append(f"Earnings yield **{v['earnings_yield']:.1f}%** vs. 10-year Treasury "
+                         f"**{mkt['treasury_10y']:.2f}%** ({'above' if gap > 0 else 'below'} the bond by {abs(gap):.1f} pts)")
+        if pd.notna(v["equity_bond_return"]):
+            lines.append(f"Expected return from the equity-bond method: **{v['equity_bond_return']:.1f}% a year**")
+        if pd.notna(v["graham_number"]):
+            lines.append(f"Graham number (Graham's maximum fair price): **{fmt_money(v['graham_number'])}**")
+        card("Valuation", v["valuation_grade"],
+             "blue" if v["valuation_grade"] == "Below buy-below price" else "gray" if v["valuation_grade"] == "Fair price" else "orange",
+             ["  \n".join(lines)])
+
+# ---------------------------------------------------------------------------
+# Moat
+# ---------------------------------------------------------------------------
+with tabs[1]:
+    st.subheader("Does it have a durable competitive advantage?")
+    st.caption("Buffett looks for businesses that earn high returns year after year without needing much new "
+               "capital. Each cell is one fiscal year: blue clears the test's bar, orange falls short.")
+    rows = [("Return on equity", "roe", config.FIN_ROE_MIN if fin else config.ROE_MIN, True, "%")]
+    if fin:
+        rows.append(("Return on assets", "roa", config.BANK_ROA_MIN, True, "%"))
+    else:
+        rows += [("Return on invested capital", "roic", config.ROIC_MIN, True, "%"),
+                 ("Gross margin", "gross_margin", config.GROSS_MARGIN_MIN, True, "%"),
+                 ("Net margin", "net_margin", config.NET_MARGIN_MIN, True, "%"),
+                 ("Capital spending / net income", "capex_to_ni", config.CAPEX_TO_NI_MAX, False, "%")]
+    threshold_grid(rows)
+    left, right = st.columns(2)
+    with left:
+        st.markdown("**Returns on capital**")
+        ser = [{"label": "Return on equity", "color": BLUE, "values": d["roe"]}]
+        if not fin:
+            ser.append({"label": "Return on invested capital", "color": MAGENTA, "values": d["roic"]})
+        d3.line_chart(d["fy_end"], ser, y_label="Percent", fmt=".0f", suffix="%", height=300,
+                      ref_line={"value": config.ROE_MIN if not fin else config.FIN_ROE_MIN, "label": "Test"},
+                      date_format="FY%Y", tip_date_format="Fiscal year ending %b %-d, %Y")
+    with right:
+        st.markdown("**Earnings per share**")
+        d3.bar_chart([f"FY{y}" for y in d["fiscal_year"]], d["eps"], dates=False, fmt=",.2f", suffix="",
+                     y_label="Dollars per share", value_label="Earnings per share", height=300)
+    if not fin:
+        st.markdown("**Margins**")
+        d3.line_chart(d["fy_end"], [{"label": "Gross margin", "color": BLUE, "values": d["gross_margin"]},
+                                    {"label": "Operating margin", "color": PURPLE, "values": d["operating_margin"]},
+                                    {"label": "Net margin", "color": GOLD, "values": d["net_margin"]}],
+                      y_label="Percent of revenue", fmt=".0f", suffix="%", height=300,
+                      date_format="FY%Y", tip_date_format="Fiscal year ending %b %-d, %Y")
+    checks_table("Moat")
+
+# ---------------------------------------------------------------------------
+# Financial strength
+# ---------------------------------------------------------------------------
+with tabs[2]:
+    st.subheader("Is it conservatively financed?")
+    if fin:
+        st.info("For banks and insurers, borrowed money is the raw material of the business, so the debt, "
+                "interest, and current-ratio tests do not apply. They are judged on return on equity, return "
+                "on assets, and steady growth in book value per share instead.")
+        st.markdown("**Book value per share**")
+        d3.line_chart(d["fy_end"], [{"label": "Book value per share", "color": BLUE, "values": d["bvps"]}],
+                      y_label="Dollars per share", fmt=",.2f", height=300, date_format="FY%Y",
+                      tip_date_format="Fiscal year ending %b %-d, %Y")
+    else:
+        st.caption("Buffett avoids companies that need debt to survive a bad year. The heat map tests each year.")
+        threshold_grid([("Years of earnings to repay debt", "debt_years", config.DEBT_YEARS_MAX, False, " yrs"),
+                        ("Debt / equity", "debt_to_equity", config.DEBT_TO_EQUITY_MAX, False, ""),
+                        ("Interest coverage", "interest_cover", config.INTEREST_COVER_MIN, True, "x"),
+                        ("Current ratio", "current_ratio", config.CURRENT_RATIO_MIN, True, "")])
+        st.markdown("**Debt and earnings**")
+        d3.line_chart(d["fy_end"], [{"label": "Total debt", "color": ORANGE, "values": d["total_debt"] / 1e9},
+                                    {"label": "Net income", "color": BLUE, "values": d["net_income"] / 1e9}],
+                      y_label="Billions of dollars", fmt=",.1f", suffix="B", height=300, date_format="FY%Y",
+                      tip_date_format="Fiscal year ending %b %-d, %Y")
+    checks_table("Financial strength")
+
+# ---------------------------------------------------------------------------
+# Management
+# ---------------------------------------------------------------------------
+with tabs[3]:
+    st.subheader("Is management treating owners well?")
+    st.caption("Good managers shrink the share count when the stock is cheap, pay out what they cannot reinvest "
+               "well, and turn every dollar they keep into at least a dollar of market value.")
+    left, right = st.columns(2)
+    with left:
+        st.markdown("**Diluted shares outstanding**")
+        d3.line_chart(d["fy_end"], [{"label": "Shares", "color": BLUE, "values": d["shares"] / 1e9}],
+                      y_label="Billions of shares (today's split basis)", fmt=",.3f", suffix="B", height=300,
+                      date_format="FY%Y", tip_date_format="Fiscal year ending %b %-d, %Y")
+    with right:
+        st.markdown("**Cash returned to owners**")
+        d3.line_chart(d["fy_end"], [{"label": "Buybacks", "color": PURPLE, "values": d["buybacks"] / 1e9},
+                                    {"label": "Dividends", "color": GOLD, "values": d["dividends_paid"] / 1e9}],
+                      y_label="Billions of dollars", fmt=",.1f", suffix="B", height=300, date_format="FY%Y",
+                      tip_date_format="Fiscal year ending %b %-d, %Y")
+    checks_table("Management")
+
+# ---------------------------------------------------------------------------
+# Valuation
+# ---------------------------------------------------------------------------
+with tabs[4]:
+    st.subheader("What is it worth?")
+    if fin:
+        st.caption("Banks and insurers are valued at the price-to-book their return on equity justifies: "
+                   "(ROE - growth) / (required return - growth) x book value per share.")
+    else:
+        st.caption("Intrinsic value is the present value of future owner earnings per share: net income plus "
+                   "depreciation, minus the capital spending needed to maintain the business. Change the "
+                   "assumptions below to see how much the answer depends on them.")
+    c1, c2, c3, c4 = st.columns(4)
+    g_default = float(v["growth_used"]) if pd.notna(v["growth_used"]) else 0.0
+    growth = c1.slider("Growth, years 1 to 5 (%)", -10.0, 25.0, round(g_default, 1), 0.5, disabled=fin,
+                       help=f"Default: historical growth ({pct(v['growth_hist'], 1)}), capped at {config.GROWTH_CAP:.0f}%.")
+    discount = c2.slider("Required return (%)", 6.0, 15.0, float(config.DISCOUNT_RATE), 0.5)
+    terminal = c3.slider("Growth after year 10 (%)", 0.0, 5.0, float(config.TERMINAL_GROWTH), 0.5)
+    mos = c4.slider("Margin of safety (%)", 0, 60, int(v["mos"]), 5,
+                    help="Default comes from the Buffett Indicator (see the Market tab).")
+    capex_mode = "depreciation"
+    if not fin:
+        capex_mode = st.radio("Capital spending counted as maintenance",
+                              ["depreciation", "all"], horizontal=True,
+                              format_func=lambda m: {"depreciation": "Up to the depreciation charge (default)",
+                                                     "all": "All of it (strictest)"}[m])
+    kind = v["financial_type"]
+    vv = buffett.value_company(d, kind, float(v["price"]), mos, mkt["treasury_10y"] if mkt is not None else None,
+                               discount=discount, growth=None if fin else growth, terminal=terminal,
+                               capex_mode=capex_mode)
+    k = st.columns(4)
+    k[0].metric("Share price", fmt_money(vv["price"]))
+    k[1].metric("Intrinsic value (base)", fmt_money(vv["iv_base"]),
+                delta=f"{vv['upside_pct']:+.0f}% vs. price" if pd.notna(vv["upside_pct"]) else None,
+                delta_color="blue" if pd.notna(vv["upside_pct"]) and vv["upside_pct"] > 0 else "orange", delta_arrow="off")
+    k[2].metric("Buy-below price", fmt_money(vv["buy_below"]), delta=f"{mos}% margin of safety",
+                delta_color="gray", delta_arrow="off")
+    k[3].metric("Reading", vv["valuation_grade"])
+
+    labels_v, vals_v = [], []
+    for lbl, key in (("Bear case", "iv_bear"), ("Base case", "iv_base"), ("Bull case", "iv_bull"),
+                     ("Buy-below price", "buy_below"), ("Graham number", "graham_number")):
+        if pd.notna(vv.get(key)):
+            labels_v.append(lbl)
+            vals_v.append(vv[key])
+    if pd.notna(vv.get("justified_pb")) and pd.notna(vv.get("bvps")) and not fin and vv["bvps"] > 0:
+        labels_v.append("Justified price-to-book value")
+        vals_v.append(max(vv["justified_pb"], 0) * vv["bvps"])
+    labels_v.append("Share price today")
+    vals_v.append(vv["price"])
+    st.markdown("**Value per share by method**")
+    d3.hbar_chart(labels_v, vals_v, fmt=",.2f", x_label="Dollars per share", row_height=30, signed=False,
+                  prefix="$", highlight=["Share price today"])
+
+    rows_t = [
+        ("Owner earnings per share (3-year average)", fmt_money(vv["base_oe_ps"]) if not fin else "Not used"),
+        ("Growth assumed, years 1 to 5", pct(vv["growth_used"], 1) if not fin else "Not used"),
+        ("Historical growth (owner earnings or EPS, the lower)", pct(vv["growth_hist"], 1) if not fin else "Not used"),
+        ("Average return on equity, 5 years", pct(vv["roe5"], 1)),
+        ("Earnings yield (EPS / price)", pct(vv["earnings_yield"], 1)),
+        ("10-year Treasury yield", pct(vv["treasury_10y"], 2) if vv["treasury_10y"] is not None else "n/a"),
+        ("Equity-bond method: expected return a year", pct(vv["equity_bond_return"], 1)),
+        ("Price / earnings (10-year median)", f"{vv['pe_now']:.1f} ({vv['pe_median']:.1f})"
+         if pd.notna(vv["pe_now"]) and pd.notna(vv["pe_median"]) else "n/a"),
+        ("Price / book (justified by ROE)", f"{vv['pb_now']:.1f} ({vv['justified_pb']:.1f})"
+         if pd.notna(vv["pb_now"]) and pd.notna(vv["justified_pb"]) else "n/a"),
+    ]
+    st.dataframe(pd.DataFrame(rows_t, columns=["Measure", "Value"]), hide_index=True, width="stretch")
+
+    left, right = st.columns(2)
+    with left:
+        st.markdown("**Price / earnings at each fiscal year end**")
+        d3.line_chart(d["fy_end"], [{"label": "P/E", "color": BLUE, "values": d["pe"]}], y_label="Times earnings",
+                      fmt=".1f", suffix="x", height=280, date_format="FY%Y", tip_date_format="Fiscal year ending %b %-d, %Y")
+    with right:
+        st.markdown("**Price / book at each fiscal year end**")
+        d3.line_chart(d["fy_end"], [{"label": "P/B", "color": MAGENTA, "values": d["pb"]}], y_label="Times book value",
+                      fmt=".1f", suffix="x", height=280, date_format="FY%Y", tip_date_format="Fiscal year ending %b %-d, %Y")
+    if not fin:
+        st.markdown("**Owner earnings and reported earnings per share**")
+        oe_ps = d["owner_earnings"] / d["shares"]
+        d3.line_chart(d["fy_end"], [{"label": "Owner earnings per share", "color": BLUE, "values": oe_ps},
+                                    {"label": "Earnings per share", "color": GOLD, "values": d["eps"]}],
+                      y_label="Dollars per share", fmt=",.2f", height=280, date_format="FY%Y",
+                      tip_date_format="Fiscal year ending %b %-d, %Y")
+
+# ---------------------------------------------------------------------------
+# Market
+# ---------------------------------------------------------------------------
+with tabs[5]:
+    st.subheader("How expensive is the whole market?")
+    if mkt is None:
+        st.info("Market data is not loaded yet.")
+    else:
+        st.caption("The Buffett Indicator divides the market value of U.S. corporate equities by GDP. When it is "
+                   "high, bargains are rare, so the dashboard asks for a larger margin of safety.")
+        m = st.columns(3)
+        m[0].metric("Buffett Indicator", f"{mkt['buffett_pct']:.0f}%", delta=mkt["band"], delta_arrow="off",
+                    delta_color="orange" if "over" in mkt["band"].lower() else "blue" if "under" in mkt["band"].lower() else "gray",
+                    help=f"Official {mkt['official_quarter']}: {mkt['official_pct']:.0f}%. Today's figure carries "
+                         "the latest official quarter forward with the S&P 500.")
+        m[1].metric("Margin of safety required", f"{mkt['margin_of_safety']:.0f}%",
+                    help="Applied to every company's intrinsic value to set its buy-below price.")
+        m[2].metric("10-year Treasury yield", f"{mkt['treasury_10y']:.2f}%",
+                    help="The return a buyer can lock in with no risk. Buffett compares a stock's earnings yield with it.")
+        st.dataframe(pd.DataFrame([(lbl, f"up to {u:.0f}%" if np.isfinite(u) else "above 115%", f"{mos_:.0f}%")
+                                   for u, lbl, mos_ in config.BUFFETT_BANDS],
+                                  columns=["Reading", "Indicator", "Margin of safety we ask for"]),
+                     hide_index=True)
+        if market is not None and not market.empty:
+            dates = list(pd.to_datetime(market["date"]))
+            main = list(market["ratio"])
+            trend = list(market["trend"])
+            est = [None] * len(main)
+            if mkt["basis"] == "estimate":
+                dates.append(pd.Timestamp(mkt["as_of"]))
+                main.append(None)
+                trend.append(None)
+                est = [None] * (len(main) - 2) + [market["ratio"].iloc[-1], mkt["buffett_pct"]]
+            ser = [{"label": "Buffett Indicator", "color": BLUE, "values": main},
+                   {"label": "Long-run trend", "color": PURPLE, "dashed": True, "annotate": False, "values": trend}]
+            if any(x is not None for x in est):
+                ser.append({"label": "Estimate today", "color": GOLD, "dashed": True, "values": est})
+            d3.line_chart(dates, ser, y_label="Percent of GDP", fmt=".0f", suffix="%", height=360,
+                          band={"label": "Fair value (75–90%)", "color": "#8D8D8D",
+                                "lower": [75] * len(dates), "upper": [90] * len(dates)},
+                          date_format="Q%q %Y", tip_date_format="Q%q %Y")
+
+# ---------------------------------------------------------------------------
+# Watchlist
+# ---------------------------------------------------------------------------
+with tabs[6]:
+    st.subheader("The whole watchlist")
+    st.caption("Every company against every test. Blue passes, orange fails, hatched does not apply. "
+               "Sorted by the share of tests passed.")
+    keys = list(dict.fromkeys(checks["key"]))
+    names = checks.drop_duplicates("key").set_index("key")["name"].to_dict()
+    tick = valuation.sort_values(["quality_pct", "upside_pct"], ascending=False)["ticker"].tolist()
+    grid, text = [], []
+    for t_ in tick:
+        rr = checks[checks["ticker"] == t_].set_index("key")
+        row, trow = [], []
+        for k_ in keys:
+            val = rr["passed"].get(k_) if k_ in rr.index else None
+            val = None if val is None or (isinstance(val, float) and np.isnan(val)) else bool(val)
+            row.append(None if val is None else (1 if val else -1))
+            trow.append("" if val is None else ("✓" if val else "✗"))
+        grid.append(row)
+        text.append(trow)
+    short = {"roe": "ROE", "roic": "ROIC", "gross_margin": "Gross", "net_margin": "Net", "capex": "Capex",
+             "eps": "EPS", "debt_years": "Debt", "debt_to_equity": "D/E", "interest_cover": "Interest",
+             "current_ratio": "Current", "shares": "Shares", "dollar_test": "$1 test",
+             "retained_return": "Retained", "roa": "ROA", "book_growth": "Book"}
+    tips = [[f"{names[k_]}: {checks[(checks['ticker'] == t_) & (checks['key'] == k_)]['value'].iloc[0]}"
+             if not checks[(checks['ticker'] == t_) & (checks['key'] == k_)].empty else "Not applicable"
+             for k_ in keys] for t_ in tick]
+    st.caption("Columns: " + ", ".join(f"{short.get(k_, k_)} = {names[k_]}" for k_ in keys) + ".")
+    d3.heatmap([labels[t_] for t_ in tick], [short.get(k_, k_) for k_ in keys], grid, text=text, tips=tips, extremes=False,
+               low_color=ORANGE, high_color=BLUE, legend_label="Test result", legend_ticks=["Fail", "", "Pass"],
+               missing_label="Not applicable", row_height=22, show_values="all")
+    table = valuation.sort_values(["quality_pct", "upside_pct"], ascending=False)
+    st.dataframe(pd.DataFrame({
+        "Ticker": table["ticker"], "Company": table["name"], "Verdict": table["verdict"],
+        "Tests passed": table["quality_passed"].astype(int).astype(str) + " of " + table["quality_total"].astype(int).astype(str),
+        "Price": table["price"].round(2), "Intrinsic value": table["iv_base"].round(2),
+        "Buy-below": table["buy_below"].round(2), "Value vs. price (%)": table["upside_pct"].round(0),
+        "P/E": table["pe_now"].round(1), "P/B": table["pb_now"].round(1),
+    }), hide_index=True, width="stretch", key="t_watch")
+
+# ---------------------------------------------------------------------------
+# How we decide
+# ---------------------------------------------------------------------------
+with tabs[7]:
+    bands = "\n".join(f"| {lbl} | {'up to ' + format(u, '.0f') + '%' if np.isfinite(u) else 'above 115%'} | {m_:.0f}% |"
+                      for u, lbl, m_ in config.BUFFETT_BANDS)
+    st.markdown(f"""
+### The four questions
+
+Buffett asks whether a business is **good** (a durable competitive advantage), **soundly financed**,
+**run for its owners**, and **sensibly priced**. The first three become yes-or-no tests on ten years of
+10-K figures; the fourth becomes an intrinsic value estimate with a margin of safety.
+
+### Tests for operating companies
+
+| Group | Test | Passes when |
+| --- | --- | --- |
+| Moat | Return on equity | {config.ROE_MIN:.0f}% or more in 8 of 10 years |
+| Moat | Return on invested capital | {config.ROIC_MIN:.0f}% or more in 8 of 10 years (after-tax operating profit / debt plus equity minus cash) |
+| Moat | Gross margin | {config.GROSS_MARGIN_MIN:.0f}% or more, 10-year median (a sign of pricing power) |
+| Moat | Net profit margin | {config.NET_MARGIN_MIN:.0f}% or more, 10-year median |
+| Moat | Capital spending / net income | {config.CAPEX_TO_NI_MAX:.0f}% or less, 10-year median |
+| Moat | Earnings consistency | EPS higher than 10 years ago and down in no more than {config.EPS_DOWN_YEARS_MAX} years |
+| Financial strength | Years of earnings to repay debt | {config.DEBT_YEARS_MAX:.0f} or fewer |
+| Financial strength | Debt / equity | {config.DEBT_TO_EQUITY_MAX} or less (negative equity fails) |
+| Financial strength | Interest coverage | Operating income at least {config.INTEREST_COVER_MIN:.0f} times interest |
+| Financial strength | Current ratio | {config.CURRENT_RATIO_MIN:.1f} or more |
+| Management | Share count | Flat or falling over 10 years (up to {config.SHARE_GROWTH_MAX:.0f}% allowed) |
+| Management | The $1 test | Market value rose at least $1 for each $1 of earnings kept over 5 years (1984 letter) |
+| Management | Return on retained earnings | EPS growth / retained EPS over 5 years at least {config.RETAINED_RETURN_MIN:.0f}% |
+
+**Banks and insurers** keep return on equity ({config.FIN_ROE_MIN:.0f}% or more), add return on assets
+for banks ({config.BANK_ROA_MIN:.0f}% or more) and book value per share growth ({config.BOOK_GROWTH_MIN:.0f}% a
+year or more), and drop the margin, capital-spending, and debt tests.
+
+**Quality grade.** Strong: {config.QUALITY_STRONG}% or more of the applicable tests pass. Mixed:
+{config.QUALITY_MIXED}% to {config.QUALITY_STRONG}%. Weak: below {config.QUALITY_MIXED}%.
+
+### Intrinsic value
+
+- **Owner earnings** (1986 letter): net income + depreciation and amortization - maintenance capital
+  spending. Maintenance spending is not reported; by default spending up to the depreciation charge
+  counts as maintenance and the rest as growth investment.
+- **Discounted value:** the 3-year average owner earnings per share grows at the historical rate
+  (the lower of owner-earnings and EPS growth, between {config.GROWTH_FLOOR:.0f}% and {config.GROWTH_CAP:.0f}%)
+  for five years, fades to {config.TERMINAL_GROWTH:.0f}% by year 10, then grows at {config.TERMINAL_GROWTH:.0f}%
+  forever, all discounted at {config.DISCOUNT_RATE:.0f}% a year. Bear and bull cases move the growth rate down
+  and up by half (at least two points).
+- **Banks and insurers:** justified price-to-book, (ROE - {config.TERMINAL_GROWTH:.0f}%) / ({config.DISCOUNT_RATE:.0f}% -
+  {config.TERMINAL_GROWTH:.0f}%), times book value per share.
+- **Cross-checks:** earnings yield against the 10-year Treasury, the Graham number
+  (square root of {config.GRAHAM_MULTIPLE} x EPS x book value per share), price-to-book against the level
+  return on equity justifies, and the equity-bond method from *Buffettology* (book value grows at ROE x
+  share retained for 10 years, priced at the company's median P/E capped at {config.PE_CAP:.0f}).
+
+### Margin of safety and the market
+
+The buy-below price is intrinsic value minus a margin of safety that depends on the Buffett Indicator:
+
+| Market reading | Buffett Indicator | Margin of safety |
+| --- | --- | --- |
+{bands}
+
+### The verdict
+
+| | Below buy-below price | Fair price | Expensive |
+| --- | --- | --- | --- |
+| Strong | Wonderful company at a good price | Wonderful company at a fair price | Wonderful company, wait for a better price |
+| Mixed | Cheap, but is the moat real? | No clear edge | Pass: mixed quality, full price |
+| Weak | Value trap risk | Pass: fails most tests | Pass: fails most tests |
+
+### Limits
+
+Figures come from XBRL tags in 10-K filings; companies tag the same line differently, so a test may show
+"not reported". One-time charges and buyback-driven negative equity can distort single years, which is
+why most tests look at ten years. A verdict summarizes published rules of thumb; it is not advice to buy
+or sell, and the thresholds can be changed in `config.py`.
+""")
+
+st.divider()
+st.caption("Sources: [SEC EDGAR XBRL APIs](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) "
+           "(10-K financial statements), Nasdaq historical quotes (prices and market value), and "
+           "[FRED](https://fred.stlouisfed.org/) (Fed Z.1 corporate equities, GDP, S&P 500, 10-year Treasury). "
+           "Charts use the IBM colorblind-safe palette.")
