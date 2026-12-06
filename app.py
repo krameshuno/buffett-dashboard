@@ -10,6 +10,7 @@ Run locally:  streamlit run app.py
 
 from __future__ import annotations
 
+import hashlib
 import importlib
 import json
 
@@ -102,8 +103,13 @@ def all_tickers(stamp: float) -> pd.DataFrame:
 
 
 @st.cache_data(ttl=6 * 3600, show_spinner=False)
-def analyze_live(ticker: str, market_stamp: str) -> dict:
+def analyze_live(ticker: str, market_stamp: str, code_version: str) -> dict:
     return live.analyze(ticker, market_now, listing)
+
+
+# Live results are cached for six hours; a change to the analysis code starts a fresh cache.
+CODE_VERSION = hashlib.sha256(b"".join((config.ROOT / f).read_bytes() for f in
+                                        ("config.py", "sec.py", "process.py", "buffett.py", "live.py"))).hexdigest()[:12]
 
 
 try:
@@ -136,7 +142,8 @@ live_note, live_error = None, None
 if ticker not in labels:
     try:
         with st.spinner(f"Reading {ticker}'s 10-K filings from the SEC and its prices from Nasdaq..."):
-            res = analyze_live(ticker, str(market_now.iloc[0].to_dict()) if market_now is not None else "")
+            res = analyze_live(ticker, str(market_now.iloc[0].to_dict()) if market_now is not None else "",
+                               CODE_VERSION)
         v = pd.Series(res["valuation"])
         d = res["annual"].copy()
         ck = res["checks"]
