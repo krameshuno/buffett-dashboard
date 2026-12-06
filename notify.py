@@ -168,15 +168,22 @@ def send_email(subject: str, body: str) -> str:
 def build_alert(before: dict, after: dict, failed: list[str]) -> tuple[str, str] | None:
     changes = describe(before, after)
     every = os.environ.get("NOTIFY_EVERY_RUN", "").lower() == "true"
-    if not changes and not failed and not every:
+    test = os.environ.get("NOTIFY_TEST", "").lower() == "true"
+    if not changes and not failed and not every and not test:
         return None
-    if failed:
+    if test and not changes and not failed:
+        subject = "Buffett dashboard: test email"
+    elif failed:
         subject = f"Buffett dashboard: {len(failed)} step{'s' if len(failed) > 1 else ''} failed"
     elif changes:
         subject = f"Buffett dashboard: {len(changes)} alert{'s' if len(changes) > 1 else ''}"
     else:
         subject = "Buffett dashboard: no changes today"
     lines = []
+    if test:
+        lines += ["This is a test of the Buffett dashboard's email alerts, started by hand from GitHub Actions.",
+                  "Real alerts arrive only when something changes: a stock crosses its buy-below price, a verdict",
+                  "changes, a new annual report or Berkshire 13F is processed, or the market changes band.", ""]
     if changes:
         lines += ["What changed:"] + [f"  - {c}" for c in changes] + [""]
     if failed:
@@ -202,7 +209,7 @@ def main(argv: list[str]) -> int:
     if cmd == "alert":
         before = json.loads(STATE_FILE.read_text()) if STATE_FILE.exists() else {}
         failed = [x.strip() for x in os.environ.get("FAILED_STEPS", "").split(",") if x.strip()]
-        if not before.get("companies"):
+        if not before.get("companies") and os.environ.get("NOTIFY_TEST", "").lower() != "true":
             print("No earlier verdicts to compare with (first run); no alert.")
             return 0
         msg = build_alert(before, current_state(), failed)

@@ -246,3 +246,11 @@ def test_dashboard_renders_every_tab():
     assert at.metric[0].label == "Share price"
     at.selectbox[0].set_value("BANK").run()
     assert not at.exception, at.exception
+
+
+def test_test_email_is_sent_even_without_changes(monkeypatch):
+    run_all()
+    s = notify.current_state()
+    monkeypatch.setenv("NOTIFY_TEST", "true")
+    subject, body = notify.build_alert(s, s, [])
+    assert subject == "Buffett dashboard: test email" and "This is a test" in body

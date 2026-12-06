@@ -13,6 +13,11 @@ on:
     - cron: "35 16 * * 1-5"     # 4:35 p.m., after the 4:00 close
       timezone: "America/New_York"
   workflow_dispatch:
+    inputs:
+      test_email:
+        description: "Send a test email with today's summary, even if nothing changed"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -102,6 +107,7 @@ jobs:
             ${{ steps.market.outcome == 'failure' && 'FRED market data,' || '' }}
             ${{ steps.berkshire.outcome == 'failure' && 'Berkshire 13F filings,' || '' }}
             ${{ steps.process.outcome == 'failure' && 'Buffett tests and valuation' || '' }}
+          NOTIFY_TEST: ${{ inputs.test_email }}
         run: python notify.py alert
 
       # GitHub turns off scheduled workflows in public repositories after 60 days without
