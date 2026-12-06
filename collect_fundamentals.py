@@ -52,6 +52,8 @@ def main() -> int:
     first_year = datetime.now(timezone.utc).year - config.FISCAL_YEARS - 1
 
     tickers = sec.ticker_map(get_json(config.SEC_TICKERS_URL))
+    listing = pd.DataFrame([{"ticker": t, "cik": c, "name": n} for t, (c, n) in tickers.items()])
+    write_csv_if_changed(listing.sort_values("ticker"), config.SEC_TICKERS_FILE)
     rows, new_facts, updated, failed = [], [], [], []
     for ticker, name in config.WATCHLIST.items():
         lookup = tickers.get(ticker.upper().replace(".", "-"))

@@ -20,11 +20,21 @@ import streamlit as st
 import buffett
 import config
 import d3charts as d3
+import live
+import os
+import process
+import sec
 
 # Streamlit Cloud reruns app.py after each push but can keep older copies of the project's
 # own modules in memory; reloading them keeps rules and charts in step with app.py.
-for _module in (config, d3, buffett):
+for _module in (config, d3, sec, process, buffett, live):
     importlib.reload(_module)
+# The SEC asks for a contact on every request; on Streamlit Cloud it comes from the app's secrets.
+try:
+    config.SEC_USER_AGENT = st.secrets.get("SEC_USER_AGENT", "") or config.SEC_USER_AGENT
+except Exception:
+    pass
+config.SEC_USER_AGENT = config.SEC_USER_AGENT or os.environ.get("SEC_USER_AGENT", "")
 from d3charts import BLUE, GOLD, MAGENTA, ORANGE, PURPLE  # noqa: E402
 
 st.set_page_config(page_title="Buffett Stock Dashboard", layout="wide")
@@ -49,6 +59,7 @@ market = load(config.MARKET_FILE)
 market_now = load(config.MARKET_NOW_FILE)
 weekly = load(config.PRICES_RAW_FILE)
 companies = load(config.COMPANIES_FILE)
+listing = load(config.SEC_TICKERS_FILE)
 meta = json.loads(config.METADATA_FILE.read_text()) if config.METADATA_FILE.exists() else {}
 
 st.title("Buffett Stock Dashboard")
@@ -83,12 +94,37 @@ TONE = {"blue": "blue", "orange": "orange", "gray": "gray"}
 # Sidebar --------------------------------------------------------------------
 order = valuation.sort_values(["quality_pct", "upside_pct"], ascending=False)["ticker"].tolist()
 labels = {r.ticker: f"{r.ticker} · {r.name}" for r in valuation.itertuples()}
+
+
+@st.cache_data(ttl=24 * 3600, show_spinner=False)
+def all_tickers(stamp: float) -> pd.DataFrame:
+    return live.ticker_list(listing)
+
+
+@st.cache_data(ttl=6 * 3600, show_spinner=False)
+def analyze_live(ticker: str, market_stamp: str) -> dict:
+    return live.analyze(ticker, market_now, listing)
+
+
+try:
+    tick_list = all_tickers(config.SEC_TICKERS_FILE.stat().st_mtime if config.SEC_TICKERS_FILE.exists() else 0)
+except Exception:
+    tick_list = pd.DataFrame(columns=["ticker", "name"])
+others = [t for t in tick_list["ticker"] if t not in labels]
+search_labels = dict(labels)
+search_labels.update({r.ticker: f"{r.ticker} · {r.name.title() if r.name.isupper() else r.name}"
+                      for r in tick_list.itertuples() if r.ticker not in labels})
+
 with st.sidebar:
     st.header("Company")
     default = order.index("KO") if "KO" in order else 0
-    ticker = st.selectbox("Choose a company", order, index=default, format_func=lambda t: labels[t])
-    st.caption("Sorted by share of Buffett tests passed. Add or remove companies in `config.py`; "
-               "the next daily run picks them up.")
+    ticker = st.selectbox("Search any company by ticker or name", order + others, index=default,
+                          format_func=lambda t: search_labels.get(t, t),
+                          help="Every company that files with the SEC. The watchlist (listed first) updates "
+                               "every weekday; any other company is analyzed live from its 10-K filings and "
+                               "Nasdaq prices when you pick it, which takes a few seconds.")
+    st.caption(f"{len(order)} watchlist companies first, then {len(others):,} more. Add a company to the "
+               "daily watchlist (and its email alerts) in `config.py`.")
     st.divider()
     st.subheader("Data status")
     for key, label in (("prices", "Prices"), ("fundamentals", "10-K figures checked"), ("market", "Market data")):
@@ -97,10 +133,27 @@ with st.sidebar:
     st.download_button("Download the watchlist summary (CSV)", valuation.to_csv(index=False),
                        "buffett_watchlist.csv", "text/csv")
 
-v = valuation.set_index("ticker").loc[ticker]
-d = annual[annual["ticker"] == ticker].sort_values("fy_end").reset_index(drop=True)
-ck = checks[checks["ticker"] == ticker]
-p = weekly[weekly["ticker"] == ticker].sort_values("date")
+live_note, live_error = None, None
+if ticker not in labels:
+    try:
+        with st.spinner(f"Reading {ticker}'s 10-K filings from the SEC and its prices from Nasdaq..."):
+            res = analyze_live(ticker, str(market_now.iloc[0].to_dict()) if market_now is not None else "")
+        v = pd.Series(res["valuation"])
+        d = res["annual"].copy()
+        ck = res["checks"]
+        p = res["prices"].sort_values("date")
+        live_note = (f"{v['name']} is not on the daily watchlist, so it was analyzed live from its SEC filings and "
+                     f"Nasdaq prices with the same tests and valuation. Results are kept for six hours.")
+    except Exception as err:                       # explain, then fall back to a watchlist company
+        live_error = (f"Could not analyze {ticker}: {err}" if isinstance(err, live.NotCovered)
+                      else f"Could not analyze {ticker} right now ({type(err).__name__}). Try again shortly.")
+        ticker = order[default]
+if ticker in labels:
+    v = valuation.set_index("ticker").loc[ticker]
+    d = annual[annual["ticker"] == ticker].sort_values("fy_end").reset_index(drop=True)
+    ck = checks[checks["ticker"] == ticker]
+    p = weekly[weekly["ticker"] == ticker].sort_values("date")
+d["fy_end"] = pd.to_datetime(d["fy_end"])
 fin = v["financial_type"] in ("bank", "insurer")
 years = [f"FY{y}" for y in d["fiscal_year"]]
 
@@ -147,6 +200,10 @@ tabs = st.tabs(["Verdict", "Moat", "Financial strength", "Management", "Valuatio
 # Verdict
 # ---------------------------------------------------------------------------
 with tabs[0]:
+    if live_error:
+        st.warning(live_error + f" Showing {v['name']} instead.")
+    if live_note:
+        st.info(live_note)
     st.subheader(f"{v['name']} ({ticker})")
     st.caption(f"{v['sector']} · latest annual report: fiscal {int(v['latest_fy'])} · "
                f"price as of {v['price_date']}")

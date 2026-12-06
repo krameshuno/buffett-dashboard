@@ -18,6 +18,18 @@ Live dashboard: https://buffett-value-check.streamlit.app
 > A rule-based reading of Buffett's published principles, built for learning. It is not
 > investment advice, and a verdict is not a recommendation to buy or sell.
 
+## Search any company
+
+The sidebar's search box lists every ticker that files with the SEC (about 10,000). The
+34 watchlist companies come first and update every weekday from the stored data. Pick any
+other company and the dashboard reads its 10-K figures from the SEC and its prices from
+Nasdaq on the spot (a few seconds), then runs exactly the same tests and valuation
+(`live.py`). Results are kept for six hours. Foreign companies that file 20-F reports,
+funds, and ETFs are not covered: the tests need 10-K statements.
+
+On Streamlit Cloud the live search needs the SEC contact as an app secret:
+**App settings > Secrets**: `SEC_USER_AGENT = "Your Name you@example.com"`.
+
 ## How it works
 
 ```
@@ -35,6 +47,7 @@ FRED (market, Treasury)  ──┘           commits only when something changed
 | `collect_market.py` | Corporate equity values, GDP, the S&P 500, and the 10-year Treasury yield from FRED |
 | `process.py` | Builds one row per company per fiscal year (fixing stock splits and odd share-count units) and the Buffett Indicator |
 | `buffett.py` | The tests, the valuation methods, and the verdict |
+| `live.py` | Analyzes any searched ticker on demand with the same code path as the daily pipeline |
 | `notify.py` | Emails alerts when something worth knowing changes |
 | `app.py` | The dashboard (eight tabs) |
 | `d3charts.py` | D3.js charts: dark theme, IBM colorblind-safe palette, labeled peaks and lows |

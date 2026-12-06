@@ -19,6 +19,7 @@ PROCESSED_DIR = DATA_DIR / "processed"
 METADATA_FILE = DATA_DIR / "metadata.json"
 
 COMPANIES_FILE = RAW_DIR / "companies.csv"          # ticker, SEC CIK, name, industry code
+SEC_TICKERS_FILE = RAW_DIR / "sec_tickers.csv"      # every ticker the SEC lists, for the search box
 FACTS_RAW_FILE = RAW_DIR / "sec_facts.csv"          # annual 10-K figures, one row per tag per year
 PRICES_RAW_FILE = RAW_DIR / "prices_weekly.csv"     # Friday closes, 10 years
 LATEST_PRICE_FILE = RAW_DIR / "prices_latest.csv"   # latest daily close per ticker

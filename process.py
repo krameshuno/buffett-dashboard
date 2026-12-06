@@ -195,26 +195,38 @@ def derive(df: pd.DataFrame, prices: pd.DataFrame | None) -> pd.DataFrame:
     return d
 
 
+def company_table(ticker: str, facts: pd.DataFrame, prices: pd.DataFrame | None,
+                  close: float | None = None, market_cap: float | None = None) -> pd.DataFrame:
+    """One company's fiscal years with every ratio. Used by the daily pipeline and by the
+    dashboard's live search, so a searched ticker is judged exactly like the watchlist."""
+    base = base_table(ticker, facts)
+    if base.empty:
+        return base
+    base["shares_estimated"] = False
+    # Companies that never report a single diluted share count (several share classes,
+    # like Visa) borrow it from Nasdaq's market cap.
+    if base["shares_diluted"].isna().all() and market_cap and close and close > 0:
+        base["shares_diluted"] = market_cap / close
+        base["shares_estimated"] = True
+    return derive(base, prices)
+
+
 def build_annual(facts: pd.DataFrame, weekly: pd.DataFrame | None, latest: pd.DataFrame | None) -> pd.DataFrame:
     frames = []
     for ticker in config.WATCHLIST:
         f = facts[facts["ticker"] == ticker]
         if f.empty:
             continue
-        base = base_table(ticker, f)
-        if base.empty:
-            continue
-        # Companies that never report a single diluted share count (several share classes,
-        # like Visa) borrow it from Nasdaq's market cap.
-        if base["shares_diluted"].isna().all() and latest is not None:
+        close = cap = None
+        if latest is not None:
             row = latest[latest["ticker"] == ticker]
-            if not row.empty and pd.notna(row["market_cap"].iloc[0]) and row["close"].iloc[0] > 0:
-                base["shares_diluted"] = row["market_cap"].iloc[0] / row["close"].iloc[0]
-                base["shares_estimated"] = True
-        if "shares_estimated" not in base:
-            base["shares_estimated"] = False
+            if not row.empty:
+                close = float(row["close"].iloc[0])
+                cap = float(row["market_cap"].iloc[0]) if pd.notna(row["market_cap"].iloc[0]) else None
         p = None if weekly is None else weekly[weekly["ticker"] == ticker]
-        frames.append(derive(base, p))
+        table = company_table(ticker, f, p, close, cap)
+        if not table.empty:
+            frames.append(table)
     out = pd.concat(frames, ignore_index=True)
     out["fy_end"] = out["fy_end"].dt.strftime("%Y-%m-%d")
     return out

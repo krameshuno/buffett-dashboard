@@ -366,10 +366,36 @@ def headline(name: str, passed: int, total: int, grade: str, v: dict, market_ban
 
 
 # ---------------------------------------------------------------------------
+def market_terms(market_now: pd.DataFrame | None) -> tuple[float, str, float | None]:
+    """Margin of safety, market band, and 10-year Treasury yield from today's market reading."""
+    if market_now is None or market_now.empty:
+        return 25.0, "Fair value", None
+    m = market_now.iloc[0]
+    return float(m["margin_of_safety"]), m["band"], float(m["treasury_10y"])
+
+
+def assess(ticker: str, name: str, kind: str, sector: str, d: pd.DataFrame, price: float, price_date: str,
+           market_now: pd.DataFrame | None) -> tuple[list[Check], dict]:
+    """Tests, valuation, and verdict for one company (d: its annual rows, oldest first)."""
+    mos, band, treasury = market_terms(market_now)
+    checks = checks_for(ticker, d, kind)
+    passed, total, grade = quality(checks)
+    v = value_company(d, kind, price, mos, treasury)
+    text, tone = verdict(grade, v["valuation_grade"])
+    notes = []
+    if bool(d["shares_estimated"].any()):
+        notes.append("Share count estimated from Nasdaq's market value: the company reports shares only by class.")
+    row = {"ticker": ticker, "name": name, "financial_type": kind, "sector": sector,
+           "price_date": price_date, "latest_fy": int(d["fiscal_year"].iloc[-1]),
+           "quality_passed": passed, "quality_total": total,
+           "quality_pct": round(100 * passed / total, 1) if total else np.nan,
+           "quality_grade": grade, **v, "verdict": text, "verdict_tone": tone,
+           "market_band": band, "headline": headline(name, passed, total, grade, v, band),
+           "notes": " ".join(notes)}
+    return checks, row
+
+
 def run(annual: pd.DataFrame, companies: pd.DataFrame, latest: pd.DataFrame, market_now: pd.DataFrame | None):
-    mos = float(market_now["margin_of_safety"].iloc[0]) if market_now is not None else 25.0
-    band = market_now["band"].iloc[0] if market_now is not None else "Fair value"
-    treasury = float(market_now["treasury_10y"].iloc[0]) if market_now is not None else None
     info = companies.set_index("ticker")
     prices = latest.set_index("ticker")
     all_checks, rows = [], []
@@ -378,24 +404,11 @@ def run(annual: pd.DataFrame, companies: pd.DataFrame, latest: pd.DataFrame, mar
         if d.empty or ticker not in prices.index:
             continue
         kind = info.loc[ticker, "financial_type"] if ticker in info.index else "operating"
-        name = config.WATCHLIST[ticker]
-        checks = checks_for(ticker, d, kind)
+        sector = info.loc[ticker, "sic_description"] if ticker in info.index else ""
+        checks, row = assess(ticker, config.WATCHLIST[ticker], kind, sector, d,
+                             float(prices.loc[ticker, "close"]), prices.loc[ticker, "date"], market_now)
         all_checks += checks
-        passed, total, grade = quality(checks)
-        price = float(prices.loc[ticker, "close"])
-        v = value_company(d, kind, price, mos, treasury)
-        text, tone = verdict(grade, v["valuation_grade"])
-        notes = []
-        if bool(d["shares_estimated"].any()):
-            notes.append("Share count estimated from Nasdaq's market value: the company reports shares only by class.")
-        rows.append({"ticker": ticker, "name": name, "financial_type": kind,
-                     "sector": info.loc[ticker, "sic_description"] if ticker in info.index else "",
-                     "price_date": prices.loc[ticker, "date"], "latest_fy": int(d["fiscal_year"].iloc[-1]),
-                     "quality_passed": passed, "quality_total": total,
-                     "quality_pct": round(100 * passed / total, 1) if total else np.nan,
-                     "quality_grade": grade, **v, "verdict": text, "verdict_tone": tone,
-                     "market_band": band, "headline": headline(name, passed, total, grade, v, band),
-                     "notes": " ".join(notes)})
+        rows.append(row)
     checks_df = pd.DataFrame([c.__dict__ for c in all_checks])
     val = pd.DataFrame(rows)
     return checks_df, val
