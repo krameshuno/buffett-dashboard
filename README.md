@@ -168,8 +168,12 @@ emails alerts if something changed. Any run can be started by hand from the Acti
 An email goes out only when something worth knowing happens: a company crosses below (or
 back above) its buy-below price, a verdict changes, a new annual report is processed, the
 market moves to another Buffett Indicator band, or a step fails. Each email also lists the
-strong businesses trading at or below intrinsic value. Set the repository variable
-`NOTIFY_EVERY_RUN` to `true` to get an email after every run.
+strong businesses trading at or below intrinsic value. After the 4:35 p.m. run
+every weekday a **daily summary** goes out even when nothing changed: any alerts, the market
+reading, strong businesses at or below intrinsic value, those closest to their buy-below
+price, and a count of the day's verdicts. Set the repository variable `NOTIFY_DAILY_SUMMARY`
+to `false` to stop the summary, or `NOTIFY_EVERY_RUN` to `true` to get an email after every
+run. To check delivery, start a run from the Actions tab with "Send a test email" ticked.
 
 Settings live in **Settings > Secrets and variables > Actions** (secrets or variables):
 

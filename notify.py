@@ -22,6 +22,8 @@ from __future__ import annotations
 
 import json
 import os
+from datetime import datetime
+from zoneinfo import ZoneInfo
 import smtplib
 import ssl
 import sys
@@ -165,13 +167,38 @@ def send_email(subject: str, body: str) -> str:
     return "printed"
 
 
+def is_daily_summary_run(now: datetime | None = None) -> bool:
+    """The scheduled run after the 4 p.m. close sends the daily summary. Checked by the clock
+    in New York, since GitHub can start a scheduled run some minutes late."""
+    if os.environ.get("NOTIFY_DAILY_SUMMARY", "").lower() == "false":
+        return False
+    if os.environ.get("GITHUB_EVENT_NAME") != "schedule":
+        return False
+    now = now or datetime.now(ZoneInfo("America/New_York"))
+    return now.weekday() < 5 and now.hour >= 16
+
+
+def closest_to_buy(after: dict, n: int = 5) -> list[str]:
+    """Strong businesses nearest their buy-below price."""
+    rows = [(t, a) for t, a in after.get("companies", {}).items()
+            if a["grade"] == "Strong" and a.get("buy_below") and a["price"] > a["buy_below"]]
+    rows.sort(key=lambda x: x[1]["price"] / x[1]["buy_below"])
+    return [f"{a['name']} ({t}): ${a['price']:,.2f}, needs to fall {100 * (1 - a['buy_below'] / a['price']):.0f}% "
+            f"to ${a['buy_below']:,.2f}" for t, a in rows[:n]]
+
+
 def build_alert(before: dict, after: dict, failed: list[str]) -> tuple[str, str] | None:
     changes = describe(before, after)
     every = os.environ.get("NOTIFY_EVERY_RUN", "").lower() == "true"
     test = os.environ.get("NOTIFY_TEST", "").lower() == "true"
-    if not changes and not failed and not every and not test:
+    daily = is_daily_summary_run()
+    if not changes and not failed and not every and not test and not daily:
         return None
-    if test and not changes and not failed:
+    if daily and not failed:
+        today = datetime.now(ZoneInfo("America/New_York"))
+        subject = (f"Buffett dashboard: daily summary, {today:%b} {today.day}"
+                   + (f" ({len(changes)} alert{'s' if len(changes) > 1 else ''})" if changes else ""))
+    elif test and not changes and not failed:
         subject = "Buffett dashboard: test email"
     elif failed:
         subject = f"Buffett dashboard: {len(failed)} step{'s' if len(failed) > 1 else ''} failed"
@@ -193,6 +220,17 @@ def build_alert(before: dict, after: dict, failed: list[str]) -> tuple[str, str]
         lines.append(f"Market: Buffett Indicator {m['pct']:.0f}% ({m['band'].lower()}); margin of safety {m['mos']:.0f}%.")
     opp = opportunities(after)
     lines += ["", "Strong businesses at or below intrinsic value:"] + ([f"  - {o}" for o in opp] or ["  - None today."])
+    if daily or test:
+        if not changes:
+            lines.insert(0, "No alerts today: no verdict changed and no stock crossed its buy-below price.\n")
+        near = closest_to_buy(after)
+        if near:
+            lines += ["", "Strong businesses closest to their buy-below price:"] + [f"  - {x}" for x in near]
+        counts: dict[str, int] = {}
+        for a in after.get("companies", {}).values():
+            counts[a["verdict"]] = counts.get(a["verdict"], 0) + 1
+        lines += ["", "Watchlist verdicts today:"] + [f"  - {k}: {v}" for k, v in
+                                                      sorted(counts.items(), key=lambda kv: -kv[1])]
     lines += ["", f"Dashboard: {config.DASHBOARD_URL}"]
     if os.environ.get("RUN_URL"):
         lines.append(f"Run log: {os.environ['RUN_URL']}")

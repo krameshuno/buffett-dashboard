@@ -254,3 +254,22 @@ def test_test_email_is_sent_even_without_changes(monkeypatch):
     monkeypatch.setenv("NOTIFY_TEST", "true")
     subject, body = notify.build_alert(s, s, [])
     assert subject == "Buffett dashboard: test email" and "This is a test" in body
+
+
+def test_daily_summary_after_the_close(monkeypatch):
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    run_all()
+    s = notify.current_state()
+    ny = ZoneInfo("America/New_York")
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "schedule")
+    assert notify.is_daily_summary_run(datetime(2026, 12, 7, 16, 41, tzinfo=ny))        # Monday, after the close
+    assert not notify.is_daily_summary_run(datetime(2026, 12, 7, 12, 40, tzinfo=ny))    # midday run
+    assert not notify.is_daily_summary_run(datetime(2026, 12, 5, 16, 41, tzinfo=ny))    # Saturday
+    monkeypatch.setattr(notify, "is_daily_summary_run", lambda now=None: True)
+    subject, body = notify.build_alert(s, s, [])
+    assert subject.startswith("Buffett dashboard: daily summary") and "No alerts today" in body
+    assert "Watchlist verdicts today:" in body
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "workflow_dispatch")
+    monkeypatch.setattr(notify, "is_daily_summary_run", lambda now=None: False)
+    assert notify.build_alert(s, s, []) is None                                         # quiet midday run: no email

@@ -41,6 +41,9 @@ jobs:
       SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
       SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
       NOTIFY_EVERY_RUN: ${{ vars.NOTIFY_EVERY_RUN }}
+      # The 4:35 p.m. run sends a daily summary even when nothing changed. Set the
+      # repository variable NOTIFY_DAILY_SUMMARY to "false" to turn it off.
+      NOTIFY_DAILY_SUMMARY: ${{ vars.NOTIFY_DAILY_SUMMARY }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
       - name: Check out repository
