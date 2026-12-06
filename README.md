@@ -34,7 +34,7 @@ On Streamlit Cloud the live search needs the SEC contact as an app secret:
 
 ```
 SEC EDGAR (10-K figures) ──┐
-Nasdaq (prices)            ├─> GitHub Action (every weekday) ─> collect_*.py ─> process.py ─> buffett.py ─> data/*.csv ─> Streamlit app
+Nasdaq (prices)            ├─> GitHub Action (3x every weekday) ─> collect_*.py ─> process.py ─> buffett.py ─> data/*.csv ─> Streamlit app
 FRED (market, Treasury)  ──┘           commits only when something changed; emails alerts
 ```
 
@@ -116,10 +116,19 @@ passes 75% or more of the tests that apply, **Mixed** from 50% to 75%, **Weak** 
 
 ## Update schedule
 
-The workflow runs every weekday at 22:45 UTC (5:45 p.m. Eastern in winter), after the
-market closes. It updates prices every run and downloads a company's financial statements
-only when it has filed a new annual report. Any run can be started by hand from the
-Actions tab.
+The workflow runs three times every weekday, on New York time (GitHub adjusts for daylight
+saving):
+
+| Run | Time (Eastern) | Price used |
+| --- | --- | --- |
+| After the open | 9:50 a.m. | Last trade, delayed about 15 minutes |
+| Midday | 12:35 p.m. | Last trade, delayed about 15 minutes |
+| After the close | 4:35 p.m. | The day's closing trade |
+
+The next morning's run replaces the closing trade with Nasdaq's official close. Each run
+updates prices, checks the SEC for new annual reports (and downloads a company's
+financial statements only when it has filed one), reruns the tests and valuations, and
+emails alerts if something changed. Any run can be started by hand from the Actions tab.
 
 ## Email alerts
 

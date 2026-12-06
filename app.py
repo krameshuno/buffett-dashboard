@@ -218,7 +218,8 @@ with tabs[0]:
     if isinstance(v.get("notes"), str) and v["notes"]:
         st.caption(v["notes"])
     t = st.columns(3) + st.columns(3)
-    t[0].metric("Share price", fmt_money(v["price"]), help=f"Closing price on {v['price_date']}.")
+    t[0].metric("Share price", fmt_money(v["price"]), help=f"Price as of {v['price_date']} (Eastern). During "
+                "trading hours this is the last trade, delayed about 15 minutes; otherwise the closing price.")
     t[1].metric("Intrinsic value (base case)", fmt_money(v["iv_base"]),
                 delta=f"{v['upside_pct']:+.0f}% vs. price" if pd.notna(v["upside_pct"]) else None,
                 delta_color="blue" if pd.notna(v["upside_pct"]) and v["upside_pct"] > 0 else "orange",

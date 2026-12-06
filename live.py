@@ -77,14 +77,13 @@ def analyze(ticker: str, market_now: pd.DataFrame | None, listing: pd.DataFrame 
     except Exception:
         cap = None
     weekly = collect_prices.weekly(daily)
-    last = daily.iloc[-1]
-    d = process.company_table(ticker, facts, weekly, float(last["close"]), cap)
+    now = collect_prices.latest_price(daily, collect_prices.fetch_quote(symbol))
+    d = process.company_table(ticker, facts, weekly, now["close"], cap)
     if d.empty or d["net_income"].notna().sum() < 3:
         raise NotCovered(f"{name} has fewer than three years of annual figures, too few for the Buffett tests.")
     d = d.sort_values("fy_end").reset_index(drop=True)
     kind = collect_fundamentals.financial_type(sic)
     checks, row = buffett.assess(ticker, name.title() if name.isupper() else name, kind,
-                                 subs.get("sicDescription", ""), d, float(last["close"]),
-                                 last["date"].strftime("%Y-%m-%d"), market_now)
+                                 subs.get("sicDescription", ""), d, now["close"], now["as_of"], market_now)
     return {"valuation": row, "checks": pd.DataFrame([c.__dict__ for c in checks]), "annual": d,
             "prices": weekly.assign(date=pd.to_datetime(weekly["date"]))}

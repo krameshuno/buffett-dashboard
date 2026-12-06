@@ -2,9 +2,16 @@ name: Update stock data
 
 on:
   schedule:
-    # Every weekday at 22:45 UTC (5:45 or 6:45 p.m. Eastern), after the market closes and
-    # Nasdaq posts the day's closing prices. New 10-K reports are picked up the same run.
-    - cron: "45 22 * * 1-5"
+    # Three times every weekday, on New York time (GitHub adjusts for daylight saving):
+    # after the open, at midday, and after the close. The open and midday runs price
+    # stocks at the last trade (delayed about 15 minutes); the closing run at the close.
+    # New 10-K reports are picked up on any run.
+    - cron: "50 9 * * 1-5"      # 9:50 a.m., twenty minutes after the 9:30 open
+      timezone: "America/New_York"
+    - cron: "35 12 * * 1-5"     # 12:35 p.m., midday
+      timezone: "America/New_York"
+    - cron: "35 16 * * 1-5"     # 4:35 p.m., after the 4:00 close
+      timezone: "America/New_York"
   workflow_dispatch:
 
 permissions:

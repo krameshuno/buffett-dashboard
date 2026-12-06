@@ -60,6 +60,7 @@ def setup(monkeypatch, tmp_path):
     monkeypatch.setattr(collect_fundamentals, "get_json", get_json)
     monkeypatch.setattr(collect_prices, "fetch_history", lambda sym, start: fake.nasdaq(80.0 if sym == "GOOD" else 40.0))
     monkeypatch.setattr(collect_prices, "fetch_market_cap", lambda sym: 1e11)
+    monkeypatch.setattr(collect_prices, "fetch_quote", lambda sym: None)
     monkeypatch.setattr(collect_prices.time, "sleep", lambda s: None)
     monkeypatch.setattr(collect_market, "fetch_series", fake.fred)
     monkeypatch.setattr(collect_market.time, "sleep", lambda s: None)
@@ -108,6 +109,29 @@ def test_nasdaq_prices_parse_and_weekly():
     assert w["date"].dt.dayofweek.max() <= 4 and len(w) < len(df) / 4
     with pytest.raises(RuntimeError):
         collect_prices.parse_history("X", {"data": None})
+
+
+def test_quote_parsing_and_latest_price():
+    q = collect_prices.parse_quote("$95.70", "Dec 7, 2026 12:35 PM ET", "Open")
+    assert q == {"price": 95.70, "date": "2026-12-07", "time": "12:35 PM ET", "status": "Open"}
+    assert collect_prices.parse_quote("$1,203.50", "Dec 4, 2026", "Closed")["price"] == 1203.50
+    assert collect_prices.parse_quote("N/A", "Dec 4, 2026", "Closed") is None
+    daily = collect_prices.parse_history("GOOD", fake.nasdaq(80.0, end="2026-12-04"))
+    # During the day the last trade is newer than the last close: use it.
+    now = collect_prices.latest_price(daily, q)
+    assert now["close"] == 95.70 and now["source"] == "last trade" and now["as_of"] == "2026-12-07 12:35 PM ET"
+    # When the quote is the same day as the close, the official close wins.
+    same = collect_prices.latest_price(daily, collect_prices.parse_quote("$1.00", "Dec 4, 2026", "Closed"))
+    assert same["source"] == "close" and same["close"] == pytest.approx(daily["close"].iloc[-1])
+    assert collect_prices.latest_price(daily, None)["as_of"] == "2026-12-04 close"
+
+
+def test_intraday_price_flows_into_the_valuation(monkeypatch):
+    monkeypatch.setattr(collect_prices, "fetch_quote",
+                        lambda sym: collect_prices.parse_quote("$42.00", "Dec 7, 2026 12:35 PM ET", "Open"))
+    run_all()
+    v = pd.read_csv(config.VALUATION_FILE).set_index("ticker").loc["GOOD"]
+    assert v["price"] == 42.0 and v["price_date"] == "2026-12-07 12:35 PM ET"
 
 
 # ---------------------------------------------------------------------------

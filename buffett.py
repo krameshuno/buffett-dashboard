@@ -406,8 +406,10 @@ def run(annual: pd.DataFrame, companies: pd.DataFrame, latest: pd.DataFrame, mar
             continue
         kind = info.loc[ticker, "financial_type"] if ticker in info.index else "operating"
         sector = info.loc[ticker, "sic_description"] if ticker in info.index else ""
+        as_of = prices.loc[ticker, "as_of"] if "as_of" in prices.columns and pd.notna(prices.loc[ticker, "as_of"]) \
+            else prices.loc[ticker, "date"]
         checks, row = assess(ticker, config.WATCHLIST[ticker], kind, sector, d,
-                             float(prices.loc[ticker, "close"]), prices.loc[ticker, "date"], market_now)
+                             float(prices.loc[ticker, "close"]), str(as_of), market_now)
         all_checks += checks
         rows.append(row)
     checks_df = pd.DataFrame([c.__dict__ for c in all_checks])
