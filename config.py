@@ -1,0 +1,206 @@
+"""Settings for the Buffett stock dashboard.
+
+Every ticker, data source, and Buffett rule lives here, so changing the watchlist or a
+threshold means editing this file only.
+"""
+
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+# ---------------------------------------------------------------------------
+# Paths
+# ---------------------------------------------------------------------------
+ROOT = Path(__file__).resolve().parent
+DATA_DIR = Path(os.environ.get("DATA_DIR", ROOT / "data"))   # tests point this at a temp folder
+RAW_DIR = DATA_DIR / "raw"
+PROCESSED_DIR = DATA_DIR / "processed"
+METADATA_FILE = DATA_DIR / "metadata.json"
+
+COMPANIES_FILE = RAW_DIR / "companies.csv"          # ticker, SEC CIK, name, industry code
+FACTS_RAW_FILE = RAW_DIR / "sec_facts.csv"          # annual 10-K figures, one row per tag per year
+PRICES_RAW_FILE = RAW_DIR / "prices_weekly.csv"     # Friday closes, 10 years
+LATEST_PRICE_FILE = RAW_DIR / "prices_latest.csv"   # latest daily close per ticker
+MARKET_RAW_FILE = RAW_DIR / "market_raw.csv"        # FRED series for the Buffett Indicator and yields
+
+ANNUAL_FILE = PROCESSED_DIR / "annual.csv"           # one row per company per fiscal year
+CHECKS_FILE = PROCESSED_DIR / "checks.csv"           # one row per company per Buffett test
+VALUATION_FILE = PROCESSED_DIR / "valuation.csv"     # one row per company
+MARKET_FILE = PROCESSED_DIR / "market.csv"           # Buffett Indicator history (quarterly)
+MARKET_NOW_FILE = PROCESSED_DIR / "market_now.csv"   # today's market reading
+
+DASHBOARD_URL = os.environ.get("DASHBOARD_URL", "https://buffett-dashboard.streamlit.app")
+
+# ---------------------------------------------------------------------------
+# Watchlist: ticker -> display name. Edit freely; the next run picks up new tickers.
+# A mix of classic Buffett-style holdings, large technology companies, cyclical and
+# troubled businesses (to show what failing looks like), and banks and insurers.
+# ---------------------------------------------------------------------------
+WATCHLIST = {
+    "KO": "Coca-Cola",
+    "AAPL": "Apple",
+    "AXP": "American Express",
+    "MCO": "Moody's",
+    "OXY": "Occidental Petroleum",
+    "CVX": "Chevron",
+    "KHC": "Kraft Heinz",
+    "PEP": "PepsiCo",
+    "PG": "Procter & Gamble",
+    "CL": "Colgate-Palmolive",
+    "HSY": "Hershey",
+    "JNJ": "Johnson & Johnson",
+    "COST": "Costco",
+    "WMT": "Walmart",
+    "HD": "Home Depot",
+    "LOW": "Lowe's",
+    "MCD": "McDonald's",
+    "NKE": "Nike",
+    "V": "Visa",
+    "MA": "Mastercard",
+    "MSFT": "Microsoft",
+    "GOOGL": "Alphabet",
+    "AMZN": "Amazon",
+    "META": "Meta Platforms",
+    "NVDA": "NVIDIA",
+    "ORCL": "Oracle",
+    "ADBE": "Adobe",
+    "TXN": "Texas Instruments",
+    "UNP": "Union Pacific",
+    "INTC": "Intel",
+    "F": "Ford Motor",
+    "JPM": "JPMorgan Chase",
+    "BAC": "Bank of America",
+    "CB": "Chubb",
+}
+
+# ---------------------------------------------------------------------------
+# Data sources (all free; only the SEC asks requesters to identify themselves)
+# ---------------------------------------------------------------------------
+# The SEC requires automated requests to declare a name and contact email. The workflow
+# reads it from the SEC_USER_AGENT repository variable so the address stays out of the code.
+SEC_USER_AGENT = os.environ.get("SEC_USER_AGENT", "")
+SEC_TICKERS_URL = "https://www.sec.gov/files/company_tickers.json"
+SEC_FACTS_URL = "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json"
+SEC_SUBMISSIONS_URL = "https://data.sec.gov/submissions/CIK{cik:010d}.json"
+SEC_PAUSE = 0.15                       # stay well under the SEC's 10 requests per second
+
+NASDAQ_HISTORY_URL = "https://api.nasdaq.com/api/quote/{symbol}/historical"
+PRICE_YEARS = 10
+BROWSER_HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+                                 "(KHTML, like Gecko) Chrome/130 Safari/537.36",
+                   "Accept": "application/json, text/plain, */*"}
+
+FRED_CSV_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv"
+MARKET_SERIES = {
+    "equities": ("NCBEILQ027S", "Market value of U.S. corporate equities ($ millions)"),
+    "gdp_nominal": ("GDP", "Nominal GDP ($ billions, annual rate)"),
+    "sp500": ("SP500", "S&P 500 index"),
+    "treasury_10y": ("DGS10", "10-year Treasury yield (%)"),
+}
+MARKET_HISTORY_START = "1950-01-01"
+
+FISCAL_YEARS = 11          # keep 11 fiscal years so 10 year-over-year changes are available
+
+# ---------------------------------------------------------------------------
+# SEC XBRL tags for each figure, in order of preference. Companies label the same
+# line differently; the first tag with a value for a given year wins.
+# ---------------------------------------------------------------------------
+DURATION_TAGS = {
+    "revenue": ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet",
+                "RevenueFromContractWithCustomerIncludingAssessedTax", "SalesRevenueGoodsNet",
+                "RevenuesNetOfInterestExpense"],
+    "cost_of_revenue": ["CostOfRevenue", "CostOfGoodsAndServicesSold", "CostOfGoodsSold",
+                        "CostOfGoodsAndServiceExcludingDepreciationDepletionAndAmortization"],
+    "gross_profit": ["GrossProfit"],
+    "operating_income": ["OperatingIncomeLoss"],
+    "pretax_income": ["IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+                      "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments"],
+    "income_tax": ["IncomeTaxExpenseBenefit"],
+    "net_income": ["NetIncomeLoss", "NetIncomeLossAvailableToCommonStockholdersBasic", "ProfitLoss"],
+    "eps_diluted": ["EarningsPerShareDiluted", "EarningsPerShareBasicAndDiluted"],
+    "shares_diluted": ["WeightedAverageNumberOfDilutedSharesOutstanding",
+                       "WeightedAverageNumberOfShareOutstandingBasicAndDiluted"],
+    "dep_amort": ["DepreciationDepletionAndAmortization", "DepreciationAmortizationAndAccretionNet",
+                  "DepreciationAndAmortization", "Depreciation"],
+    "capex": ["PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets",
+              "PaymentsForCapitalImprovements"],
+    "operating_cash_flow": ["NetCashProvidedByUsedInOperatingActivities",
+                            "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"],
+    "interest_expense": ["InterestExpense", "InterestExpenseNonoperating", "InterestExpenseDebt",
+                         "InterestAndDebtExpense"],
+    "rnd": ["ResearchAndDevelopmentExpense", "ResearchAndDevelopmentExpenseExcludingAcquiredInProcessCost"],
+    "sga": ["SellingGeneralAndAdministrativeExpense"],
+    "dividends_paid": ["PaymentsOfDividends", "PaymentsOfDividendsCommonStock"],
+    "buybacks": ["PaymentsForRepurchaseOfCommonStock"],
+}
+INSTANT_TAGS = {
+    "equity": ["StockholdersEquity", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"],
+    "total_assets": ["Assets"],
+    "current_assets": ["AssetsCurrent"],
+    "current_liabilities": ["LiabilitiesCurrent"],
+    "cash": ["CashAndCashEquivalentsAtCarryingValue",
+             "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"],
+    "long_term_debt_total": ["LongTermDebt", "LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities",
+                             "DebtLongtermAndShorttermCombinedAmount"],
+    "long_term_debt_noncurrent": ["LongTermDebtNoncurrent", "LongTermDebtAndCapitalLeaseObligations",
+                                  "LongTermDebtAndFinanceLeaseObligationsNoncurrent"],
+    "debt_current": ["LongTermDebtCurrent", "DebtCurrent", "LongTermDebtAndCapitalLeaseObligationsCurrent"],
+    "short_term_borrowings": ["ShortTermBorrowings", "CommercialPaper", "OtherShortTermBorrowings"],
+    "shares_outstanding_bs": ["CommonStockSharesOutstanding"],
+}
+UNITS = {"eps_diluted": "USD/shares", "shares_diluted": "shares", "shares_outstanding_bs": "shares"}
+
+# SEC Standard Industrial Classification codes treated as banks and insurers, which get
+# their own rules (margins, capital spending, and debt mean something different there).
+BANK_SIC = range(6000, 6300)
+INSURANCE_SIC = range(6300, 6412)
+
+# ---------------------------------------------------------------------------
+# Buffett tests. A consistency test passes when the rule holds in at least
+# CONSISTENCY_SHARE of the years available (8 of 10).
+# ---------------------------------------------------------------------------
+CONSISTENCY_SHARE = 0.8
+ROE_MIN = 15.0                 # % return on equity
+ROIC_MIN = 12.0                # % return on invested capital
+GROSS_MARGIN_MIN = 40.0        # % (10-year median)
+NET_MARGIN_MIN = 10.0          # % (10-year median); 20% or more is "excellent"
+EPS_DOWN_YEARS_MAX = 2         # earnings per share fell in no more than 2 of the last 10 years
+CAPEX_TO_NI_MAX = 50.0         # % capital spending / net income (10-year median)
+DEBT_YEARS_MAX = 4.0           # total debt / net income
+DEBT_TO_EQUITY_MAX = 0.5
+INTEREST_COVER_MIN = 8.0       # operating income / interest expense
+CURRENT_RATIO_MIN = 1.0
+SHARE_GROWTH_MAX = 2.0         # % rise in diluted shares over the period still counts as "not diluting"
+RETAINED_RETURN_MIN = 12.0     # % return on retained earnings (Buffettology)
+# Banks and insurers
+FIN_ROE_MIN = 10.0
+BANK_ROA_MIN = 1.0
+BOOK_GROWTH_MIN = 6.0          # % a year, book value per share
+
+QUALITY_STRONG = 75            # % of applicable tests passed
+QUALITY_MIXED = 50
+MIN_TESTS = 6                  # fewer applicable tests than this: "Not enough data"
+
+# ---------------------------------------------------------------------------
+# Valuation
+# ---------------------------------------------------------------------------
+DISCOUNT_RATE = 10.0           # % a year: the return we require
+TERMINAL_GROWTH = 3.0          # % a year after year 10
+GROWTH_CAP = 12.0              # % a year: the highest growth the base case will assume
+GROWTH_FLOOR = -5.0
+MAINTENANCE_CAPEX_SHARE = 100  # % of capital spending treated as needed to stay in place
+SCENARIOS = {"Bear": 0.5, "Base": 1.0, "Bull": 1.5}   # multiples of the base growth rate
+PE_CAP = 25.0                  # highest P/E the equity-bond method assumes in 10 years
+GRAHAM_MULTIPLE = 22.5         # Graham number: sqrt(22.5 x EPS x book value per share)
+
+# Buffett Indicator bands (upper bound in %, verdict, margin of safety required in %).
+# The classic cutoffs are often traced to Buffett's 2001 Fortune remarks. The more
+# expensive the market, the bigger the discount we ask for before calling a price good.
+BUFFETT_BANDS = [
+    (50, "Significantly undervalued", 15),
+    (75, "Modestly undervalued", 20),
+    (90, "Fair value", 25),
+    (115, "Modestly overvalued", 30),
+    (float("inf"), "Significantly overvalued", 35),
+]
