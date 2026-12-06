@@ -9,6 +9,8 @@ Run:  SEC_USER_AGENT="Your Name you@example.com" python collect_fundamentals.py
 
 from __future__ import annotations
 
+import hashlib
+import json
 import sys
 from datetime import datetime, timezone
 
@@ -33,11 +35,20 @@ def financial_type(sic: int | None) -> str:
     return "operating"
 
 
+def tags_version() -> str:
+    """Fingerprint of the tag lists: when they change, every company is downloaded again."""
+    text = json.dumps([config.DURATION_TAGS, config.INSTANT_TAGS, config.UNITS], sort_keys=True)
+    return hashlib.sha256(text.encode()).hexdigest()[:12]
+
+
 def main() -> int:
     companies = read_csv_or_none(config.COMPANIES_FILE, dtype={"last_10k": str, "fiscal_year_end": str})
     facts = read_csv_or_none(config.FACTS_RAW_FILE)
     known = {} if companies is None else companies.set_index("ticker").to_dict("index")
     have_facts = set() if facts is None else set(facts["ticker"])
+    meta = json.loads(config.METADATA_FILE.read_text()) if config.METADATA_FILE.exists() else {}
+    if meta.get("fundamentals_tags", {}).get("latest_period") != tags_version():
+        have_facts = set()                                # tag lists changed: refresh everyone
     first_year = datetime.now(timezone.utc).year - config.FISCAL_YEARS - 1
 
     tickers = sec.ticker_map(get_json(config.SEC_TICKERS_URL))
@@ -70,6 +81,8 @@ def main() -> int:
             print(f"Warning: {ticker} failed: {err}")
             failed.append(ticker)
 
+    if not failed:
+        update_metadata("fundamentals_tags", tags_version())
     company_df = pd.DataFrame(rows, columns=COMPANY_COLUMNS)
     write_csv_if_changed(company_df, config.COMPANIES_FILE)
     if new_facts:

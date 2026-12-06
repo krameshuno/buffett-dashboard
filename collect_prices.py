@@ -25,6 +25,17 @@ def fetch_history(symbol: str, start: str) -> dict:
     return request_with_retry("GET", url, params=params, headers=config.BROWSER_HEADERS).json()
 
 
+def fetch_market_cap(symbol: str) -> float | None:
+    """Market capitalization from Nasdaq's quote summary, e.g. "776,863,866,541"."""
+    url = config.NASDAQ_SUMMARY_URL.format(symbol=symbol)
+    payload = request_with_retry("GET", url, params={"assetclass": "stocks"}, headers=config.BROWSER_HEADERS).json()
+    try:
+        raw = payload["data"]["summaryData"]["MarketCap"]["value"]
+        return float(str(raw).replace("$", "").replace(",", ""))
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
 def parse_history(ticker: str, payload: dict) -> pd.DataFrame:
     """Nasdaq rows look like {"date": "12/04/2026", "close": "$95.72", ...}."""
     try:
@@ -60,7 +71,11 @@ def main() -> int:
             daily = parse_history(ticker, fetch_history(ticker.replace("-", "."), start))
             weekly_frames.append(weekly(daily))
             last = daily.iloc[-1]
-            latest_rows.append({"ticker": ticker, "date": last["date"], "close": last["close"]})
+            try:
+                cap = fetch_market_cap(ticker.replace("-", "."))
+            except Exception:
+                cap = None
+            latest_rows.append({"ticker": ticker, "date": last["date"], "close": last["close"], "market_cap": cap})
         except Exception as err:
             print(f"Warning: {ticker} prices failed: {err}")
             failed.append(ticker)

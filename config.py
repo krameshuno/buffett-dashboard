@@ -86,6 +86,7 @@ SEC_SUBMISSIONS_URL = "https://data.sec.gov/submissions/CIK{cik:010d}.json"
 SEC_PAUSE = 0.15                       # stay well under the SEC's 10 requests per second
 
 NASDAQ_HISTORY_URL = "https://api.nasdaq.com/api/quote/{symbol}/historical"
+NASDAQ_SUMMARY_URL = "https://api.nasdaq.com/api/quote/{symbol}/summary"   # market cap
 PRICE_YEARS = 10
 BROWSER_HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
                                  "(KHTML, like Gecko) Chrome/130 Safari/537.36",
@@ -131,7 +132,9 @@ DURATION_TAGS = {
                          "InterestAndDebtExpense"],
     "rnd": ["ResearchAndDevelopmentExpense", "ResearchAndDevelopmentExpenseExcludingAcquiredInProcessCost"],
     "sga": ["SellingGeneralAndAdministrativeExpense"],
-    "dividends_paid": ["PaymentsOfDividends", "PaymentsOfDividendsCommonStock"],
+    "dividends_paid": ["PaymentsOfDividends", "PaymentsOfDividendsCommonStock", "PaymentsOfOrdinaryDividends",
+                       "DividendsCommonStockCash", "DividendsCommonStock"],
+    "net_interest": ["InterestIncomeExpenseNonoperatingNet", "InterestIncomeExpenseNet"],
     "buybacks": ["PaymentsForRepurchaseOfCommonStock"],
 }
 INSTANT_TAGS = {
