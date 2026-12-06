@@ -1,0 +1,35 @@
+ticker,name,sec_name,cik,sic,sic_description,fiscal_year_end,last_10k,financial_type
+KO,Coca-Cola,COCA COLA CO,21344,2080,Beverages,1231,0001628280-26-010047,operating
+AAPL,Apple,Apple Inc.,320193,3571,Electronic Computers,0925,0000320193-26-000026,operating
+AXP,American Express,AMERICAN EXPRESS CO,4962,6199,Finance Services,1231,0000004962-26-000080,bank
+MCO,Moody's,MOODYS CORP /DE/,1059556,7320,"Services-Consumer Credit Reporting, Collection Agencies",1231,0001628280-26-009136,operating
+OXY,Occidental Petroleum,OCCIDENTAL PETROLEUM CORP /DE/,797468,1311,Crude Petroleum & Natural Gas,1231,0001628280-26-009059,operating
+CVX,Chevron,CHEVRON CORP,93410,2911,Petroleum Refining,1231,0000093410-26-000078,operating
+KHC,Kraft Heinz,Kraft Heinz Co,1637459,2030,"Canned, Frozen & Preservd Fruit, Veg & Food Specialties",1226,0001637459-26-000009,operating
+PEP,PepsiCo,PEPSICO INC,77476,2080,Beverages,1226,0000077476-26-000007,operating
+PG,Procter & Gamble,PROCTER & GAMBLE Co,80424,2840,"Soap, Detergents, Cleang Preparations, Perfumes, Cosmetics",0630,0000080424-26-000103,operating
+CL,Colgate-Palmolive,COLGATE PALMOLIVE CO,21665,2844,"Perfumes, Cosmetics & Other Toilet Preparations",1231,0000021665-26-000006,operating
+HSY,Hershey,HERSHEY CO,47111,2060,Sugar & Confectionery Products,1231,0001628280-26-008586,operating
+JNJ,Johnson & Johnson,JOHNSON & JOHNSON,200406,2834,Pharmaceutical Preparations,0103,0000200406-26-000016,operating
+COST,Costco,COSTCO WHOLESALE CORP /NEW,909832,5331,Retail-Variety Stores,0830,0000909832-26-000093,operating
+WMT,Walmart,Walmart Inc.,104169,5331,Retail-Variety Stores,0131,0000104169-26-000055,operating
+HD,Home Depot,"HOME DEPOT, INC.",354950,5211,Retail-Lumber & Other Building Materials Dealers,0131,0001628280-26-019436,operating
+LOW,Lowe's,LOWES COMPANIES INC,60667,5211,Retail-Lumber & Other Building Materials Dealers,0131,0000060667-26-000029,operating
+MCD,McDonald's,MCDONALDS CORP,63908,5812,Retail-Eating  Places,1231,0000063908-26-000035,operating
+NKE,Nike,"NIKE, Inc.",320187,3021,Rubber & Plastics Footwear,0531,0000320187-26-000088,operating
+V,Visa,VISA INC.,1403161,7389,"Services-Business Services, NEC",0930,0001403161-26-000134,operating
+MA,Mastercard,Mastercard Inc,1141391,7389,"Services-Business Services, NEC",1231,0001141391-26-000013,operating
+MSFT,Microsoft,MICROSOFT CORP,789019,7372,Services-Prepackaged Software,0630,0001193125-26-323660,operating
+GOOGL,Alphabet,Alphabet Inc.,1652044,7370,"Services-Computer Programming, Data Processing, Etc.",1231,0001652044-26-000018,operating
+AMZN,Amazon,AMAZON COM INC,1018724,5961,Retail-Catalog & Mail-Order Houses,1231,0001018724-26-000004,operating
+META,Meta Platforms,"Meta Platforms, Inc.",1326801,7370,"Services-Computer Programming, Data Processing, Etc.",1231,0001628280-26-003942,operating
+NVDA,NVIDIA,NVIDIA CORP,1045810,3674,Semiconductors & Related Devices,0131,0001045810-26-000021,operating
+ORCL,Oracle,ORACLE CORP,1341439,7372,Services-Prepackaged Software,0531,0001193125-26-277521,operating
+ADBE,Adobe,ADOBE INC.,796343,7372,Services-Prepackaged Software,1127,0000796343-26-000003,operating
+TXN,Texas Instruments,TEXAS INSTRUMENTS INC,97476,3674,Semiconductors & Related Devices,1231,0000097476-26-000059,operating
+UNP,Union Pacific,UNION PACIFIC CORP,100885,4011,"Railroads, Line-Haul Operating",1231,0000100885-26-000037,operating
+INTC,Intel,INTEL CORP,50863,3674,Semiconductors & Related Devices,1226,0000050863-26-000011,operating
+F,Ford Motor,FORD MOTOR CO,37996,3711,Motor Vehicles & Passenger Car Bodies,1231,0000037996-26-000015,operating
+JPM,JPMorgan Chase,JPMORGAN CHASE & CO,19617,6021,National Commercial Banks,1231,0001628280-26-008131,bank
+BAC,Bank of America,BANK OF AMERICA CORP /DE/,70858,6021,National Commercial Banks,1231,0000070858-26-000157,bank
+CB,Chubb,Chubb Ltd,896159,6331,"Fire, Marine & Casualty Insurance",1231,0000896159-26-000005,insurer
