@@ -134,7 +134,7 @@ HSY,Financial strength,debt_to_equity,Debt / equity,0.5 or less,1.17,False,
 HSY,Financial strength,interest_cover,Interest coverage,Operating income 8x interest or more,6.4x,False,
 HSY,Financial strength,current_ratio,Current ratio,1.0 or more,1.19,True,
 HSY,Management,shares,Share count,Flat or falling over 10 years,Not reported,,The company reports share counts only by share class.
-HSY,Management,dollar_test,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$1.80 of market value per $1 retained,True,"Kept $3.6B, market value changed $6.4B."
+HSY,Management,dollar_test,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$1.77 of market value per $1 retained,True,"Kept $3.6B, market value changed $6.3B."
 HSY,Management,retained_return,Return on retained earnings,12% or more over 5 years,-11%,False,Growth in earnings per share per dollar of earnings kept.
 JNJ,Moat,roe,Return on equity,15% or more in 8 of 10 years,9 of 10 years (latest 35%),True,
 JNJ,Moat,roic,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 28%),True,
@@ -238,7 +238,7 @@ V,Financial strength,debt_to_equity,Debt / equity,0.5 or less,0.61,False,
 V,Financial strength,interest_cover,Interest coverage,Operating income 8x interest or more,37.1x,True,
 V,Financial strength,current_ratio,Current ratio,1.0 or more,0.97,False,
 V,Management,shares,Share count,Flat or falling over 10 years,Not reported,,The company reports share counts only by share class.
-V,Management,dollar_test,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$3.28 of market value per $1 retained,True,"Kept $74.6B, market value changed $244.6B."
+V,Management,dollar_test,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$3.28 of market value per $1 retained,True,"Kept $74.6B, market value changed $244.8B."
 V,Management,retained_return,Return on retained earnings,12% or more over 5 years,15%,True,Growth in earnings per share per dollar of earnings kept.
 MA,Moat,roe,Return on equity,15% or more in 8 of 10 years,10 of 10 years (latest 210%),True,
 MA,Moat,roic,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 94%),True,
