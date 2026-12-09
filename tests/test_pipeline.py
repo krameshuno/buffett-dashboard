@@ -270,6 +270,11 @@ def test_daily_summary_after_the_close(monkeypatch):
     assert notify.is_daily_summary_run(datetime(2026, 12, 7, 16, 41, tzinfo=ny))        # Monday, after the close
     assert not notify.is_daily_summary_run(datetime(2026, 12, 7, 12, 40, tzinfo=ny))    # midday run
     assert not notify.is_daily_summary_run(datetime(2026, 12, 5, 16, 41, tzinfo=ny))    # Saturday
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "workflow_dispatch")
+    monkeypatch.setenv("RUN_TRIGGER", "outside-timer")                                  # cron-job.org
+    assert notify.is_daily_summary_run(datetime(2026, 12, 7, 16, 36, tzinfo=ny))
+    monkeypatch.setenv("RUN_TRIGGER", "manual")                                         # Run workflow button
+    assert not notify.is_daily_summary_run(datetime(2026, 12, 7, 16, 36, tzinfo=ny))
     monkeypatch.setattr(notify, "is_daily_summary_run", lambda now=None: True)
     subject, body = notify.build_alert(s, s, [])
     assert subject.startswith("Buffett dashboard: daily summary") and "No alerts today" in body

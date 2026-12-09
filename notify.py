@@ -171,11 +171,13 @@ def send_email(subject: str, body: str) -> str:
 
 
 def is_daily_summary_run(now: datetime | None = None) -> bool:
-    """The scheduled run after the 4 p.m. close sends the daily summary. Checked by the clock
+    """The scheduled run after the 4 p.m. close (GitHub schedule or outside timer) sends the daily summary. Checked by the clock
     in New York, since GitHub can start a scheduled run some minutes late."""
     if os.environ.get("NOTIFY_DAILY_SUMMARY", "").lower() == "false":
         return False
-    if os.environ.get("GITHUB_EVENT_NAME") != "schedule":
+    on_time = (os.environ.get("GITHUB_EVENT_NAME") == "schedule"
+               or os.environ.get("RUN_TRIGGER") == "outside-timer")    # cron-job.org
+    if not on_time:
         return False
     now = now or datetime.now(ZoneInfo("America/New_York"))
     return now.weekday() < 5 and now.hour >= 16
