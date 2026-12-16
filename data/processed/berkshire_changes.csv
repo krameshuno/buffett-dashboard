@@ -33,7 +33,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2013-09-30,2013Q3,891027104,,Torchmark Corp,4.23582e+06,4.23582e+06,0,No change,1,0
 2013-09-30,2013Q3,903293405,,U S G Corp,1.70722e+07,1.70722e+07,0,No change,1,0
 2013-09-30,2013Q3,911312106,UPS,United Parcel Service Inc (Class B),59400,59400,0,No change,1,0
-2013-09-30,2013Q3,902973304,USB,Us Bancorp \De\,7.82773e+07,7.91175e+07,1.07336,Added,1,3.07345e+07
+2013-09-30,2013Q3,902973304,USB,Us Bancorp de,7.82773e+07,7.91175e+07,1.07336,Added,1,3.07345e+07
 2013-09-30,2013Q3,92343E102,VRSN,Verisign Inc,1.08974e+07,1.09615e+07,0.588214,Added,1,3.26206e+06
 2013-09-30,2013Q3,92345Y106,VRSK,Verisk Analytics Inc. (Class A),1.56343e+06,1.56343e+06,0,No change,1,0
 2013-09-30,2013Q3,92553P201,,Viacom Inc New (Class B),7.6072e+06,7.6072e+06,0,No change,1,0
@@ -79,7 +79,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2013-12-31,2013Q4,891027104,,Torchmark Corp,4.23582e+06,4.23582e+06,0,No change,1,0
 2013-12-31,2013Q4,903293405,,U S G Corp,1.70722e+07,3.48902e+07,104.369,Added,1,5.05675e+08
 2013-12-31,2013Q4,911312106,UPS,United Parcel Service Inc (Class B),59400,59400,0,No change,1,0
-2013-12-31,2013Q4,902973304,USB,Us Bancorp \De\,7.91175e+07,7.93209e+07,0.257086,No change,1,8.21735e+06
+2013-12-31,2013Q4,902973304,USB,Us Bancorp de,7.91175e+07,7.93209e+07,0.257086,No change,1,8.21735e+06
 2013-12-31,2013Q4,92343E102,VRSN,Verisign Inc,1.09615e+07,1.09615e+07,0,No change,1,0
 2013-12-31,2013Q4,92345Y106,VRSK,Verisk Analytics Inc. (Class A),1.56343e+06,1.56343e+06,0,No change,1,0
 2013-12-31,2013Q4,92553P201,,Viacom Inc New (Class B),7.6072e+06,7.6072e+06,0,No change,1,0
@@ -124,7 +124,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2014-03-31,2014Q1,891027104,,Torchmark Corp,4.23582e+06,4.23582e+06,0,No change,1,0
 2014-03-31,2014Q1,903293405,,U S G Corp,3.48902e+07,3.48902e+07,0,No change,1,0
 2014-03-31,2014Q1,911312106,UPS,United Parcel Service Inc (Class B),59400,59400,0,No change,1,0
-2014-03-31,2014Q1,902973304,USB,Us Bancorp \De\,7.93209e+07,8.00267e+07,0.889803,Added,1,3.02505e+07
+2014-03-31,2014Q1,902973304,USB,Us Bancorp de,7.93209e+07,8.00267e+07,0.889803,Added,1,3.02505e+07
 2014-03-31,2014Q1,92343E102,VRSN,Verisign Inc,1.09615e+07,1.16857e+07,6.60676,Added,1,3.90415e+07
 2014-03-31,2014Q1,92345Y106,VRSK,Verisk Analytics Inc. (Class A),1.56343e+06,1.56343e+06,0,No change,1,0
 2014-03-31,2014Q1,92343V104,VZ,Verizon Communications Inc,0,1.10227e+07,,New position,1,5.24352e+08
@@ -171,7 +171,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2014-06-30,2014Q2,891027104,,Torchmark Corp,4.23582e+06,4.23582e+06,0,No change,1,0
 2014-06-30,2014Q2,903293405,,U S G Corp,3.48902e+07,3.9002e+07,11.785,Added,1,1.23889e+08
 2014-06-30,2014Q2,911312106,UPS,United Parcel Service Inc (Class B),59400,59400,0,No change,1,0
-2014-06-30,2014Q2,902973304,USB,Us Bancorp \De\,8.00267e+07,8.00945e+07,0.0847217,No change,1,2.93709e+06
+2014-06-30,2014Q2,902973304,USB,Us Bancorp de,8.00267e+07,8.00945e+07,0.0847217,No change,1,2.93709e+06
 2014-06-30,2014Q2,92343E102,VRSN,Verisign Inc,1.16857e+07,1.2985e+07,11.1187,Added,1,6.34188e+07
 2014-06-30,2014Q2,92345Y106,VRSK,Verisk Analytics Inc. (Class A),1.56343e+06,1.56343e+06,0,No change,1,0
 2014-06-30,2014Q2,92343V104,VZ,Verizon Communications Inc,1.10227e+07,1.50009e+07,36.091,Added,1,1.94654e+08
@@ -219,7 +219,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2014-09-30,2014Q3,891027104,,Torchmark Corp,4.23582e+06,6.35373e+06,50,Added,1,1.10915e+08
 2014-09-30,2014Q3,903293405,,U S G Corp,3.9002e+07,3.9002e+07,0,No change,1,0
 2014-09-30,2014Q3,911312106,UPS,United Parcel Service Inc (Class B),59400,59400,0,No change,1,0
-2014-09-30,2014Q3,902973304,USB,Us Bancorp \De\,8.00945e+07,8.00945e+07,0,No change,1,0
+2014-09-30,2014Q3,902973304,USB,Us Bancorp de,8.00945e+07,8.00945e+07,0,No change,1,0
 2014-09-30,2014Q3,92343E102,VRSN,Verisign Inc,1.2985e+07,1.2985e+07,0,No change,1,0
 2014-09-30,2014Q3,92345Y106,VRSK,Verisk Analytics Inc. (Class A),1.56343e+06,1.56343e+06,0,No change,1,0
 2014-09-30,2014Q3,92343V104,VZ,Verizon Communications Inc,1.50009e+07,1.50009e+07,0,No change,1,0
@@ -270,7 +270,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2014-12-31,2014Q4,90130A101,,Twenty First Centy Fox Inc (Class A),0,4.7474e+06,,New position,1,1.82324e+08
 2014-12-31,2014Q4,903293405,,U S G Corp,3.9002e+07,3.9002e+07,0,No change,1,0
 2014-12-31,2014Q4,911312106,UPS,United Parcel Service Inc (Class B),59400,59400,0,No change,1,0
-2014-12-31,2014Q4,902973304,USB,Us Bancorp \De\,8.00945e+07,8.00945e+07,0,No change,1,0
+2014-12-31,2014Q4,902973304,USB,Us Bancorp de,8.00945e+07,8.00945e+07,0,No change,1,0
 2014-12-31,2014Q4,92343E102,VRSN,Verisign Inc,1.2985e+07,1.2985e+07,0,No change,1,0
 2014-12-31,2014Q4,92345Y106,VRSK,Verisk Analytics Inc. (Class A),1.56343e+06,1.56343e+06,0,No change,1,0
 2014-12-31,2014Q4,92343V104,VZ,Verizon Communications Inc,1.50009e+07,1.50009e+07,0,No change,1,0
@@ -317,7 +317,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2015-03-31,2015Q1,90130A101,,Twenty First Centy Fox Inc (Class A),4.7474e+06,6.2281e+06,31.1897,Added,1,5.01069e+07
 2015-03-31,2015Q1,903293405,,U S G Corp,3.9002e+07,3.9002e+07,0,No change,1,0
 2015-03-31,2015Q1,911312106,UPS,United Parcel Service Inc (Class B),59400,59400,0,No change,1,0
-2015-03-31,2015Q1,902973304,USB,Us Bancorp \De\,8.00945e+07,8.37734e+07,4.5932,Added,1,1.60657e+08
+2015-03-31,2015Q1,902973304,USB,Us Bancorp de,8.00945e+07,8.37734e+07,4.5932,Added,1,1.60657e+08
 2015-03-31,2015Q1,92343E102,VRSN,Verisign Inc,1.2985e+07,1.2985e+07,0,No change,1,0
 2015-03-31,2015Q1,92345Y106,VRSK,Verisk Analytics Inc. (Class A),1.56343e+06,1.56343e+06,0,No change,1,0
 2015-03-31,2015Q1,92343V104,VZ,Verizon Communications Inc,1.50009e+07,1.50009e+07,0,No change,1,0
@@ -365,7 +365,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2015-06-30,2015Q2,90130A101,,Twenty First Centy Fox Inc (Class A),6.2281e+06,6.2281e+06,0,No change,1,0
 2015-06-30,2015Q2,903293405,,U S G Corp,3.9002e+07,3.9002e+07,0,No change,1,0
 2015-06-30,2015Q2,911312106,UPS,United Parcel Service Inc (Class B),59400,59400,0,No change,1,0
-2015-06-30,2015Q2,902973304,USB,Us Bancorp \De\,8.37734e+07,8.50632e+07,1.53963,Added,1,5.59773e+07
+2015-06-30,2015Q2,902973304,USB,Us Bancorp de,8.37734e+07,8.50632e+07,1.53963,Added,1,5.59773e+07
 2015-06-30,2015Q2,92343E102,VRSN,Verisign Inc,1.2985e+07,1.2985e+07,0,No change,1,0
 2015-06-30,2015Q2,92345Y106,VRSK,Verisk Analytics Inc. (Class A),1.56343e+06,1.56343e+06,0,No change,1,0
 2015-06-30,2015Q2,92343V104,VZ,Verizon Communications Inc,1.50009e+07,1.50009e+07,0,No change,1,0
@@ -416,7 +416,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2015-09-30,2015Q3,90130A101,,Twenty First Centy Fox Inc (Class A),6.2281e+06,8.95187e+06,43.7336,Added,1,7.34875e+07
 2015-09-30,2015Q3,903293405,,U S G Corp,3.9002e+07,3.9002e+07,0,No change,1,0
 2015-09-30,2015Q3,911312106,UPS,United Parcel Service Inc (Class B),59400,59400,0,No change,1,0
-2015-09-30,2015Q3,902973304,USB,Us Bancorp \De\,8.50632e+07,8.50632e+07,0,No change,1,0
+2015-09-30,2015Q3,902973304,USB,Us Bancorp de,8.50632e+07,8.50632e+07,0,No change,1,0
 2015-09-30,2015Q3,92343E102,VRSN,Verisign Inc,1.2985e+07,1.2985e+07,0,No change,1,0
 2015-09-30,2015Q3,92345Y106,VRSK,Verisk Analytics Inc. (Class A),1.56343e+06,1.56343e+06,0,No change,1,0
 2015-09-30,2015Q3,92343V104,VZ,Verizon Communications Inc,1.50009e+07,1.50009e+07,0,No change,1,0
@@ -466,7 +466,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2015-12-31,2015Q4,90130A101,,Twenty First Centy Fox Inc (Class A),8.95187e+06,8.95187e+06,0,No change,1,0
 2015-12-31,2015Q4,903293405,,U S G Corp,3.9002e+07,3.9002e+07,0,No change,1,0
 2015-12-31,2015Q4,911312106,UPS,United Parcel Service Inc (Class B),59400,59400,0,No change,1,0
-2015-12-31,2015Q4,902973304,USB,Us Bancorp \De\,8.50632e+07,8.50632e+07,0,No change,1,0
+2015-12-31,2015Q4,902973304,USB,Us Bancorp de,8.50632e+07,8.50632e+07,0,No change,1,0
 2015-12-31,2015Q4,92343E102,VRSN,Verisign Inc,1.2985e+07,1.2985e+07,0,No change,1,0
 2015-12-31,2015Q4,92345Y106,VRSK,Verisk Analytics Inc. (Class A),1.56343e+06,1.56343e+06,0,No change,1,0
 2015-12-31,2015Q4,92343V104,VZ,Verizon Communications Inc,1.50009e+07,1.50009e+07,0,No change,1,0
@@ -515,7 +515,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2016-03-31,2016Q1,90130A101,,Twenty First Centy Fox Inc (Class A),8.95187e+06,8.95187e+06,0,No change,1,0
 2016-03-31,2016Q1,903293405,,U S G Corp,3.9002e+07,3.9002e+07,0,No change,1,0
 2016-03-31,2016Q1,911312106,UPS,United Parcel Service Inc (Class B),59400,59400,0,No change,1,0
-2016-03-31,2016Q1,902973304,USB,Us Bancorp \De\,8.50632e+07,8.50632e+07,0,No change,1,0
+2016-03-31,2016Q1,902973304,USB,Us Bancorp de,8.50632e+07,8.50632e+07,0,No change,1,0
 2016-03-31,2016Q1,92343E102,VRSN,Verisign Inc,1.2985e+07,1.2985e+07,0,No change,1,0
 2016-03-31,2016Q1,92345Y106,VRSK,Verisk Analytics Inc. (Class A),1.56343e+06,1.56343e+06,0,No change,1,0
 2016-03-31,2016Q1,92343V104,VZ,Verizon Communications Inc,1.50009e+07,1.50009e+07,0,No change,1,0
@@ -567,7 +567,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2016-06-30,2016Q2,90130A101,,Twenty First Centy Fox Inc (Class A),8.95187e+06,8.95187e+06,0,No change,1,0
 2016-06-30,2016Q2,903293405,,U S G Corp,3.9002e+07,3.9002e+07,0,No change,1,0
 2016-06-30,2016Q2,911312106,UPS,United Parcel Service Inc (Class B),59400,59400,0,No change,1,0
-2016-06-30,2016Q2,902973304,USB,Us Bancorp \De\,8.50632e+07,8.50632e+07,0,No change,1,0
+2016-06-30,2016Q2,902973304,USB,Us Bancorp de,8.50632e+07,8.50632e+07,0,No change,1,0
 2016-06-30,2016Q2,92343E102,VRSN,Verisign Inc,1.2985e+07,1.29527e+07,-0.248749,No change,1,-2.79266e+06
 2016-06-30,2016Q2,92345Y106,VRSK,Verisk Analytics Inc. (Class A),1.56343e+06,1.56343e+06,0,No change,1,0
 2016-06-30,2016Q2,92343V104,VZ,Verizon Communications Inc,1.50009e+07,1.50009e+07,0,No change,1,0
@@ -619,7 +619,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2016-09-30,2016Q3,903293405,,U S G Corp,3.9002e+07,3.9002e+07,0,No change,1,0
 2016-09-30,2016Q3,910047109,UAL,United Airlines Holdings Inc.,0,4.53301e+06,,New position,1,2.37847e+08
 2016-09-30,2016Q3,911312106,UPS,United Parcel Service Inc (Class B),59400,59400,0,No change,1,0
-2016-09-30,2016Q3,902973304,USB,Us Bancorp \De\,8.50632e+07,8.50632e+07,0,No change,1,0
+2016-09-30,2016Q3,902973304,USB,Us Bancorp de,8.50632e+07,8.50632e+07,0,No change,1,0
 2016-09-30,2016Q3,92343E102,VRSN,Verisign Inc,1.29527e+07,1.29527e+07,0,No change,1,0
 2016-09-30,2016Q3,92345Y106,VRSK,Verisk Analytics Inc. (Class A),1.56343e+06,1.56343e+06,0,No change,1,0
 2016-09-30,2016Q3,92343V104,VZ,Verizon Communications Inc,1.50009e+07,1.50009e+07,0,No change,1,0
@@ -672,7 +672,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2016-12-31,2016Q4,903293405,,U S G Corp,3.9002e+07,3.9002e+07,0,No change,1,0
 2016-12-31,2016Q4,910047109,UAL,United Airlines Holdings Inc.,4.53301e+06,2.89514e+07,538.679,Added,1,1.77961e+09
 2016-12-31,2016Q4,911312106,UPS,United Parcel Service Inc (Class B),59400,59400,0,No change,1,0
-2016-12-31,2016Q4,902973304,USB,Us Bancorp \De\,8.50632e+07,8.50632e+07,0,No change,1,0
+2016-12-31,2016Q4,902973304,USB,Us Bancorp de,8.50632e+07,8.50632e+07,0,No change,1,0
 2016-12-31,2016Q4,92343E102,VRSN,Verisign Inc,1.29527e+07,1.29527e+07,0,No change,1,0
 2016-12-31,2016Q4,92345Y106,VRSK,Verisk Analytics Inc. (Class A),1.56343e+06,1.56343e+06,0,No change,1,0
 2016-12-31,2016Q4,92343V104,VZ,Verizon Communications Inc,1.50009e+07,928,-99.9938,Trimmed,1,-8.08188e+08
@@ -719,7 +719,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2017-03-31,2017Q1,903293405,,U S G Corp,3.9002e+07,3.9002e+07,0,No change,1,0
 2017-03-31,2017Q1,910047109,UAL,United Airlines Holdings Inc.,2.89514e+07,2.89514e+07,0,No change,1,0
 2017-03-31,2017Q1,911312106,UPS,United Parcel Service Inc (Class B),59400,59400,0,No change,1,0
-2017-03-31,2017Q1,902973304,USB,Us Bancorp \De\,8.50632e+07,8.50632e+07,0,No change,1,0
+2017-03-31,2017Q1,902973304,USB,Us Bancorp de,8.50632e+07,8.50632e+07,0,No change,1,0
 2017-03-31,2017Q1,92343E102,VRSN,Verisign Inc,1.29527e+07,1.29527e+07,0,No change,1,0
 2017-03-31,2017Q1,92345Y106,VRSK,Verisk Analytics Inc. (Class A),1.56343e+06,1.56343e+06,0,No change,1,0
 2017-03-31,2017Q1,92343V104,VZ,Verizon Communications Inc,928,928,0,No change,1,0
@@ -767,7 +767,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2017-06-30,2017Q2,903293405,,U S G Corp,3.9002e+07,3.9002e+07,0,No change,1,0
 2017-06-30,2017Q2,910047109,UAL,United Airlines Holdings Inc.,2.89514e+07,2.82116e+07,-2.55532,Trimmed,1,-5.56699e+07
 2017-06-30,2017Q2,911312106,UPS,United Parcel Service Inc (Class B),59400,59400,0,No change,1,0
-2017-06-30,2017Q2,902973304,USB,Us Bancorp \De\,8.50632e+07,8.50632e+07,0,No change,1,0
+2017-06-30,2017Q2,902973304,USB,Us Bancorp de,8.50632e+07,8.50632e+07,0,No change,1,0
 2017-06-30,2017Q2,92343E102,VRSN,Verisign Inc,1.29527e+07,1.29527e+07,0,No change,1,0
 2017-06-30,2017Q2,92345Y106,VRSK,Verisk Analytics Inc. (Class A),1.56343e+06,1.56343e+06,0,No change,1,0
 2017-06-30,2017Q2,92343V104,VZ,Verizon Communications Inc,928,928,0,No change,1,0
@@ -815,7 +815,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2017-09-30,2017Q3,903293405,,U S G Corp,3.9002e+07,3.9002e+07,0,No change,1,0
 2017-09-30,2017Q3,910047109,UAL,United Airlines Holdings Inc.,2.82116e+07,2.82116e+07,0,No change,1,0
 2017-09-30,2017Q3,911312106,UPS,United Parcel Service Inc (Class B),59400,59400,0,No change,1,0
-2017-09-30,2017Q3,902973304,USB,Us Bancorp \De\,8.50632e+07,8.50632e+07,0,No change,1,0
+2017-09-30,2017Q3,902973304,USB,Us Bancorp de,8.50632e+07,8.50632e+07,0,No change,1,0
 2017-09-30,2017Q3,92343E102,VRSN,Verisign Inc,1.29527e+07,1.29527e+07,0,No change,1,0
 2017-09-30,2017Q3,92345Y106,VRSK,Verisk Analytics Inc. (Class A),1.56343e+06,1.56343e+06,0,No change,1,0
 2017-09-30,2017Q3,92343V104,VZ,Verizon Communications Inc,928,928,0,No change,1,0
@@ -864,7 +864,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2017-12-31,2017Q4,903293405,,U S G Corp,3.9002e+07,3.9002e+07,0,No change,1,0
 2017-12-31,2017Q4,910047109,UAL,United Airlines Holdings Inc.,2.82116e+07,2.82116e+07,0,No change,1,0
 2017-12-31,2017Q4,911312106,UPS,United Parcel Service Inc (Class B),59400,59400,0,No change,1,0
-2017-12-31,2017Q4,902973304,USB,Us Bancorp \De\,8.50632e+07,8.70589e+07,2.34614,Added,1,1.0693e+08
+2017-12-31,2017Q4,902973304,USB,Us Bancorp de,8.50632e+07,8.70589e+07,2.34614,Added,1,1.0693e+08
 2017-12-31,2017Q4,92343E102,VRSN,Verisign Inc,1.29527e+07,1.29527e+07,0,No change,1,0
 2017-12-31,2017Q4,92345Y106,VRSK,Verisk Analytics Inc. (Class A),1.56343e+06,1.56343e+06,0,No change,1,0
 2017-12-31,2017Q4,92343V104,VZ,Verizon Communications Inc,928,928,0,No change,1,0
@@ -914,7 +914,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2018-03-31,2018Q1,903293405,,U S G Corp,3.9002e+07,3.9002e+07,0,No change,1,0
 2018-03-31,2018Q1,910047109,UAL,United Airlines Holdings Inc.,2.82116e+07,2.7706e+07,-1.79217,Trimmed,1,-3.51239e+07
 2018-03-31,2018Q1,911312106,UPS,United Parcel Service Inc (Class B),59400,59400,0,No change,1,0
-2018-03-31,2018Q1,902973304,USB,Us Bancorp \De\,8.70589e+07,9.08477e+07,4.352,Added,1,1.91334e+08
+2018-03-31,2018Q1,902973304,USB,Us Bancorp de,8.70589e+07,9.08477e+07,4.352,Added,1,1.91334e+08
 2018-03-31,2018Q1,92343E102,VRSN,Verisign Inc,1.29527e+07,1.29527e+07,0,No change,1,0
 2018-03-31,2018Q1,92345Y106,VRSK,Verisk Analytics Inc. (Class A),1.56343e+06,284778,-81.785,Trimmed,1,-1.3298e+08
 2018-03-31,2018Q1,92343V104,VZ,Verizon Communications Inc,928,928,0,No change,1,0
@@ -960,7 +960,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2018-06-30,2018Q2,903293405,,U S G Corp,3.9002e+07,3.9002e+07,0,No change,1,0
 2018-06-30,2018Q2,910047109,UAL,United Airlines Holdings Inc.,2.7706e+07,2.66845e+07,-3.68693,Trimmed,1,-7.12292e+07
 2018-06-30,2018Q2,911312106,UPS,United Parcel Service Inc (Class B),59400,59400,0,No change,1,0
-2018-06-30,2018Q2,902973304,USB,Us Bancorp \De\,9.08477e+07,1.00694e+08,10.8382,Added,1,4.92512e+08
+2018-06-30,2018Q2,902973304,USB,Us Bancorp de,9.08477e+07,1.00694e+08,10.8382,Added,1,4.92512e+08
 2018-06-30,2018Q2,92343E102,VRSN,Verisign Inc,1.29527e+07,1.29527e+07,0,No change,1,0
 2018-06-30,2018Q2,92345Y106,VRSK,Verisk Analytics Inc. (Class A),284778,0,-100,Sold out,1,-2.9617e+07
 2018-06-30,2018Q2,92343V104,VZ,Verizon Communications Inc,928,928,0,No change,1,0
@@ -1009,7 +1009,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2018-09-30,2018Q3,903293405,,U S G Corp,3.9002e+07,3.9002e+07,0,No change,1,0
 2018-09-30,2018Q3,910047109,UAL,United Airlines Holdings Inc.,2.66845e+07,2.59845e+07,-2.62325,Trimmed,1,-6.2342e+07
 2018-09-30,2018Q3,911312106,UPS,United Parcel Service Inc (Class B),59400,59400,0,No change,1,0
-2018-09-30,2018Q3,902973304,USB,Us Bancorp \De\,1.00694e+08,1.24923e+08,24.062,Added,1,1.27953e+09
+2018-09-30,2018Q3,902973304,USB,Us Bancorp de,1.00694e+08,1.24923e+08,24.062,Added,1,1.27953e+09
 2018-09-30,2018Q3,92343E102,VRSN,Verisign Inc,1.29527e+07,1.29527e+07,0,No change,1,0
 2018-09-30,2018Q3,92343V104,VZ,Verizon Communications Inc,928,928,0,No change,1,0
 2018-09-30,2018Q3,92826C839,V,Visa (Class A),1.05625e+07,1.05625e+07,0,No change,1,0
@@ -1059,7 +1059,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2018-12-31,2018Q4,903293405,,U S G Corp,3.9002e+07,3.9002e+07,0,No change,1,0
 2018-12-31,2018Q4,910047109,UAL,United Airlines Holdings Inc.,2.59845e+07,2.19386e+07,-15.5704,Trimmed,1,-3.38763e+08
 2018-12-31,2018Q4,911312106,UPS,United Parcel Service Inc (Class B),59400,59400,0,No change,1,0
-2018-12-31,2018Q4,902973304,USB,Us Bancorp \De\,1.24923e+08,1.29309e+08,3.51096,Added,1,2.0044e+08
+2018-12-31,2018Q4,902973304,USB,Us Bancorp de,1.24923e+08,1.29309e+08,3.51096,Added,1,2.0044e+08
 2018-12-31,2018Q4,92343E102,VRSN,Verisign Inc,1.29527e+07,1.29527e+07,0,No change,1,0
 2018-12-31,2018Q4,92343V104,VZ,Verizon Communications Inc,928,928,0,No change,1,0
 2018-12-31,2018Q4,92826C839,V,Visa (Class A),1.05625e+07,1.05625e+07,0,No change,1,0
@@ -1108,7 +1108,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2019-03-31,2019Q1,903293405,,U S G Corp,3.9002e+07,3.9002e+07,0,No change,1,0
 2019-03-31,2019Q1,910047109,UAL,United Airlines Holdings Inc.,2.19386e+07,2.19386e+07,0,No change,1,0
 2019-03-31,2019Q1,911312106,UPS,United Parcel Service Inc (Class B),59400,59400,0,No change,1,0
-2019-03-31,2019Q1,902973304,USB,Us Bancorp \De\,1.29309e+08,1.29309e+08,0,No change,1,0
+2019-03-31,2019Q1,902973304,USB,Us Bancorp de,1.29309e+08,1.29309e+08,0,No change,1,0
 2019-03-31,2019Q1,92343E102,VRSN,Verisign Inc,1.29527e+07,1.29527e+07,0,No change,1,0
 2019-03-31,2019Q1,92343V104,VZ,Verizon Communications Inc,928,0,-100,Sold out,1,-52000
 2019-03-31,2019Q1,92826C839,V,Visa (Class A),1.05625e+07,1.05625e+07,0,No change,1,0
@@ -1157,7 +1157,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2019-06-30,2019Q2,903293405,,U S G Corp,3.9002e+07,0,-100,Sold out,1,-1.68879e+09
 2019-06-30,2019Q2,910047109,UAL,United Airlines Holdings Inc.,2.19386e+07,2.19386e+07,0,No change,1,0
 2019-06-30,2019Q2,911312106,UPS,United Parcel Service Inc (Class B),59400,59400,0,No change,1,0
-2019-06-30,2019Q2,902973304,USB,Us Bancorp \De\,1.29309e+08,1.3246e+08,2.4368,Added,1,1.65112e+08
+2019-06-30,2019Q2,902973304,USB,Us Bancorp de,1.29309e+08,1.3246e+08,2.4368,Added,1,1.65112e+08
 2019-06-30,2019Q2,92343E102,VRSN,Verisign Inc,1.29527e+07,1.29527e+07,0,No change,1,0
 2019-06-30,2019Q2,92826C839,V,Visa (Class A),1.05625e+07,1.05625e+07,0,No change,1,0
 2019-06-30,2019Q2,949746101,WFC,Wells Fargo & Company,4.09804e+08,4.09804e+08,0,No change,1,0
@@ -1207,7 +1207,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2019-09-30,2019Q3,89417E109,TRV,Travelers Companies Inc.,5.95839e+06,5.95839e+06,0,No change,1,0
 2019-09-30,2019Q3,910047109,UAL,United Airlines Holdings Inc.,2.19386e+07,2.19386e+07,0,No change,1,0
 2019-09-30,2019Q3,911312106,UPS,United Parcel Service Inc (Class B),59400,59400,0,No change,1,0
-2019-09-30,2019Q3,902973304,USB,Us Bancorp \De\,1.3246e+08,1.3246e+08,0,No change,1,0
+2019-09-30,2019Q3,902973304,USB,Us Bancorp de,1.3246e+08,1.3246e+08,0,No change,1,0
 2019-09-30,2019Q3,92343E102,VRSN,Verisign Inc,1.29527e+07,1.29527e+07,0,No change,1,0
 2019-09-30,2019Q3,92826C839,V,Visa (Class A),1.05625e+07,1.05625e+07,0,No change,1,0
 2019-09-30,2019Q3,949746101,WFC,Wells Fargo & Company,4.09804e+08,3.78369e+08,-7.67074,Trimmed,1,-1.58558e+09
@@ -1258,7 +1258,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2019-12-31,2019Q4,89417E109,TRV,Travelers Companies Inc.,5.95839e+06,312379,-94.7573,Trimmed,1,-7.73216e+08
 2019-12-31,2019Q4,910047109,UAL,United Airlines Holdings Inc.,2.19386e+07,2.19386e+07,0,No change,1,0
 2019-12-31,2019Q4,911312106,UPS,United Parcel Service Inc (Class B),59400,59400,0,No change,1,0
-2019-12-31,2019Q4,902973304,USB,Us Bancorp \De\,1.3246e+08,1.3246e+08,0,No change,1,0
+2019-12-31,2019Q4,902973304,USB,Us Bancorp de,1.3246e+08,1.3246e+08,0,No change,1,0
 2019-12-31,2019Q4,922908363,VOO,Vanguard Index FDS,0,43000,,New position,1,1.2719e+07
 2019-12-31,2019Q4,92343E102,VRSN,Verisign Inc,1.29527e+07,1.29527e+07,0,No change,1,0
 2019-12-31,2019Q4,92826C839,V,Visa (Class A),1.05625e+07,1.05625e+07,0,No change,1,0
@@ -1310,7 +1310,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2020-03-31,2020Q1,89417E109,TRV,Travelers Companies Inc.,312379,0,-100,Sold out,1,-4.278e+07
 2020-03-31,2020Q1,910047109,UAL,United Airlines Holdings Inc.,2.19386e+07,2.21576e+07,0.998241,Added,1,6.90946e+06
 2020-03-31,2020Q1,911312106,UPS,United Parcel Service Inc (Class B),59400,59400,0,No change,1,0
-2020-03-31,2020Q1,902973304,USB,Us Bancorp \De\,1.3246e+08,1.3246e+08,0,No change,1,0
+2020-03-31,2020Q1,902973304,USB,Us Bancorp de,1.3246e+08,1.3246e+08,0,No change,1,0
 2020-03-31,2020Q1,922908363,VOO,Vanguard Index FDS,43000,43000,0,No change,1,0
 2020-03-31,2020Q1,92343E102,VRSN,Verisign Inc,1.29527e+07,1.28156e+07,-1.05847,Trimmed,1,-2.46903e+07
 2020-03-31,2020Q1,92826C839,V,Visa (Class A),1.05625e+07,1.05625e+07,0,No change,1,0
@@ -1361,7 +1361,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2020-06-30,2020Q2,881624209,,Teva Pharmaceutical Inds LTD,4.27893e+07,4.27893e+07,0,No change,1,0
 2020-06-30,2020Q2,910047109,UAL,United Airlines Holdings Inc.,2.21576e+07,0,-100,Sold out,1,-6.99073e+08
 2020-06-30,2020Q2,911312106,UPS,United Parcel Service Inc (Class B),59400,59400,0,No change,1,0
-2020-06-30,2020Q2,902973304,USB,Us Bancorp \De\,1.3246e+08,1.31962e+08,-0.375963,No change,1,-1.83364e+07
+2020-06-30,2020Q2,902973304,USB,Us Bancorp de,1.3246e+08,1.31962e+08,-0.375963,No change,1,-1.83364e+07
 2020-06-30,2020Q2,922908363,VOO,Vanguard Index FDS,43000,43000,0,No change,1,0
 2020-06-30,2020Q2,92343E102,VRSN,Verisign Inc,1.28156e+07,1.28156e+07,0,No change,1,0
 2020-06-30,2020Q2,92826C839,V,Visa (Class A),1.05625e+07,9.98746e+06,-5.44417,Trimmed,1,-1.11081e+08
@@ -1413,7 +1413,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2020-09-30,2020Q3,872590104,TMUS,T-Mobile US Inc.,0,2.41316e+06,,New position,1,2.75968e+08
 2020-09-30,2020Q3,881624209,,Teva Pharmaceutical Inds LTD,4.27893e+07,4.27893e+07,0,No change,1,0
 2020-09-30,2020Q3,911312106,UPS,United Parcel Service Inc (Class B),59400,59400,0,No change,1,0
-2020-09-30,2020Q3,902973304,USB,Us Bancorp \De\,1.31962e+08,1.31962e+08,0,No change,1,0
+2020-09-30,2020Q3,902973304,USB,Us Bancorp de,1.31962e+08,1.31962e+08,0,No change,1,0
 2020-09-30,2020Q3,922908363,VOO,Vanguard Index FDS,43000,43000,0,No change,1,0
 2020-09-30,2020Q3,92343E102,VRSN,Verisign Inc,1.28156e+07,1.28156e+07,0,No change,1,0
 2020-09-30,2020Q3,92343V104,VZ,Verizon Communications Inc,0,5.83478e+07,,New position,1,3.47111e+09
@@ -1465,7 +1465,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2020-12-31,2020Q4,872590104,TMUS,T-Mobile US Inc.,2.41316e+06,5.242e+06,117.226,Added,1,3.81469e+08
 2020-12-31,2020Q4,881624209,,Teva Pharmaceutical Inds LTD,4.27893e+07,4.27893e+07,0,No change,1,0
 2020-12-31,2020Q4,911312106,UPS,United Parcel Service Inc (Class B),59400,59400,0,No change,1,0
-2020-12-31,2020Q4,902973304,USB,Us Bancorp \De\,1.31962e+08,1.31138e+08,-0.624422,Trimmed,1,-3.83902e+07
+2020-12-31,2020Q4,902973304,USB,Us Bancorp de,1.31962e+08,1.31138e+08,-0.624422,Trimmed,1,-3.83902e+07
 2020-12-31,2020Q4,922908363,VOO,Vanguard Index FDS,43000,43000,0,No change,1,0
 2020-12-31,2020Q4,92343E102,VRSN,Verisign Inc,1.28156e+07,1.28156e+07,0,No change,1,0
 2020-12-31,2020Q4,92343V104,VZ,Verizon Communications Inc,5.83478e+07,1.46716e+08,151.451,Added,1,5.19165e+09
@@ -1513,7 +1513,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2021-03-31,2021Q1,872590104,TMUS,T-Mobile US Inc.,5.242e+06,5.242e+06,0,No change,1,0
 2021-03-31,2021Q1,881624209,,Teva Pharmaceutical Inds LTD,4.27893e+07,4.27893e+07,0,No change,1,0
 2021-03-31,2021Q1,911312106,UPS,United Parcel Service Inc (Class B),59400,59400,0,No change,1,0
-2021-03-31,2021Q1,902973304,USB,Us Bancorp \De\,1.31138e+08,1.29687e+08,-1.10647,Trimmed,1,-8.02548e+07
+2021-03-31,2021Q1,902973304,USB,Us Bancorp de,1.31138e+08,1.29687e+08,-1.10647,Trimmed,1,-8.02548e+07
 2021-03-31,2021Q1,922908363,VOO,Vanguard Index FDS,43000,43000,0,No change,1,0
 2021-03-31,2021Q1,92343E102,VRSN,Verisign Inc,1.28156e+07,1.28156e+07,0,No change,1,0
 2021-03-31,2021Q1,92343V104,VZ,Verizon Communications Inc,1.46716e+08,1.58825e+08,8.25336,Added,1,7.04137e+08
@@ -1560,7 +1560,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2021-06-30,2021Q2,872590104,TMUS,T-Mobile US Inc.,5.242e+06,5.242e+06,0,No change,1,0
 2021-06-30,2021Q2,881624209,,Teva Pharmaceutical Inds LTD,4.27893e+07,4.27893e+07,0,No change,1,0
 2021-06-30,2021Q2,911312106,UPS,United Parcel Service Inc (Class B),59400,59400,0,No change,1,0
-2021-06-30,2021Q2,902973304,USB,Us Bancorp \De\,1.29687e+08,1.28889e+08,-0.615328,Trimmed,1,-4.5462e+07
+2021-06-30,2021Q2,902973304,USB,Us Bancorp de,1.29687e+08,1.28889e+08,-0.615328,Trimmed,1,-4.5462e+07
 2021-06-30,2021Q2,922908363,VOO,Vanguard Index FDS,43000,43000,0,No change,1,0
 2021-06-30,2021Q2,92343E102,VRSN,Verisign Inc,1.28156e+07,1.28156e+07,0,No change,1,0
 2021-06-30,2021Q2,92343V104,VZ,Verizon Communications Inc,1.58825e+08,1.58825e+08,0,No change,1,0
@@ -1606,7 +1606,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2021-09-30,2021Q3,872590104,TMUS,T-Mobile US Inc.,5.242e+06,5.242e+06,0,No change,1,0
 2021-09-30,2021Q3,881624209,,Teva Pharmaceutical Inds LTD,4.27893e+07,4.27893e+07,0,No change,1,0
 2021-09-30,2021Q3,911312106,UPS,United Parcel Service Inc (Class B),59400,59400,0,No change,1,0
-2021-09-30,2021Q3,902973304,USB,Us Bancorp \De\,1.28889e+08,1.26418e+08,-1.91715,Trimmed,1,-1.46876e+08
+2021-09-30,2021Q3,902973304,USB,Us Bancorp de,1.28889e+08,1.26418e+08,-1.91715,Trimmed,1,-1.46876e+08
 2021-09-30,2021Q3,922908363,VOO,Vanguard Index FDS,43000,43000,0,No change,1,0
 2021-09-30,2021Q3,92343E102,VRSN,Verisign Inc,1.28156e+07,1.28156e+07,0,No change,1,0
 2021-09-30,2021Q3,92343V104,VZ,Verizon Communications Inc,1.58825e+08,1.58825e+08,0,No change,1,0
@@ -1652,7 +1652,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2021-12-31,2021Q4,872590104,TMUS,T-Mobile US Inc.,5.242e+06,5.242e+06,0,No change,1,0
 2021-12-31,2021Q4,881624209,,Teva Pharmaceutical Inds LTD,4.27893e+07,0,-100,Sold out,1,-4.16768e+08
 2021-12-31,2021Q4,911312106,UPS,United Parcel Service Inc (Class B),59400,59400,0,No change,1,0
-2021-12-31,2021Q4,902973304,USB,Us Bancorp \De\,1.26418e+08,1.26418e+08,0,No change,1,0
+2021-12-31,2021Q4,902973304,USB,Us Bancorp de,1.26418e+08,1.26418e+08,0,No change,1,0
 2021-12-31,2021Q4,922908363,VOO,Vanguard Index FDS,43000,43000,0,No change,1,0
 2021-12-31,2021Q4,92343E102,VRSN,Verisign Inc,1.28156e+07,1.28156e+07,0,No change,1,0
 2021-12-31,2021Q4,92343V104,VZ,Verizon Communications Inc,1.58825e+08,1.58825e+08,0,No change,1,0
@@ -1704,7 +1704,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2022-03-31,2022Q1,862121100,,Store Cap Corp,2.44152e+07,1.47548e+07,-39.5672,Trimmed,1,-2.82374e+08
 2022-03-31,2022Q1,872590104,TMUS,T-Mobile US Inc.,5.242e+06,5.242e+06,0,No change,1,0
 2022-03-31,2022Q1,911312106,UPS,United Parcel Service Inc (Class B),59400,59400,0,No change,1,0
-2022-03-31,2022Q1,902973304,USB,Us Bancorp \De\,1.26418e+08,1.26418e+08,0,No change,1,0
+2022-03-31,2022Q1,902973304,USB,Us Bancorp de,1.26418e+08,1.26418e+08,0,No change,1,0
 2022-03-31,2022Q1,922908363,VOO,Vanguard Index FDS,43000,43000,0,No change,1,0
 2022-03-31,2022Q1,92343E102,VRSN,Verisign Inc,1.28156e+07,1.28156e+07,0,No change,1,0
 2022-03-31,2022Q1,92343V104,VZ,Verizon Communications Inc,1.58825e+08,1.38011e+06,-99.131,Trimmed,1,-8.02027e+09
@@ -1754,7 +1754,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2022-06-30,2022Q2,862121100,,Store Cap Corp,1.47548e+07,6.92841e+06,-53.043,Trimmed,1,-2.04112e+08
 2022-06-30,2022Q2,872590104,TMUS,T-Mobile US Inc.,5.242e+06,5.242e+06,0,No change,1,0
 2022-06-30,2022Q2,911312106,UPS,United Parcel Service Inc (Class B),59400,59400,0,No change,1,0
-2022-06-30,2022Q2,902973304,USB,Us Bancorp \De\,1.26418e+08,1.19805e+08,-5.23106,Trimmed,1,-3.0433e+08
+2022-06-30,2022Q2,902973304,USB,Us Bancorp de,1.26418e+08,1.19805e+08,-5.23106,Trimmed,1,-3.0433e+08
 2022-06-30,2022Q2,922908363,VOO,Vanguard Index FDS,43000,43000,0,No change,1,0
 2022-06-30,2022Q2,92343E102,VRSN,Verisign Inc,1.28156e+07,1.28156e+07,0,No change,1,0
 2022-06-30,2022Q2,92343V104,VZ,Verizon Communications Inc,1.38011e+06,0,-100,Sold out,1,-7.0303e+07
@@ -1805,7 +1805,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2022-09-30,2022Q3,872590104,TMUS,T-Mobile US Inc.,5.242e+06,5.242e+06,0,No change,1,0
 2022-09-30,2022Q3,874039100,TSM,Taiwan Semiconductor Manufacturing Co LTD,0,6.00609e+07,,New position,1,4.11777e+09
 2022-09-30,2022Q3,911312106,UPS,United Parcel Service Inc (Class B),59400,59400,0,No change,1,0
-2022-09-30,2022Q3,902973304,USB,Us Bancorp \De\,1.19805e+08,7.77882e+07,-35.071,Trimmed,1,-1.69412e+09
+2022-09-30,2022Q3,902973304,USB,Us Bancorp de,1.19805e+08,7.77882e+07,-35.071,Trimmed,1,-1.69412e+09
 2022-09-30,2022Q3,922908363,VOO,Vanguard Index FDS,43000,43000,0,No change,1,0
 2022-09-30,2022Q3,92343E102,VRSN,Verisign Inc,1.28156e+07,1.28156e+07,0,No change,1,0
 2022-09-30,2022Q3,92826C839,V,Visa (Class A),8.29746e+06,8.29746e+06,0,No change,1,0
@@ -1855,7 +1855,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2022-12-31,2022Q4,872590104,TMUS,T-Mobile US Inc.,5.242e+06,5.242e+06,0,No change,1,0
 2022-12-31,2022Q4,874039100,TSM,Taiwan Semiconductor Manufacturing Co LTD,6.00609e+07,8.29272e+06,-86.1928,Trimmed,1,-3.85621e+09
 2022-12-31,2022Q4,911312106,UPS,United Parcel Service Inc (Class B),59400,59400,0,No change,1,0
-2022-12-31,2022Q4,902973304,USB,Us Bancorp \De\,7.77882e+07,6.67084e+06,-91.4244,Trimmed,1,-3.10142e+09
+2022-12-31,2022Q4,902973304,USB,Us Bancorp de,7.77882e+07,6.67084e+06,-91.4244,Trimmed,1,-3.10142e+09
 2022-12-31,2022Q4,922908363,VOO,Vanguard Index FDS,43000,43000,0,No change,1,0
 2022-12-31,2022Q4,92343E102,VRSN,Verisign Inc,1.28156e+07,1.28156e+07,0,No change,1,0
 2022-12-31,2022Q4,92826C839,V,Visa (Class A),8.29746e+06,8.29746e+06,0,No change,1,0
@@ -1906,7 +1906,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2023-03-31,2023Q1,872590104,TMUS,T-Mobile US Inc.,5.242e+06,5.242e+06,0,No change,1,0
 2023-03-31,2023Q1,874039100,TSM,Taiwan Semiconductor Manufacturing Co LTD,8.29272e+06,0,-100,Sold out,1,-6.17725e+08
 2023-03-31,2023Q1,911312106,UPS,United Parcel Service Inc (Class B),59400,59400,0,No change,1,0
-2023-03-31,2023Q1,902973304,USB,Us Bancorp \De\,6.67084e+06,0,-100,Sold out,1,-2.90915e+08
+2023-03-31,2023Q1,902973304,USB,Us Bancorp de,6.67084e+06,0,-100,Sold out,1,-2.90915e+08
 2023-03-31,2023Q1,922908363,VOO,Vanguard Index FDS,43000,43000,0,No change,1,0
 2023-03-31,2023Q1,92343E102,VRSN,Verisign Inc,1.28156e+07,1.28156e+07,0,No change,1,0
 2023-03-31,2023Q1,92826C839,V,Visa (Class A),8.29746e+06,8.29746e+06,0,No change,1,0
