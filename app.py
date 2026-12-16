@@ -737,6 +737,12 @@ with T_BRK:
             if r.last_quarter_action in ("Trimmed", "Added"):
                 return f"{r.last_quarter_action} {r.last_quarter_change:+.0f}%"
             return "No change"
+        first_bought = config.BERKSHIRE_FIRST_BOUGHT
+
+        def since(row):
+            """Original purchase date for positions older than the 13F data, else the first quarter on file."""
+            return first_bought.get(str(row.ticker), row.held_since)
+        bcur = bcur.assign(held_since=[since(r) for r in bcur.itertuples()])
         table = pd.DataFrame({
             "Company": bcur["name"], "Ticker": bcur["ticker"].fillna(""),
             "% of portfolio": bcur["pct"].round(1), "Value ($B)": (bcur["value"] / 1e9).round(2),
@@ -776,8 +782,12 @@ with T_BRK:
         sold_now = sorted([c for c in in_window if c not in holding_now], key=lambda c: (sold_in(c) or ""), reverse=True)
         holding_now.sort(key=lambda c: -held_q.loc[c, last_q_all])
         rows_all = holding_now + sold_now
-        labels_all = [f"{all_names[c]} (holds)" if c in holding_now else f"{all_names[c]} (sold {sold_in(c)})"
-                      for c in rows_all]
+        tick_of = bh.drop_duplicates("cusip", keep="last").set_index("cusip")["ticker"]
+        early = {c: first_bought[tick_of.get(c)] for c in rows_all
+                 if isinstance(tick_of.get(c), str) and tick_of.get(c) in first_bought
+                 and first_bought[tick_of.get(c)] < quarters[0]}
+        labels_all = [(f"{all_names[c]} (holds, since {early[c]})" if c in early else f"{all_names[c]} (holds)")
+                      if c in holding_now else f"{all_names[c]} (sold {sold_in(c)})" for c in rows_all]
         g_all, t_all, p_all = [], [], []
         for c in rows_all:
             g_, t_, p_ = [], [], []
@@ -787,7 +797,8 @@ with T_BRK:
                 was = i > 0 and pd.notna(held_q.loc[c, quarters[i - 1]])
                 if pd.notna(x):
                     g_.append(1.0); t_.append(f"{x:.0f}" if x >= 1 else "<1")
-                    p_.append(f"<b>Held</b>: {x:.2f}% of the portfolio, {shares_q.loc[c, q] / 1e6:,.2f}M shares")
+                    first = f"; first bought {early[c]}" if c in early else ""
+                    p_.append(f"<b>Held</b>: {x:.2f}% of the portfolio, {shares_q.loc[c, q] / 1e6:,.2f}M shares{first}")
                 elif was:
                     g_.append(-1.0); t_.append("Sold")
                     p_.append(f"<b>Sold out this quarter</b> (held {shares_q.loc[c, quarters[i - 1]] / 1e6:,.2f}M "
@@ -799,7 +810,8 @@ with T_BRK:
         st.caption("One row for every stock Berkshire held in this period, however small. Blue cells are quarters it "
                    "was held, with its percent of the portfolio inside; an orange \"Sold\" cell is the quarter it "
                    "was sold completely; empty cells are quarters it was not held. Stocks held now come first, by "
-                   "size, then sold stocks, most recent sale first. For example, Domino's Pizza never reached 1% of "
+                   "size, then sold stocks, most recent sale first. Positions bought before the 13F data begins show the year "
+                   f"Berkshire first bought them (Coca-Cola 1988, American Express 1991, Moody's 2000). For example, Domino's Pizza never reached 1% of "
                    "the portfolio, so it appears here but not in the heat maps below.")
         d3.heatmap(labels_all, cols, g_all, text=t_all, tips=p_all, center=0, low_color=ORANGE, high_color=BLUE,
                    legend_label="Held or sold", legend_ticks=["Sold", "", "Held"], missing_label="Not held",

@@ -228,6 +228,11 @@ BERKSHIRE_HOLDINGS_FILE = PROCESSED_DIR / "berkshire_holdings.csv"   # every hol
 BERKSHIRE_CHANGES_FILE = PROCESSED_DIR / "berkshire_changes.csv"     # buys and sales, quarter by quarter
 BERKSHIRE_CURRENT_FILE = PROCESSED_DIR / "berkshire_current.csv"     # latest holdings with their history
 BERKSHIRE_NO_CHANGE_PCT = 0.5   # share-count changes smaller than this (%) count as no change
+# When Berkshire first bought positions it still holds that predate the 13F XML data (2013Q2).
+# Sources: news coverage of Berkshire's holdings (Motley Fool, CNN Money, Bloomberg).
+BERKSHIRE_FIRST_BOUGHT = {
+    "KO": "1988", "AXP": "1991", "MCO": "2000", "BAC": "2011", "DVA": "2011Q4", "VRSN": "2012Q4",
+}
 
 # ---------------------------------------------------------------------------
 # Damodaran-style valuation (Aswath Damodaran, NYU Stern)
