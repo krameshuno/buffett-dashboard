@@ -754,6 +754,56 @@ with T_BRK:
         cols = quarters[-20:] if span == "Last 5 years" else quarters
         win = bh[bh["quarter"].isin(cols)]
         peak = win.groupby("cusip")["pct"].max()
+
+        # Every stock held and sold ------------------------------------------------------
+        held_q = bh.pivot_table(index="cusip", columns="quarter", values="pct", aggfunc="sum").reindex(columns=quarters)
+        shares_q = bh.pivot_table(index="cusip", columns="quarter", values="shares", aggfunc="sum").reindex(columns=quarters)
+        all_names = bh.drop_duplicates("cusip", keep="last").set_index("cusip")["name"]
+        in_window = [c for c in held_q.index if held_q.loc[c, cols].notna().any()
+                     or any(pd.notna(held_q.loc[c, quarters[i - 1]]) and pd.isna(held_q.loc[c, q])
+                            for i, q in enumerate(quarters) if i and q in cols)]
+        last_q_all = quarters[-1]
+        holding_now = [c for c in in_window if pd.notna(held_q.loc[c, last_q_all])]
+
+        def sold_in(c):
+            """The most recent quarter the stock went from held to not held."""
+            out = None
+            for i, q in enumerate(quarters[1:], start=1):
+                if pd.notna(held_q.loc[c, quarters[i - 1]]) and pd.isna(held_q.loc[c, q]):
+                    out = q
+            return out
+
+        sold_now = sorted([c for c in in_window if c not in holding_now], key=lambda c: (sold_in(c) or ""), reverse=True)
+        holding_now.sort(key=lambda c: -held_q.loc[c, last_q_all])
+        rows_all = holding_now + sold_now
+        labels_all = [f"{all_names[c]} (holds)" if c in holding_now else f"{all_names[c]} (sold {sold_in(c)})"
+                      for c in rows_all]
+        g_all, t_all, p_all = [], [], []
+        for c in rows_all:
+            g_, t_, p_ = [], [], []
+            for q in cols:
+                i = quarters.index(q)
+                x = held_q.loc[c, q]
+                was = i > 0 and pd.notna(held_q.loc[c, quarters[i - 1]])
+                if pd.notna(x):
+                    g_.append(1.0); t_.append(f"{x:.0f}" if x >= 1 else "<1")
+                    p_.append(f"<b>Held</b>: {x:.2f}% of the portfolio, {shares_q.loc[c, q] / 1e6:,.2f}M shares")
+                elif was:
+                    g_.append(-1.0); t_.append("Sold")
+                    p_.append(f"<b>Sold out this quarter</b> (held {shares_q.loc[c, quarters[i - 1]] / 1e6:,.2f}M "
+                              f"shares the quarter before)")
+                else:
+                    g_.append(None); t_.append(""); p_.append(None)
+            g_all.append(g_); t_all.append(t_); p_all.append(p_)
+        st.markdown(f"**Every stock held and sold ({len(holding_now)} held now, {len(sold_now)} sold)**")
+        st.caption("One row for every stock Berkshire held in this period, however small. Blue cells are quarters it "
+                   "was held, with its percent of the portfolio inside; an orange \"Sold\" cell is the quarter it "
+                   "was sold completely; empty cells are quarters it was not held. Stocks held now come first, by "
+                   "size, then sold stocks, most recent sale first. For example, Domino's Pizza never reached 1% of "
+                   "the portfolio, so it appears here but not in the heat maps below.")
+        d3.heatmap(labels_all, cols, g_all, text=t_all, tips=p_all, center=0, low_color=ORANGE, high_color=BLUE,
+                   legend_label="Held or sold", legend_ticks=["Sold", "", "Held"], missing_label="Not held",
+                   row_height=22, show_values="all", extremes=False, clamp_quantile=1.0)
         keep = set(peak[peak >= 1].index) | set(bcur["cusip"])
         order_c = (win[win["cusip"].isin(keep)].groupby("cusip")["pct"]
                    .agg(lambda s_: s_.iloc[-1] if len(s_) else 0))
