@@ -1,4 +1,4 @@
-"""Collect stock prices for the watchlist from Nasdaq's free feeds.
+"""Collect stock prices for the watchlist from Nasdaq's free feeds (Stooq, then Yahoo, as backups).
 
 Writes data/raw/prices_weekly.csv (the last close of each week, 10 years, split-adjusted)
 and data/raw/prices_latest.csv (the latest price). During trading hours the latest price is
@@ -50,6 +50,30 @@ def fetch_history_yahoo(ticker: str) -> pd.DataFrame:
     return out.drop_duplicates("date", keep="last").sort_values("date")
 
 
+STOOQ_URL = "https://stooq.com/q/d/l/"
+
+
+def fetch_history_stooq(ticker: str, start: str) -> pd.DataFrame:
+    """Daily closes from Stooq's free CSV download (split-adjusted), a backup source."""
+    r = requests.get(STOOQ_URL, params={"s": f"{ticker.lower()}.us", "i": "d", "d1": start.replace("-", "")},
+                     headers=config.BROWSER_HEADERS, timeout=30)
+    r.raise_for_status()
+    from io import StringIO
+    df = pd.read_csv(StringIO(r.text))
+    if "Close" not in df or df.empty:
+        raise RuntimeError(f"Stooq returned no prices for {ticker}: {r.text[:80]}")
+    return pd.DataFrame({"ticker": ticker, "date": pd.to_datetime(df["Date"]),
+                         "close": pd.to_numeric(df["Close"], errors="coerce")}).dropna().sort_values("date")
+
+
+def backup_prices(ticker: str, start: str) -> tuple[pd.DataFrame, str]:
+    try:
+        return fetch_history_stooq(ticker, start), "stooq"
+    except Exception as err:
+        print(f"  Stooq failed for {ticker} ({err}); trying Yahoo.")
+    return fetch_history_yahoo(ticker), "yahoo"
+
+
 def daily_prices(ticker: str, start: str) -> tuple[pd.DataFrame, str]:
     """Daily closes from Nasdaq, or from Yahoo once Nasdaq stops answering this run."""
     global _nasdaq_failures
@@ -60,10 +84,10 @@ def daily_prices(ticker: str, start: str) -> tuple[pd.DataFrame, str]:
             return d, "nasdaq"
         except Exception as err:
             _nasdaq_failures += 1
-            print(f"  Nasdaq failed for {ticker} ({err}); trying Yahoo.")
+            print(f"  Nasdaq failed for {ticker} ({err}); using a backup source.")
             if _nasdaq_failures == NASDAQ_DOWN_AFTER:
-                print("  Nasdaq is not answering; using Yahoo for the rest of this run.")
-    return fetch_history_yahoo(ticker), "yahoo"
+                print("  Nasdaq is not answering; using backup sources for the rest of this run.")
+    return backup_prices(ticker, start)
 
 
 def fetch_market_cap(symbol: str) -> float | None:
