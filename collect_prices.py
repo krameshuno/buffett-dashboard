@@ -23,7 +23,7 @@ import config
 from pipeline_utils import read_csv_or_none, request_with_retry, update_metadata, write_csv_if_changed
 
 
-YAHOO_CHART_URL = "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}"
+YAHOO_CHART_URL = "https://query2.finance.yahoo.com/v8/finance/chart/{symbol}"
 NASDAQ_DOWN_AFTER = 2        # consecutive Nasdaq failures before the run switches to Yahoo
 _nasdaq_failures = 0
 
@@ -36,6 +36,7 @@ def fetch_history(symbol: str, start: str) -> dict:
 
 def fetch_history_yahoo(ticker: str) -> pd.DataFrame:
     """Daily closes from Yahoo Finance's chart feed (split-adjusted), the backup source."""
+    time.sleep(1.5)                            # Yahoo limits quick bursts of requests
     r = requests.get(YAHOO_CHART_URL.format(symbol=ticker), params={
         "range": f"{config.PRICE_YEARS + 1}y", "interval": "1d", "events": "split"},
         headers=config.BROWSER_HEADERS, timeout=30)
