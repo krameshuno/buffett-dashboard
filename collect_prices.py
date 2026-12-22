@@ -23,10 +23,47 @@ import config
 from pipeline_utils import read_csv_or_none, request_with_retry, update_metadata, write_csv_if_changed
 
 
+YAHOO_CHART_URL = "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}"
+NASDAQ_DOWN_AFTER = 2        # consecutive Nasdaq failures before the run switches to Yahoo
+_nasdaq_failures = 0
+
+
 def fetch_history(symbol: str, start: str) -> dict:
     url = config.NASDAQ_HISTORY_URL.format(symbol=symbol)
     params = {"assetclass": "stocks", "fromdate": start, "limit": 9999}
-    return request_with_retry("GET", url, params=params, headers=config.BROWSER_HEADERS).json()
+    return request_with_retry("GET", url, attempts=2, params=params, headers=config.BROWSER_HEADERS).json()
+
+
+def fetch_history_yahoo(ticker: str) -> pd.DataFrame:
+    """Daily closes from Yahoo Finance's chart feed (split-adjusted), the backup source."""
+    r = requests.get(YAHOO_CHART_URL.format(symbol=ticker), params={
+        "range": f"{config.PRICE_YEARS + 1}y", "interval": "1d", "events": "split"},
+        headers=config.BROWSER_HEADERS, timeout=30)
+    r.raise_for_status()
+    res = r.json()["chart"]["result"][0]
+    closes = res["indicators"]["quote"][0]["close"]
+    out = pd.DataFrame({"ticker": ticker,
+                        "date": pd.to_datetime(res["timestamp"], unit="s").normalize(),
+                        "close": pd.to_numeric(closes, errors="coerce")}).dropna()
+    if out.empty:
+        raise RuntimeError(f"Yahoo returned no prices for {ticker}")
+    return out.drop_duplicates("date", keep="last").sort_values("date")
+
+
+def daily_prices(ticker: str, start: str) -> tuple[pd.DataFrame, str]:
+    """Daily closes from Nasdaq, or from Yahoo once Nasdaq stops answering this run."""
+    global _nasdaq_failures
+    if _nasdaq_failures < NASDAQ_DOWN_AFTER:
+        try:
+            d = parse_history(ticker, fetch_history(ticker.replace("-", "."), start))
+            _nasdaq_failures = 0
+            return d, "nasdaq"
+        except Exception as err:
+            _nasdaq_failures += 1
+            print(f"  Nasdaq failed for {ticker} ({err}); trying Yahoo.")
+            if _nasdaq_failures == NASDAQ_DOWN_AFTER:
+                print("  Nasdaq is not answering; using Yahoo for the rest of this run.")
+    return fetch_history_yahoo(ticker), "yahoo"
 
 
 def fetch_market_cap(symbol: str) -> float | None:
@@ -113,14 +150,20 @@ def main() -> int:
     weekly_frames, latest_rows, failed = [], [], []
     for ticker in config.WATCHLIST:
         try:
-            daily = parse_history(ticker, fetch_history(ticker.replace("-", "."), start))
+            daily, source = daily_prices(ticker, start)
             weekly_frames.append(weekly(daily))
             symbol = ticker.replace("-", ".")
-            try:
-                cap = fetch_market_cap(symbol)
-            except Exception:
-                cap = None
-            latest_rows.append({"ticker": ticker, **latest_price(daily, fetch_quote(symbol)), "market_cap": cap})
+            cap, quote = None, None
+            if source == "nasdaq":
+                try:
+                    cap = fetch_market_cap(symbol)
+                except Exception:
+                    cap = None
+                quote = fetch_quote(symbol)
+            if cap is None and old_latest is not None and "market_cap" in old_latest:
+                prev = old_latest.loc[old_latest["ticker"] == ticker, "market_cap"].dropna()
+                cap = float(prev.iloc[0]) if len(prev) else None   # keep the last known value
+            latest_rows.append({"ticker": ticker, **latest_price(daily, quote), "market_cap": cap})
         except Exception as err:
             print(f"Warning: {ticker} prices failed: {err}")
             failed.append(ticker)
