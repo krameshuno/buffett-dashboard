@@ -282,7 +282,7 @@ with T_VERDICT:
         st.caption("Both columns use the same 10-K figures (earnings, book value, owner earnings), so intrinsic "
                    "value and the buy-below price match; what changes is the price, and with it the price ratios, "
                    "how far the price sits from value, and the verdict. A negative \"intrinsic value vs. price\" "
-                   "means the price is above value (the same measure as the -35% under the intrinsic value card).")
+                   "means the price is above value, the same measure shown under the intrinsic value card.")
     t = st.columns(3) + st.columns(3)
     t[0].metric("Share price", fmt_money(v["price"]), help=f"Price as of {v['price_date']} (Eastern). During "
                 "trading hours this is the last trade, delayed about 15 minutes; otherwise the closing price.")
