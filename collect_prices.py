@@ -239,7 +239,14 @@ def main() -> int:
     for ticker in config.WATCHLIST:
         try:
             daily, source = daily_prices(ticker, start)
-            weekly_frames.append(weekly(daily))
+            wk = weekly(daily)
+            if source == "public" and old_weekly is not None:
+                # Public's ten-year view is monthly; keep the stored weekly history and add
+                # only the weeks after it, so the 10-year chart stays weekly.
+                ow = old_weekly[old_weekly["ticker"] == ticker].assign(date=lambda x: pd.to_datetime(x["date"]))
+                if len(ow):
+                    wk = pd.concat([ow, wk[wk["date"] > ow["date"].max()]], ignore_index=True)
+            weekly_frames.append(wk)
             symbol = ticker.replace("-", ".")
             cap, quote = None, None
             if source == "nasdaq":
