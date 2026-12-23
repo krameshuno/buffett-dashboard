@@ -188,6 +188,17 @@ if _q and (str(v.get("price_date", ""))[:16] < f"{_q['date']} {_q['time']}"[:16]
     except Exception:
         pass                                   # keep the saved price if the re-check fails
 
+# The same tests and valuation at the share price on the latest 10-K's fiscal year-end, so
+# today's reading can be set beside the one the annual report alone would give.
+v10 = None
+try:
+    _last = d.dropna(subset=["price"]).iloc[-1]
+    v10 = pd.Series(buffett.assess(ticker, v["name"], v["financial_type"], v.get("sector", ""), d,
+                                   float(_last["price"]), f"{str(_last['fy_end'])[:10]} (fiscal year-end)",
+                                   market_now)[1])
+except Exception:
+    v10 = None
+
 d["fy_end"] = pd.to_datetime(d["fy_end"])
 fin = v["financial_type"] in ("bank", "insurer")
 years = [f"FY{y}" for y in d["fiscal_year"]]
@@ -249,6 +260,29 @@ with T_VERDICT:
     st.markdown(v["headline"])
     if isinstance(v.get("notes"), str) and v["notes"]:
         st.caption(v["notes"])
+    if v10 is not None:
+        st.markdown("**Today's price vs. the 10-K's fiscal year-end price**")
+        def _pct(x):
+            return f"{x:+.0f}%" if pd.notna(x) else "n/a"
+        def _num(x, f="{:.1f}"):
+            return f.format(x) if pd.notna(x) else "n/a"
+        cmp = pd.DataFrame({
+            "Measure": ["Share price", "Price as of", "Intrinsic value (base case)", "Price vs. intrinsic value",
+                        "Buy-below price", "Price / earnings", "Price / book", "Earnings yield", "Verdict"],
+            "At today's price": [fmt_money(v["price"]), str(v["price_date"]), fmt_money(v["iv_base"]),
+                                 _pct(100 * (v["price"] / v["iv_base"] - 1)) if pd.notna(v["iv_base"]) and v["iv_base"] else "n/a",
+                                 fmt_money(v["buy_below"]), _num(v["pe_now"]), _num(v["pb_now"]),
+                                 _num(v["earnings_yield"], "{:.1f}%"), v["verdict"]],
+            "At the 10-K year-end price": [fmt_money(v10["price"]), str(v10["price_date"]), fmt_money(v10["iv_base"]),
+                                           _pct(100 * (v10["price"] / v10["iv_base"] - 1)) if pd.notna(v10["iv_base"]) and v10["iv_base"] else "n/a",
+                                           fmt_money(v10["buy_below"]), _num(v10["pe_now"]), _num(v10["pb_now"]),
+                                           _num(v10["earnings_yield"], "{:.1f}%"), v10["verdict"]],
+        })
+        st.dataframe(cmp, hide_index=True, width="stretch")
+        st.caption("Both columns use the same 10-K figures (earnings, book value, owner earnings), so intrinsic "
+                   "value and the buy-below price match; what changes is the price, and with it the price ratios, "
+                   "how far the price sits from value, and the verdict. Positive means the price is above "
+                   "intrinsic value.")
     t = st.columns(3) + st.columns(3)
     t[0].metric("Share price", fmt_money(v["price"]), help=f"Price as of {v['price_date']} (Eastern). During "
                 "trading hours this is the last trade, delayed about 15 minutes; otherwise the closing price.")
