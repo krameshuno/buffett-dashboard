@@ -103,9 +103,11 @@ jobs:
         continue-on-error: true
         run: python collect_fundamentals.py
 
-      - name: Collect stock prices (Nasdaq)
+      - name: Collect stock prices (Public.com, then Nasdaq)
         id: prices
         continue-on-error: true
+        env:
+          PUBLIC_API_SECRET_KEY: ${{ secrets.PUBLIC_API_SECRET_KEY }}
         run: python collect_prices.py
 
       - name: Collect market data (FRED)

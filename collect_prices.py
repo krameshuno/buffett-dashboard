@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import re
 import sys
+import os
 import time
 from datetime import datetime, timezone
 
@@ -75,9 +76,56 @@ def backup_prices(ticker: str, start: str) -> tuple[pd.DataFrame, str]:
     return fetch_history_yahoo(ticker), "yahoo"
 
 
+PUBLIC_API = "https://api.public.com"
+_public_token: str | None = None
+_public_failures = 0
+
+
+def public_token() -> str | None:
+    """A short-lived access token made from the PUBLIC_API_SECRET_KEY secret (None without it)."""
+    global _public_token
+    secret = os.environ.get("PUBLIC_API_SECRET_KEY", "").strip()
+    if not secret:
+        return None
+    if _public_token is None:
+        r = requests.post(f"{PUBLIC_API}/userapiauthservice/personal/access-tokens",
+                          json={"validityInMinutes": 120, "secret": secret}, timeout=30)
+        r.raise_for_status()
+        _public_token = r.json()["accessToken"]
+    return _public_token
+
+
+def fetch_history_public(ticker: str) -> pd.DataFrame:
+    """Ten years of bars from Public.com's market data, plus the last regular-session close."""
+    token = public_token()
+    r = requests.get(f"{PUBLIC_API}/userapigateway/historicdata/EQUITY/{ticker.replace('-', '.')}/TEN_YEARS",
+                     headers={"Authorization": f"Bearer {token}"}, timeout=30)
+    r.raise_for_status()
+    j = r.json()
+    bars = (j.get("regularMarket") or {}).get("bars") or []
+    out = pd.DataFrame({"ticker": ticker,
+                        "date": pd.to_datetime([b["timestamp"] for b in bars], utc=True).tz_convert(None).normalize(),
+                        "close": pd.to_numeric([b["close"] for b in bars], errors="coerce")})
+    last = j.get("lastRegularTradingSessionClose") or j.get("lastTradingSessionClose") or {}
+    if last.get("close") and last.get("closeDate"):
+        out = pd.concat([out, pd.DataFrame({"ticker": [ticker], "date": [pd.to_datetime(last["closeDate"])],
+                                            "close": [float(last["close"])]})])
+    out = out.dropna().drop_duplicates("date", keep="last").sort_values("date")
+    if out.empty:
+        raise RuntimeError(f"Public returned no prices for {ticker}")
+    return out
+
+
 def daily_prices(ticker: str, start: str) -> tuple[pd.DataFrame, str]:
-    """Daily closes from Nasdaq, or from Yahoo once Nasdaq stops answering this run."""
-    global _nasdaq_failures
+    """Closes from Public.com when its key is set, otherwise (or if it fails) from Nasdaq,
+    then the backups once Nasdaq stops answering this run."""
+    global _nasdaq_failures, _public_failures
+    if os.environ.get("PUBLIC_API_SECRET_KEY") and _public_failures < 3:
+        try:
+            return fetch_history_public(ticker), "public"
+        except Exception as err:
+            _public_failures += 1
+            print(f"  Public.com failed for {ticker} ({str(err)[:120]}); trying Nasdaq.")
     if _nasdaq_failures < NASDAQ_DOWN_AFTER:
         try:
             d = parse_history(ticker, fetch_history(ticker.replace("-", "."), start))
