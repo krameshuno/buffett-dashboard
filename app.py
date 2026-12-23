@@ -982,6 +982,6 @@ or sell, and the thresholds can be changed in `config.py`.
 
 st.divider()
 st.caption("Sources: [SEC EDGAR XBRL APIs](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) "
-           "(10-K financial statements), Nasdaq historical quotes (prices and market value), and "
+           "(10-K financial statements), Public.com market data and Nasdaq quotes (prices and market value), and "
            "[FRED](https://fred.stlouisfed.org/) (Fed Z.1 corporate equities, GDP, S&P 500, 10-year Treasury). "
            "Charts use the IBM colorblind-safe palette.")
