@@ -23,7 +23,7 @@ th,td{padding:4px 8px;border-bottom:1px solid #262730;text-align:right;white-spa
 th{position:sticky;top:0;background:#1a1c24}
 .side{color:#a8a8a8;font-size:13px;border-top:1px solid #333;margin-top:30px;padding-top:10px}
 .side h2,.side h3{font-size:15px;color:#e6e6e6}
-.pick select{font:inherit;padding:6px 10px;background:#1a1c24;color:#e6e6e6;border:1px solid #444;border-radius:6px;margin-left:8px}</style></head><body><main><h1>Buffett Stock Dashboard</h1><div class="cap"><p>Does the company pass Warren Buffett's tests for a wonderful business, what is it worth, and does today's price leave a margin of safety? Figures come from each company's 10-K filings with the SEC, daily prices, and the Federal Reserve. Blue marks a pass or a favorable reading, orange a fail. This is a rule-based reading of Buffett's published principles for learning, not investment advice.</p></div><label class="pick">Watchlist <select onchange="location.href='../c/'+this.value+'.html'+location.hash"><option value="KO">KO · Coca-Cola</option><option value="AAPL">AAPL · Apple</option><option value="AXP">AXP · American Express</option><option value="MCO">MCO · Moody&#x27;s</option><option value="OXY">OXY · Occidental Petroleum</option><option value="CVX">CVX · Chevron</option><option value="KHC">KHC · Kraft Heinz</option><option value="PEP">PEP · PepsiCo</option><option value="PG">PG · Procter &amp; Gamble</option><option value="CL">CL · Colgate-Palmolive</option><option value="HSY">HSY · Hershey</option><option value="JNJ">JNJ · Johnson &amp; Johnson</option><option value="COST">COST · Costco</option><option value="WMT">WMT · Walmart</option><option value="HD">HD · Home Depot</option><option value="LOW">LOW · Lowe&#x27;s</option><option value="MCD">MCD · McDonald&#x27;s</option><option value="NKE">NKE · Nike</option><option value="V">V · Visa</option><option value="MA">MA · Mastercard</option><option value="MSFT">MSFT · Microsoft</option><option value="GOOGL" selected>GOOGL · Alphabet</option><option value="AMZN">AMZN · Amazon</option><option value="META">META · Meta Platforms</option><option value="NVDA">NVDA · NVIDIA</option><option value="ORCL">ORCL · Oracle</option><option value="ADBE">ADBE · Adobe</option><option value="TXN">TXN · Texas Instruments</option><option value="UNP">UNP · Union Pacific</option><option value="INTC">INTC · Intel</option><option value="F">F · Ford Motor</option><option value="JPM">JPM · JPMorgan Chase</option><option value="BAC">BAC · Bank of America</option><option value="CB">CB · Chubb</option></select></label> <label class="pick">or search any company <input id="q" list="allco" placeholder="Ticker or company name" autocomplete="off"></label><datalist id="allco"></datalist><div class="cap">The 34 watchlist companies open instantly here. Any other company (about 10,000 file with the SEC) opens in the live dashboard, which analyzes it from its 10-K filings in a few seconds.</div><script>(()=>{const W=new Set(["KO", "AAPL", "AXP", "MCO", "OXY", "CVX", "KHC", "PEP", "PG", "CL", "HSY", "JNJ", "COST", "WMT", "HD", "LOW", "MCD", "NKE", "V", "MA", "MSFT", "GOOGL", "AMZN", "META", "NVDA", "ORCL", "ADBE", "TXN", "UNP", "INTC", "F", "JPM", "BAC", "CB"]),q=document.getElementById('q'),dl=document.getElementById('allco');let loaded=false;q.addEventListener('focus',()=>{if(loaded)return;loaded=true;fetch('../tickers.json').then(r=>r.json()).then(a=>{dl.innerHTML=a.map(([t,n])=>`<option value="${t} · ${n}">`).join('')})});const go=()=>{const t=q.value.split(' · ')[0].trim().toUpperCase();if(!t)return;location.href=W.has(t)?'../c/'+t+'.html':'https://buffett-value-check.streamlit.app/?ticker='+encodeURIComponent(t)};q.addEventListener('change',go);q.addEventListener('keydown',e=>{if(e.key==='Enter')go()})})()</script><div class="cap"><p>Type a ticker or company name: 34 watchlist companies first, then 10,280 more that file with the SEC. Add a company to the daily watchlist (and its email alerts) in <code>config.py</code>.</p></div><nav class="tabs"><button class="tb on" data-i="0">Verdict</button><button class="tb" data-i="1">Moat</button><button class="tb" data-i="2">Financial strength</button><button class="tb" data-i="3">Management</button><button class="tb" data-i="4">Valuation</button><button class="tb" data-i="5">Damodaran view</button><button class="tb" data-i="6">Market</button><button class="tb" data-i="7">Watchlist</button><button class="tb" data-i="8">Berkshire portfolio</button><button class="tb" data-i="9">How we decide</button></nav><section class="pane on"><h3>Alphabet (GOOGL)</h3><div class="cap"><p>Services-Computer Programming, Data Processing, Etc. · latest annual report: fiscal 2025 · price as of 2026-12-23 close</p></div><span class="badge gray">Wonderful company, wait for a better price</span><div class="md"><p>Alphabet passes 12 of 13 Buffett tests (strong business). At $287.89 it trades 31% above our base-case intrinsic value of $198.66. With the market significantly overvalued, we ask for a 35% margin of safety, so the buy-below price is $129.13.</p></div><div class="cols"><div class="col"><div class="metric" title="Price as of 2026-12-23 close (Eastern). During trading hours this is the last trade, delayed about 15 minutes; otherwise the closing price."><div class="ml">Share price</div><div class="mv">$287.89</div></div></div><div class="col"><div class="metric" title="Method: Owner earnings (discounted). See the Valuation tab."><div class="ml">Intrinsic value (base case)</div><div class="mv">$198.66</div><div class="delta neg">-31% vs. price</div></div></div><div class="col"><div class="metric" title="Intrinsic value minus the margin of safety. The margin grows when the whole market is expensive (see the Market tab)."><div class="ml">Buy-below price</div><div class="mv">$129.13</div><div class="delta pos">35% margin of safety</div></div></div></div><div class="cols"><div class="col"><div class="metric"><div class="ml">Buffett tests passed</div><div class="mv">12 of 13</div><div class="delta pos">Strong business</div></div></div><div class="col"><div class="metric"><div class="ml">Price / earnings</div><div class="mv">26.6</div><div class="delta pos">10-year median 26.7</div></div></div><div class="col"><div class="metric" title="The price-to-book a company&#x27;s 5-year average return on equity supports: (ROE - 3%) / (10% - 3%)."><div class="ml">Price / book</div><div class="mv">8.5</div><div class="delta pos">Justified by ROE: 3.9</div></div></div></div><h3>Price against value</h3><div class="cap"><p>Weekly closing price over 10 years, with today's base-case intrinsic value and buy-below price.</p></div><iframe loading="lazy" style="height:368px" srcdoc="&lt;!DOCTYPE html&gt;
+.pick select{font:inherit;padding:6px 10px;background:#1a1c24;color:#e6e6e6;border:1px solid #444;border-radius:6px;margin-left:8px}</style></head><body><main><h1>Buffett Stock Dashboard</h1><div class="cap"><p>Does the company pass Warren Buffett's tests for a wonderful business, what is it worth, and does today's price leave a margin of safety? Figures come from each company's 10-K filings with the SEC, daily prices, and the Federal Reserve. Blue marks a pass or a favorable reading, orange a fail. This is a rule-based reading of Buffett's published principles for learning, not investment advice.</p></div><label class="pick">Watchlist <select onchange="location.href='../c/'+this.value+'.html'+location.hash"><option value="KO">KO · Coca-Cola</option><option value="AAPL">AAPL · Apple</option><option value="AXP">AXP · American Express</option><option value="MCO">MCO · Moody&#x27;s</option><option value="OXY">OXY · Occidental Petroleum</option><option value="CVX">CVX · Chevron</option><option value="KHC">KHC · Kraft Heinz</option><option value="PEP">PEP · PepsiCo</option><option value="PG">PG · Procter &amp; Gamble</option><option value="CL">CL · Colgate-Palmolive</option><option value="HSY">HSY · Hershey</option><option value="JNJ">JNJ · Johnson &amp; Johnson</option><option value="COST">COST · Costco</option><option value="WMT">WMT · Walmart</option><option value="HD">HD · Home Depot</option><option value="LOW">LOW · Lowe&#x27;s</option><option value="MCD">MCD · McDonald&#x27;s</option><option value="NKE">NKE · Nike</option><option value="V">V · Visa</option><option value="MA">MA · Mastercard</option><option value="MSFT">MSFT · Microsoft</option><option value="GOOGL" selected>GOOGL · Alphabet</option><option value="AMZN">AMZN · Amazon</option><option value="META">META · Meta Platforms</option><option value="NVDA">NVDA · NVIDIA</option><option value="ORCL">ORCL · Oracle</option><option value="ADBE">ADBE · Adobe</option><option value="TXN">TXN · Texas Instruments</option><option value="UNP">UNP · Union Pacific</option><option value="INTC">INTC · Intel</option><option value="F">F · Ford Motor</option><option value="JPM">JPM · JPMorgan Chase</option><option value="BAC">BAC · Bank of America</option><option value="CB">CB · Chubb</option></select></label> <label class="pick">or search any company <input id="q" list="allco" placeholder="Ticker or company name" autocomplete="off"></label><datalist id="allco"></datalist><div class="cap">The 34 watchlist companies open instantly here. Any other company (about 10,000 file with the SEC) opens in the live dashboard, which analyzes it from its 10-K filings in a few seconds.</div><script>(()=>{const W=new Set(["KO", "AAPL", "AXP", "MCO", "OXY", "CVX", "KHC", "PEP", "PG", "CL", "HSY", "JNJ", "COST", "WMT", "HD", "LOW", "MCD", "NKE", "V", "MA", "MSFT", "GOOGL", "AMZN", "META", "NVDA", "ORCL", "ADBE", "TXN", "UNP", "INTC", "F", "JPM", "BAC", "CB"]),q=document.getElementById('q'),dl=document.getElementById('allco');let loaded=false;q.addEventListener('focus',()=>{if(loaded)return;loaded=true;fetch('../tickers.json').then(r=>r.json()).then(a=>{dl.innerHTML=a.map(([t,n])=>`<option value="${t} · ${n}">`).join('')})});const go=()=>{const t=q.value.split(' · ')[0].trim().toUpperCase();if(!t)return;location.href=W.has(t)?'../c/'+t+'.html':'https://buffett-value-check.streamlit.app/?ticker='+encodeURIComponent(t)};q.addEventListener('change',go);q.addEventListener('keydown',e=>{if(e.key==='Enter')go()})})()</script><div class="cap"><p>Type a ticker or company name: 34 watchlist companies first, then 10,280 more that file with the SEC. Add a company to the daily watchlist (and its email alerts) in <code>config.py</code>.</p></div><nav class="tabs"><button class="tb on" data-i="0">Verdict</button><button class="tb" data-i="1">Moat</button><button class="tb" data-i="2">Financial strength</button><button class="tb" data-i="3">Management</button><button class="tb" data-i="4">Valuation</button><button class="tb" data-i="5">Damodaran view</button><button class="tb" data-i="6">Market</button><button class="tb" data-i="7">Watchlist</button><button class="tb" data-i="8">Berkshire portfolio</button><button class="tb" data-i="9">How we decide</button></nav><section class="pane on"><h3>Alphabet (GOOGL)</h3><div class="cap"><p>Services-Computer Programming, Data Processing, Etc. · latest annual report: fiscal 2025 · price as of 2026-12-23 11:18 AM ET</p></div><span class="badge gray">Wonderful company, wait for a better price</span><div class="md"><p>Alphabet passes 12 of 13 Buffett tests (strong business). At $287.44 it trades 31% above our base-case intrinsic value of $198.66. With the market significantly overvalued, we ask for a 35% margin of safety, so the buy-below price is $129.13.</p></div><div class="cols"><div class="col"><div class="metric" title="Price as of 2026-12-23 11:18 AM ET (Eastern). During trading hours this is the last trade, delayed about 15 minutes; otherwise the closing price."><div class="ml">Share price</div><div class="mv">$287.44</div></div></div><div class="col"><div class="metric" title="Method: Owner earnings (discounted). See the Valuation tab."><div class="ml">Intrinsic value (base case)</div><div class="mv">$198.66</div><div class="delta neg">-31% vs. price</div></div></div><div class="col"><div class="metric" title="Intrinsic value minus the margin of safety. The margin grows when the whole market is expensive (see the Market tab)."><div class="ml">Buy-below price</div><div class="mv">$129.13</div><div class="delta pos">35% margin of safety</div></div></div></div><div class="cols"><div class="col"><div class="metric"><div class="ml">Buffett tests passed</div><div class="mv">12 of 13</div><div class="delta pos">Strong business</div></div></div><div class="col"><div class="metric"><div class="ml">Price / earnings</div><div class="mv">26.6</div><div class="delta pos">10-year median 26.7</div></div></div><div class="col"><div class="metric" title="The price-to-book a company&#x27;s 5-year average return on equity supports: (ROE - 3%) / (10% - 3%)."><div class="ml">Price / book</div><div class="mv">8.5</div><div class="delta pos">Justified by ROE: 3.9</div></div></div></div><h3>Price against value</h3><div class="cap"><p>Weekly closing price over 10 years, with today's base-case intrinsic value and buy-below price.</p></div><iframe loading="lazy" style="height:368px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: #161616; color: #F4F4F4;
@@ -4429,7 +4429,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Growth in earnings per share per dollar of earnings kept.</td>
     </tr>
   </tbody>
-</table></div></section><section class="pane"><h3>What is it worth?</h3><div class="cap"><p>Intrinsic value is the present value of future owner earnings per share: net income plus depreciation, minus the capital spending needed to maintain the business. Change the assumptions below to see how much the answer depends on them.</p></div><div class="cols"><div class="col"></div><div class="col"></div><div class="col"></div><div class="col"></div></div><div class="cols"><div class="col"><div class="metric"><div class="ml">Share price</div><div class="mv">$287.89</div></div></div><div class="col"><div class="metric"><div class="ml">Intrinsic value (base)</div><div class="mv">$198.66</div><div class="delta neg">-31% vs. price</div></div></div><div class="col"><div class="metric"><div class="ml">Buy-below price</div><div class="mv">$129.13</div><div class="delta pos">35% margin of safety</div></div></div><div class="col"><div class="metric"><div class="ml">Reading</div><div class="mv">Expensive</div></div></div></div><div class="md"><p><strong>Value per share by method</strong></p></div><iframe loading="lazy" style="height:288px" srcdoc="&lt;!DOCTYPE html&gt;
+</table></div></section><section class="pane"><h3>What is it worth?</h3><div class="cap"><p>Intrinsic value is the present value of future owner earnings per share: net income plus depreciation, minus the capital spending needed to maintain the business. Change the assumptions below to see how much the answer depends on them.</p></div><div class="cols"><div class="col"></div><div class="col"></div><div class="col"></div><div class="col"></div></div><div class="cols"><div class="col"><div class="metric"><div class="ml">Share price</div><div class="mv">$287.44</div></div></div><div class="col"><div class="metric"><div class="ml">Intrinsic value (base)</div><div class="mv">$198.66</div><div class="delta neg">-31% vs. price</div></div></div><div class="col"><div class="metric"><div class="ml">Buy-below price</div><div class="mv">$129.13</div><div class="delta pos">35% margin of safety</div></div></div><div class="col"><div class="metric"><div class="ml">Reading</div><div class="mv">Expensive</div></div></div></div><div class="md"><p><strong>Value per share by method</strong></p></div><iframe loading="lazy" style="height:288px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: #161616; color: #F4F4F4;
@@ -4448,7 +4448,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
 &lt;script&gt;&lt;/script&gt;
 &lt;script&gt;
 const THEME = {&quot;bg&quot;: &quot;#161616&quot;, &quot;text&quot;: &quot;#F4F4F4&quot;, &quot;muted&quot;: &quot;#A8A8A8&quot;, &quot;grid&quot;: &quot;#333333&quot;, &quot;axis&quot;: &quot;#6F6F6F&quot;, &quot;neutral&quot;: &quot;#3D3D3D&quot;, &quot;positive&quot;: &quot;#648FFF&quot;, &quot;negative&quot;: &quot;#FE6100&quot;};
-const SPEC = {&quot;labels&quot;: [&quot;Bear case&quot;, &quot;Base case&quot;, &quot;Bull case&quot;, &quot;Buy-below price&quot;, &quot;Graham number&quot;, &quot;Justified price-to-book value&quot;, &quot;Share price today&quot;], &quot;values&quot;: [142.8791, 198.6632, 233.6718, 129.1311, 90.8769, 132.5777, 287.89], &quot;xLabel&quot;: &quot;Dollars per share&quot;, &quot;fmt&quot;: &quot;,.2f&quot;, &quot;suffix&quot;: &quot;&quot;, &quot;signed&quot;: false, &quot;prefix&quot;: &quot;$&quot;, &quot;highlight&quot;: [&quot;Share price today&quot;], &quot;colors&quot;: null, &quot;height&quot;: 280};
+const SPEC = {&quot;labels&quot;: [&quot;Bear case&quot;, &quot;Base case&quot;, &quot;Bull case&quot;, &quot;Buy-below price&quot;, &quot;Graham number&quot;, &quot;Justified price-to-book value&quot;, &quot;Share price today&quot;], &quot;values&quot;: [142.8791, 198.6632, 233.6718, 129.1311, 90.8769, 132.5777, 287.44], &quot;xLabel&quot;: &quot;Dollars per share&quot;, &quot;fmt&quot;: &quot;,.2f&quot;, &quot;suffix&quot;: &quot;&quot;, &quot;signed&quot;: false, &quot;prefix&quot;: &quot;$&quot;, &quot;highlight&quot;: [&quot;Share price today&quot;], &quot;colors&quot;: null, &quot;height&quot;: 280};
 const KIND = &quot;hbar&quot;;
 
 function loadD3(urls, done) {
@@ -6370,7 +6370,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
   setInterval(render, 500);
 });
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
-"></iframe></section><section class="pane"><h3>Damodaran&#x27;s view: what is the story worth?</h3><div class="cap"><p>A Damodaran-style intrinsic valuation, following the approach Aswath Damodaran (NYU Stern) teaches: tell a story about the business, turn it into revenue growth, margins, reinvestment, and risk, value the cash flows, and act on the gap between price and value. Inputs he publishes: his implied equity risk premium (4.62% on 2026-12-01) and his industry data (betas, margins, sales-to-capital), with the 10-year Treasury rate as the risk-free rate.</p></div><details><summary>Change the story</summary><div class="cols"><div class="col"></div><div class="col"></div><div class="col"></div><div class="col"></div></div></details><div class="cols"><div class="col"><div class="metric"><div class="ml">Value per share</div><div class="mv">$196.78</div><div class="delta neg">-32% vs. price</div></div></div><div class="col"><div class="metric"><div class="ml">Share price</div><div class="mv">$287.89</div></div></div><div class="col"><div class="metric" title="Share of 1,000 simulations of the story&#x27;s uncertain inputs in which the value per share exceeds today&#x27;s price."><div class="ml">Outcomes worth more than the price</div><div class="mv">15%</div></div></div><div class="col"><div class="metric"><div class="ml">Cost of capital</div><div class="mv">9.71%</div><div class="delta pos">Risk premium 4.62%</div></div></div></div><span class="badge orange">Overvalued: pass</span><div class="md"><p><strong>The story.</strong> Revenue grows 17.2% a year for five years (its pace over the last five), slowing to 5.02% (the risk-free rate) by year 10. The operating margin goes from 32.0% to 30.6% (its five-year median; his "Software (Entertainment)" industry averages 33.8%). Growth is not free: each $1 of new revenue needs $0.90 of new capital (sales-to-capital of 1.11, its own last three years).</p></div><div class="md"><p><strong>The risk.</strong> Cost of capital 9.71%: cost of equity 9.78% (Treasury 5.02% + beta 1.03 x implied risk premium 4.62% as of 2026-12-01), cost of debt 5.42% (a synthetic AAA rating from its interest coverage), 1% debt. It drifts to 8.62%, a mature company's, by year 10.</p></div><div class="md"><p><strong>The end game.</strong> After year 10 the company earns its cost of capital on new investment, so growth adds no value from then on. The terminal value is 67% of the value of operations, which is why the story's first ten years matter so much.</p></div><div class="md"><p><strong>The value.</strong> Operations $198.28 a share, minus debt, plus cash: $196.78 a share.</p></div><div class="md"><p><strong>If the moat lasts.</strong> The company earns 29% on its capital today. Letting it keep that return on new investment forever (the Buffett view of a durable moat) raises the value to $326.55 a share. Damodaran's default assumes competition eventually brings returns down to the cost of capital; how long an edge lasts is the heart of the disagreement.</p></div><div class="md"><p><strong>The decision.</strong> In 1,000 simulations that vary growth, margins, reinvestment, and risk, values run from $112.80 (10th percentile) to $322.81 (90th), with a median of $188.24. At $287.89, 15% of the outcomes are worth more than the price: <strong>overvalued: pass</strong>.</p></div><div class="md"><p><strong>Range of values from the simulation</strong></p></div><div class="cap"><p>Each bar is the share of simulated values in that range. Blue ranges are above today's price (the stock would be cheap), orange below it, gold holds the price.</p></div><iframe loading="lazy" style="height:342px" srcdoc="&lt;!DOCTYPE html&gt;
+"></iframe></section><section class="pane"><h3>Damodaran&#x27;s view: what is the story worth?</h3><div class="cap"><p>A Damodaran-style intrinsic valuation, following the approach Aswath Damodaran (NYU Stern) teaches: tell a story about the business, turn it into revenue growth, margins, reinvestment, and risk, value the cash flows, and act on the gap between price and value. Inputs he publishes: his implied equity risk premium (4.62% on 2026-12-01) and his industry data (betas, margins, sales-to-capital), with the 10-year Treasury rate as the risk-free rate.</p></div><details><summary>Change the story</summary><div class="cols"><div class="col"></div><div class="col"></div><div class="col"></div><div class="col"></div></div></details><div class="cols"><div class="col"><div class="metric"><div class="ml">Value per share</div><div class="mv">$196.78</div><div class="delta neg">-32% vs. price</div></div></div><div class="col"><div class="metric"><div class="ml">Share price</div><div class="mv">$287.44</div></div></div><div class="col"><div class="metric" title="Share of 1,000 simulations of the story&#x27;s uncertain inputs in which the value per share exceeds today&#x27;s price."><div class="ml">Outcomes worth more than the price</div><div class="mv">16%</div></div></div><div class="col"><div class="metric"><div class="ml">Cost of capital</div><div class="mv">9.71%</div><div class="delta pos">Risk premium 4.62%</div></div></div></div><span class="badge orange">Overvalued: pass</span><div class="md"><p><strong>The story.</strong> Revenue grows 17.2% a year for five years (its pace over the last five), slowing to 5.02% (the risk-free rate) by year 10. The operating margin goes from 32.0% to 30.6% (its five-year median; his "Software (Entertainment)" industry averages 33.8%). Growth is not free: each $1 of new revenue needs $0.90 of new capital (sales-to-capital of 1.11, its own last three years).</p></div><div class="md"><p><strong>The risk.</strong> Cost of capital 9.71%: cost of equity 9.78% (Treasury 5.02% + beta 1.03 x implied risk premium 4.62% as of 2026-12-01), cost of debt 5.42% (a synthetic AAA rating from its interest coverage), 1% debt. It drifts to 8.62%, a mature company's, by year 10.</p></div><div class="md"><p><strong>The end game.</strong> After year 10 the company earns its cost of capital on new investment, so growth adds no value from then on. The terminal value is 67% of the value of operations, which is why the story's first ten years matter so much.</p></div><div class="md"><p><strong>The value.</strong> Operations $198.28 a share, minus debt, plus cash: $196.78 a share.</p></div><div class="md"><p><strong>If the moat lasts.</strong> The company earns 29% on its capital today. Letting it keep that return on new investment forever (the Buffett view of a durable moat) raises the value to $326.55 a share. Damodaran's default assumes competition eventually brings returns down to the cost of capital; how long an edge lasts is the heart of the disagreement.</p></div><div class="md"><p><strong>The decision.</strong> In 1,000 simulations that vary growth, margins, reinvestment, and risk, values run from $112.80 (10th percentile) to $322.81 (90th), with a median of $188.24. At $287.44, 16% of the outcomes are worth more than the price: <strong>overvalued: pass</strong>.</p></div><div class="md"><p><strong>Range of values from the simulation</strong></p></div><div class="cap"><p>Each bar is the share of simulated values in that range. Blue ranges are above today's price (the stock would be cheap), orange below it, gold holds the price.</p></div><iframe loading="lazy" style="height:342px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: #161616; color: #F4F4F4;
@@ -8470,7 +8470,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>JPMorgan Chase</td>
       <td>Wonderful company, wait for a better price</td>
       <td>7 of 7</td>
-      <td>307.73</td>
+      <td>307.53</td>
       <td>239.02</td>
       <td>155.37</td>
       <td>-22.00</td>
@@ -8484,7 +8484,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Microsoft</td>
       <td>Wonderful company, wait for a better price</td>
       <td>13 of 13</td>
-      <td>456.63</td>
+      <td>456.15</td>
       <td>349.66</td>
       <td>227.28</td>
       <td>-23.00</td>
@@ -8498,7 +8498,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Alphabet</td>
       <td>Wonderful company, wait for a better price</td>
       <td>12 of 13</td>
-      <td>287.89</td>
+      <td>287.44</td>
       <td>198.66</td>
       <td>129.13</td>
       <td>-31.00</td>
@@ -8512,7 +8512,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>NVIDIA</td>
       <td>Wonderful company, wait for a better price</td>
       <td>12 of 13</td>
-      <td>135.79</td>
+      <td>135.90</td>
       <td>72.91</td>
       <td>47.39</td>
       <td>-46.00</td>
@@ -8526,13 +8526,13 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Mastercard</td>
       <td>Wonderful company, wait for a better price</td>
       <td>11 of 12</td>
-      <td>673.42</td>
+      <td>672.17</td>
       <td>353.58</td>
       <td>229.82</td>
       <td>-47.00</td>
-      <td>40.80</td>
-      <td>78.90</td>
-      <td>512.82</td>
+      <td>40.70</td>
+      <td>78.70</td>
+      <td>512.83</td>
       <td>Overvalued: pass</td>
     </tr>
     <tr>
@@ -8540,12 +8540,12 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>American Express</td>
       <td>Wonderful company, wait for a better price</td>
       <td>6 of 7</td>
-      <td>300.87</td>
+      <td>300.52</td>
       <td>210.53</td>
       <td>136.85</td>
       <td>-30.00</td>
-      <td>19.60</td>
-      <td>6.30</td>
+      <td>19.50</td>
+      <td>6.20</td>
       <td>112.32</td>
       <td>Overvalued: pass</td>
     </tr>
@@ -8554,11 +8554,11 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Johnson &amp; Johnson</td>
       <td>Wonderful company at a fair price</td>
       <td>11 of 13</td>
-      <td>255.44</td>
+      <td>254.97</td>
       <td>274.02</td>
       <td>178.11</td>
       <td>7.00</td>
-      <td>23.20</td>
+      <td>23.10</td>
       <td>7.60</td>
       <td>94.69</td>
       <td>Overvalued: pass</td>
@@ -8568,13 +8568,13 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Meta Platforms</td>
       <td>Wonderful company, wait for a better price</td>
       <td>11 of 13</td>
-      <td>726.64</td>
+      <td>723.46</td>
       <td>501.40</td>
       <td>325.91</td>
       <td>-31.00</td>
-      <td>30.90</td>
+      <td>30.80</td>
       <td>8.60</td>
-      <td>647.01</td>
+      <td>647.02</td>
       <td>Fairly valued: no edge</td>
     </tr>
     <tr>
@@ -8596,12 +8596,12 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Moody's</td>
       <td>Wonderful company, wait for a better price</td>
       <td>11 of 13</td>
-      <td>483.40</td>
+      <td>482.23</td>
       <td>287.71</td>
       <td>187.02</td>
       <td>-40.00</td>
-      <td>35.40</td>
-      <td>21.50</td>
+      <td>35.30</td>
+      <td>21.40</td>
       <td>236.30</td>
       <td>Overvalued: pass</td>
     </tr>
@@ -8610,7 +8610,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Apple</td>
       <td>Wonderful company, wait for a better price</td>
       <td>11 of 13</td>
-      <td>341.42</td>
+      <td>341.02</td>
       <td>184.99</td>
       <td>120.25</td>
       <td>-46.00</td>
@@ -8624,13 +8624,13 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Visa</td>
       <td>Wonderful company, wait for a better price</td>
       <td>9 of 11</td>
-      <td>441.04</td>
-      <td>296.92</td>
-      <td>193.00</td>
+      <td>440.42</td>
+      <td>296.50</td>
+      <td>192.72</td>
       <td>-33.00</td>
       <td>32.20</td>
       <td>21.00</td>
-      <td>364.28</td>
+      <td>363.76</td>
       <td>Fairly valued: no edge</td>
     </tr>
     <tr>
@@ -8638,7 +8638,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Costco</td>
       <td>Wonderful company, wait for a better price</td>
       <td>10 of 13</td>
-      <td>1,048.91</td>
+      <td>1,047.74</td>
       <td>447.53</td>
       <td>290.89</td>
       <td>-57.00</td>
@@ -8652,13 +8652,13 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Adobe</td>
       <td>Cheap, but is the moat real?</td>
       <td>9 of 13</td>
-      <td>204.12</td>
+      <td>203.42</td>
       <td>362.62</td>
       <td>235.70</td>
       <td>78.00</td>
       <td>12.20</td>
       <td>7.50</td>
-      <td>320.93</td>
+      <td>320.94</td>
       <td>Undervalued: buy</td>
     </tr>
     <tr>
@@ -8666,7 +8666,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Procter &amp; Gamble</td>
       <td>Pass: mixed quality, full price</td>
       <td>9 of 13</td>
-      <td>175.33</td>
+      <td>175.11</td>
       <td>105.04</td>
       <td>68.28</td>
       <td>-40.00</td>
@@ -8680,11 +8680,11 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Amazon</td>
       <td>Pass: mixed quality, full price</td>
       <td>9 of 13</td>
-      <td>270.81</td>
+      <td>270.25</td>
       <td>125.72</td>
       <td>81.72</td>
-      <td>-54.00</td>
-      <td>37.80</td>
+      <td>-53.00</td>
+      <td>37.70</td>
       <td>7.10</td>
       <td>63.58</td>
       <td>Overvalued: pass</td>
@@ -8694,12 +8694,12 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Texas Instruments</td>
       <td>Pass: mixed quality, full price</td>
       <td>9 of 13</td>
-      <td>289.21</td>
+      <td>289.92</td>
       <td>109.57</td>
       <td>71.22</td>
       <td>-62.00</td>
-      <td>53.10</td>
-      <td>16.20</td>
+      <td>53.20</td>
+      <td>16.30</td>
       <td>65.97</td>
       <td>Overvalued: pass</td>
     </tr>
@@ -8708,11 +8708,11 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Nike</td>
       <td>No clear edge</td>
       <td>8 of 12</td>
-      <td>32.49</td>
+      <td>32.44</td>
       <td>42.84</td>
       <td>27.85</td>
       <td>32.00</td>
-      <td>15.50</td>
+      <td>15.40</td>
       <td>3.20</td>
       <td>35.43</td>
       <td>Modestly undervalued: lean buy</td>
@@ -8722,13 +8722,13 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Hershey</td>
       <td>No clear edge</td>
       <td>8 of 12</td>
-      <td>171.29</td>
-      <td>204.75</td>
-      <td>133.09</td>
+      <td>170.77</td>
+      <td>204.13</td>
+      <td>132.68</td>
       <td>20.00</td>
       <td>37.90</td>
       <td>7.20</td>
-      <td>162.88</td>
+      <td>162.38</td>
       <td>Fairly valued: no edge</td>
     </tr>
     <tr>
@@ -8736,11 +8736,11 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Chubb</td>
       <td>Pass: mixed quality, full price</td>
       <td>4 of 6</td>
-      <td>360.94</td>
+      <td>360.30</td>
       <td>291.32</td>
       <td>189.36</td>
       <td>-19.00</td>
-      <td>14.10</td>
+      <td>14.00</td>
       <td>2.00</td>
       <td>240.27</td>
       <td>Overvalued: pass</td>
@@ -8750,13 +8750,13 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Chevron</td>
       <td>No clear edge</td>
       <td>8 of 13</td>
-      <td>208.13</td>
+      <td>208.80</td>
       <td>245.55</td>
       <td>159.61</td>
       <td>18.00</td>
-      <td>31.40</td>
+      <td>31.50</td>
       <td>2.10</td>
-      <td>192.07</td>
+      <td>192.06</td>
       <td>Fairly valued: no edge</td>
     </tr>
     <tr>
@@ -8764,13 +8764,13 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Home Depot</td>
       <td>Pass: mixed quality, full price</td>
       <td>8 of 13</td>
-      <td>331.03</td>
+      <td>330.08</td>
       <td>328.63</td>
       <td>213.61</td>
-      <td>-1.00</td>
-      <td>23.30</td>
-      <td>25.70</td>
-      <td>186.96</td>
+      <td>-0.00</td>
+      <td>23.20</td>
+      <td>25.60</td>
+      <td>186.97</td>
       <td>Overvalued: pass</td>
     </tr>
     <tr>
@@ -8778,12 +8778,12 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Colgate-Palmolive</td>
       <td>Pass: mixed quality, full price</td>
       <td>8 of 13</td>
-      <td>95.89</td>
+      <td>95.90</td>
       <td>46.87</td>
       <td>30.46</td>
       <td>-51.00</td>
       <td>36.50</td>
-      <td>1,440.30</td>
+      <td>1,440.50</td>
       <td>45.81</td>
       <td>Overvalued: pass</td>
     </tr>
@@ -8792,13 +8792,13 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Oracle</td>
       <td>Pass: mixed quality, full price</td>
       <td>7 of 12</td>
-      <td>117.19</td>
+      <td>116.76</td>
       <td>112.13</td>
       <td>72.88</td>
       <td>-4.00</td>
-      <td>20.10</td>
+      <td>20.00</td>
       <td>8.00</td>
-      <td>42.23</td>
+      <td>42.24</td>
       <td>Overvalued: pass</td>
     </tr>
     <tr>
@@ -8806,11 +8806,11 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>McDonald's</td>
       <td>Pass: mixed quality, full price</td>
       <td>6 of 11</td>
-      <td>285.14</td>
+      <td>284.69</td>
       <td>248.46</td>
       <td>161.50</td>
       <td>-13.00</td>
-      <td>23.90</td>
+      <td>23.80</td>
       <td></td>
       <td>166.64</td>
       <td>Overvalued: pass</td>
@@ -8820,13 +8820,13 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>PepsiCo</td>
       <td>Pass: mixed quality, full price</td>
       <td>7 of 13</td>
-      <td>139.63</td>
+      <td>139.44</td>
       <td>119.11</td>
       <td>77.42</td>
       <td>-15.00</td>
-      <td>23.30</td>
+      <td>23.20</td>
       <td>9.40</td>
-      <td>87.82</td>
+      <td>87.83</td>
       <td>Overvalued: pass</td>
     </tr>
     <tr>
@@ -8834,11 +8834,11 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Walmart</td>
       <td>Pass: mixed quality, full price</td>
       <td>7 of 13</td>
-      <td>123.21</td>
+      <td>123.28</td>
       <td>42.96</td>
       <td>27.92</td>
       <td>-65.00</td>
-      <td>45.10</td>
+      <td>45.20</td>
       <td>9.90</td>
       <td>37.24</td>
       <td>Overvalued: pass</td>
@@ -8848,13 +8848,13 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Lowe's</td>
       <td>Pass: fails most tests</td>
       <td>6 of 13</td>
-      <td>216.76</td>
+      <td>216.55</td>
       <td>301.72</td>
       <td>196.12</td>
       <td>39.00</td>
       <td>18.30</td>
       <td></td>
-      <td>91.10</td>
+      <td>91.11</td>
       <td>Overvalued: pass</td>
     </tr>
     <tr>
@@ -8862,7 +8862,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Intel</td>
       <td>Pass: fails most tests</td>
       <td>5 of 11</td>
-      <td>56.21</td>
+      <td>56.40</td>
       <td></td>
       <td></td>
       <td></td>
@@ -8876,11 +8876,11 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Bank of America</td>
       <td>Pass: fails most tests</td>
       <td>3 of 7</td>
-      <td>46.70</td>
+      <td>46.61</td>
       <td>40.27</td>
       <td>26.18</td>
       <td>-14.00</td>
-      <td>12.30</td>
+      <td>12.20</td>
       <td>1.20</td>
       <td>41.99</td>
       <td>Overvalued: pass</td>
@@ -8890,13 +8890,13 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Union Pacific</td>
       <td>Pass: fails most tests</td>
       <td>5 of 12</td>
-      <td>288.24</td>
+      <td>287.62</td>
       <td>176.84</td>
       <td>114.95</td>
       <td>-39.00</td>
-      <td>24.10</td>
+      <td>24.00</td>
       <td>9.30</td>
-      <td>128.96</td>
+      <td>128.97</td>
       <td>Overvalued: pass</td>
     </tr>
     <tr>
@@ -8904,13 +8904,13 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Kraft Heinz</td>
       <td>Pass: fails most tests</td>
       <td>3 of 11</td>
-      <td>23.70</td>
+      <td>23.66</td>
       <td></td>
       <td></td>
       <td></td>
       <td></td>
       <td>0.70</td>
-      <td>-3.32</td>
+      <td>-3.33</td>
       <td>Equity worth nothing on this story</td>
     </tr>
     <tr>
@@ -8918,7 +8918,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Ford Motor</td>
       <td>Pass: fails most tests</td>
       <td>3 of 12</td>
-      <td>12.57</td>
+      <td>12.56</td>
       <td>7.13</td>
       <td>4.64</td>
       <td>-43.00</td>
@@ -8932,11 +8932,11 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Occidental Petroleum</td>
       <td>Pass: fails most tests</td>
       <td>3 of 13</td>
-      <td>51.81</td>
+      <td>52.00</td>
       <td>47.86</td>
       <td>31.11</td>
       <td>-8.00</td>
-      <td>32.20</td>
+      <td>32.30</td>
       <td>1.40</td>
       <td>28.25</td>
       <td>Overvalued: pass</td>
