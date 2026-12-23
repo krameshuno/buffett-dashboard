@@ -145,6 +145,14 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Rebuild and publish the fast pages
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run build_site.yml && echo "Fast page rebuild started."
+
       - name: Email alerts
         if: always()
         env:
