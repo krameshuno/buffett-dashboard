@@ -33,12 +33,13 @@ import sec
 for _module in (config, d3, sec, process, damodaran, buffett, collect_prices, live):
     importlib.reload(_module)
 # The SEC asks for a contact on every request; on Streamlit Cloud it comes from the app's secrets.
+SECRETS_ERROR = None
 try:
     config.SEC_USER_AGENT = st.secrets.get("SEC_USER_AGENT", "") or config.SEC_USER_AGENT
     if st.secrets.get("PUBLIC_API_SECRET_KEY"):                    # live prices for any company
         os.environ.setdefault("PUBLIC_API_SECRET_KEY", st.secrets["PUBLIC_API_SECRET_KEY"])
-except Exception:
-    pass
+except Exception as _err:                    # usually a typo in the app's Secrets (TOML) box
+    SECRETS_ERROR = type(_err).__name__
 config.SEC_USER_AGENT = config.SEC_USER_AGENT or os.environ.get("SEC_USER_AGENT", "")
 from d3charts import BLUE, GOLD, MAGENTA, ORANGE, PURPLE  # noqa: E402
 
@@ -151,7 +152,7 @@ with st.sidebar:
 live_note, live_error = None, None
 if ticker not in labels:
     try:
-        with st.spinner(f"Reading {ticker}'s 10-K filings from the SEC and its prices from Nasdaq..."):
+        with st.spinner(f"Reading {ticker}'s 10-K filings from the SEC and its prices..."):
             res = analyze_live(ticker, str(market_now.iloc[0].to_dict()) if market_now is not None else "",
                                CODE_VERSION)
         v = pd.Series(res["valuation"])
@@ -159,11 +160,11 @@ if ticker not in labels:
         ck = res["checks"]
         p = res["prices"].sort_values("date")
         live_note = (f"{v['name']} is not on the daily watchlist, so it was analyzed live from its SEC filings and "
-                     f"Nasdaq prices with the same tests and valuation. Results are kept for six hours.")
+                     f"daily prices with the same tests and valuation. Results are kept for six hours.")
     except Exception as err:                       # explain, then fall back to a watchlist company
         live_error = (f"Could not analyze {ticker}: {err}" if isinstance(err, live.NotCovered)
                       else f"Could not analyze {ticker} right now ({type(err).__name__}). Try again shortly.")
-        ticker = order[default]
+        ticker = "KO" if "KO" in order else order[0]
 if ticker in labels:
     v = valuation.set_index("ticker").loc[ticker]
     d = annual[annual["ticker"] == ticker].sort_values("fy_end").reset_index(drop=True)
@@ -218,7 +219,9 @@ T_VERDICT, T_MOAT, T_STRENGTH, T_MGMT, T_VALUE, T_DAM, T_MARKET, T_WATCH, T_BRK,
 # ---------------------------------------------------------------------------
 with T_VERDICT:
     if live_error:
-        st.warning(live_error + f" Showing {v['name']} instead.")
+        st.warning(live_error + f" Showing {v['name']} instead." +
+                   (" The app's Secrets could not be read; check them for a typo (each line should look "
+                    "like NAME = \"value\")." if SECRETS_ERROR or not config.SEC_USER_AGENT else ""))
     if live_note:
         st.info(live_note)
     st.subheader(f"{v['name']} ({ticker})")
