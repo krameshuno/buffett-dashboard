@@ -192,10 +192,15 @@ if _q and (str(v.get("price_date", ""))[:16] < f"{_q['date']} {_q['time']}"[:16]
 # today's reading can be set beside the one the annual report alone would give.
 v10, v10_error = None, None
 try:
-    _last = d.dropna(subset=["price"]).iloc[-1]
-    v10 = pd.Series(buffett.assess(ticker, v["name"], v["financial_type"], v.get("sector", ""), d,
-                                   float(_last["price"]), f"{str(_last['fy_end'])[:10]} (fiscal year-end)",
-                                   market_now)[1])
+    _fy = pd.to_datetime(d["fy_end"]).iloc[-1]
+    _px = d["price"].iloc[-1] if "price" in d and pd.notna(d["price"].iloc[-1]) else None
+    if _px is None:            # live companies: the last weekly (or monthly) close on or before year-end
+        _pp = p.assign(date=pd.to_datetime(p["date"]))
+        _pp = _pp[(_pp["date"] <= _fy) & (_pp["date"] >= _fy - pd.Timedelta(days=45))]
+        _px = float(_pp["close"].iloc[-1]) if len(_pp) else None
+    if _px is not None:
+        v10 = pd.Series(buffett.assess(ticker, v["name"], v["financial_type"], v.get("sector", ""), d,
+                                       float(_px), f"{str(_fy)[:10]} (fiscal year-end)", market_now)[1])
 except Exception as _e:
     v10, v10_error = None, f"{type(_e).__name__}: {_e}"[:200]
 
