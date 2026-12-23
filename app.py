@@ -22,6 +22,7 @@ import buffett
 import config
 import damodaran
 import d3charts as d3
+import collect_prices
 import live
 import os
 import process
@@ -29,11 +30,13 @@ import sec
 
 # Streamlit Cloud reruns app.py after each push but can keep older copies of the project's
 # own modules in memory; reloading them keeps rules and charts in step with app.py.
-for _module in (config, d3, sec, process, damodaran, buffett, live):
+for _module in (config, d3, sec, process, damodaran, buffett, collect_prices, live):
     importlib.reload(_module)
 # The SEC asks for a contact on every request; on Streamlit Cloud it comes from the app's secrets.
 try:
     config.SEC_USER_AGENT = st.secrets.get("SEC_USER_AGENT", "") or config.SEC_USER_AGENT
+    if st.secrets.get("PUBLIC_API_SECRET_KEY"):                    # live prices for any company
+        os.environ.setdefault("PUBLIC_API_SECRET_KEY", st.secrets["PUBLIC_API_SECRET_KEY"])
 except Exception:
     pass
 config.SEC_USER_AGENT = config.SEC_USER_AGENT or os.environ.get("SEC_USER_AGENT", "")

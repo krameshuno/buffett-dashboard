@@ -69,15 +69,18 @@ def analyze(ticker: str, market_now: pd.DataFrame | None, listing: pd.DataFrame 
     start = f"{datetime.now(timezone.utc).year - config.PRICE_YEARS}-01-01"
     symbol = ticker.replace("-", ".")
     try:
-        daily = collect_prices.parse_history(ticker, collect_prices.fetch_history(symbol, start))
+        daily, source = collect_prices.daily_prices(ticker, start)    # Public.com first, then Nasdaq
     except Exception as err:
-        raise NotCovered(f"No price history for {ticker} from Nasdaq ({err}).") from err
-    try:
-        cap = collect_prices.fetch_market_cap(symbol)
-    except Exception:
-        cap = None
+        raise NotCovered(f"No price history for {ticker} from Public.com or Nasdaq ({err}).") from err
+    cap, quote = None, None
+    if source == "nasdaq":
+        try:
+            cap = collect_prices.fetch_market_cap(symbol)
+        except Exception:
+            cap = None
+        quote = collect_prices.fetch_quote(symbol)
     weekly = collect_prices.weekly(daily)
-    now = collect_prices.latest_price(daily, collect_prices.fetch_quote(symbol))
+    now = collect_prices.latest_price(daily, quote)
     d = process.company_table(ticker, facts, weekly, now["close"], cap)
     if d.empty or d["net_income"].notna().sum() < 3:
         raise NotCovered(f"{name} has fewer than three years of annual figures, too few for the Buffett tests.")
