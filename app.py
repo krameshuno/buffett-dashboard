@@ -170,6 +170,24 @@ if ticker in labels:
     d = annual[annual["ticker"] == ticker].sort_values("fy_end").reset_index(drop=True)
     ck = checks[checks["ticker"] == ticker]
     p = weekly[weekly["ticker"] == ticker].sort_values("date")
+@st.cache_data(ttl=60, show_spinner=False)
+def live_quote(symbol: str, minute: str) -> dict | None:
+    """The latest trade from Public.com, at most a minute old (None if it cannot be read)."""
+    return collect_prices.fetch_quote_public(symbol)
+
+
+# A fresh price every time a company is opened, watchlist or not: re-run the tests and the
+# valuation at today's latest trade (only the price changes; the 10-K figures are the same).
+_q = live_quote(ticker, pd.Timestamp.now(tz="America/New_York").strftime("%Y-%m-%d %H:%M"))
+if _q and (str(v.get("price_date", ""))[:16] < f"{_q['date']} {_q['time']}"[:16] or abs(_q["price"] - float(v["price"])) > 1e-6):
+    try:
+        ck_list, row = buffett.assess(ticker, v["name"], v["financial_type"], v.get("sector", ""), d,
+                                      _q["price"], f"{_q['date']} {_q['time']}", market_now)
+        v = pd.Series(row)
+        ck = pd.DataFrame([c.__dict__ for c in ck_list])
+    except Exception:
+        pass                                   # keep the saved price if the re-check fails
+
 d["fy_end"] = pd.to_datetime(d["fy_end"])
 fin = v["financial_type"] in ("bank", "insurer")
 years = [f"FY{y}" for y in d["fiscal_year"]]
