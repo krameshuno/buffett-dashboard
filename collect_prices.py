@@ -106,9 +106,24 @@ def fetch_history_public(ticker: str) -> pd.DataFrame:
     out = pd.DataFrame({"ticker": ticker,
                         "date": pd.to_datetime([b["timestamp"] for b in bars], utc=True).tz_convert(None).normalize(),
                         "close": pd.to_numeric([b["close"] for b in bars], errors="coerce")})
+    # The ten-year view has coarse bars; the one-week view gives the latest sessions.
+    w = requests.get(f"{PUBLIC_API}/userapigateway/historicdata/EQUITY/{ticker.replace('-', '.')}/WEEK",
+                     params={"tradingSessionToggle": "REGULAR_HOURS"},
+                     headers={"Authorization": f"Bearer {token}"}, timeout=30)
+    if w.ok:
+        wj = w.json()
+        wb = (wj.get("regularMarket") or {}).get("bars") or []
+        if wb:
+            wk = pd.DataFrame({"ts": pd.to_datetime([b["timestamp"] for b in wb], utc=True)
+                                    .tz_convert("America/New_York").tz_localize(None),
+                               "close": pd.to_numeric([b["close"] for b in wb], errors="coerce")}).dropna()
+            wk = wk.assign(date=wk["ts"].dt.normalize()).groupby("date")["close"].last().reset_index()
+            out = pd.concat([out, wk.assign(ticker=ticker)[["ticker", "date", "close"]]])
+        if os.environ.get("PUBLIC_DEBUG"):
+            print("  Public WEEK keys:", list(wj)[:12], "bars:", len(wb))
     last = j.get("lastRegularTradingSessionClose") or j.get("lastTradingSessionClose") or {}
     if last.get("close") and last.get("closeDate"):
-        out = pd.concat([out, pd.DataFrame({"ticker": [ticker], "date": [pd.to_datetime(last["closeDate"])],
+        out = pd.concat([out, pd.DataFrame({"ticker": [ticker], "date": [pd.to_datetime(str(last["closeDate"])[:10])],
                                             "close": [float(last["close"])]})])
     out = out.dropna().drop_duplicates("date", keep="last").sort_values("date")
     if out.empty:
