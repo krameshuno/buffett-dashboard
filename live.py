@@ -79,6 +79,8 @@ def analyze(ticker: str, market_now: pd.DataFrame | None, listing: pd.DataFrame 
         except Exception:
             cap = None
         quote = collect_prices.fetch_quote(symbol)
+    elif source == "public":
+        quote = collect_prices.fetch_quote_public(symbol)
     weekly = collect_prices.weekly(daily)
     now = collect_prices.latest_price(daily, quote)
     d = process.company_table(ticker, facts, weekly, now["close"], cap)

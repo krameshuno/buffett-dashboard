@@ -117,11 +117,15 @@ def fetch_history_public(ticker: str) -> pd.DataFrame:
             wk = pd.DataFrame({"ts": pd.to_datetime([b["timestamp"] for b in wb], utc=True)
                                     .tz_convert("America/New_York").tz_localize(None),
                                "close": pd.to_numeric([b["close"] for b in wb], errors="coerce")}).dropna()
+            # Today's bars are a session in progress, not a close: leave them to the live quote.
+            now_ny = pd.Timestamp.now(tz="America/New_York").tz_localize(None)
+            if now_ny.hour < 16:
+                wk = wk[wk["ts"].dt.normalize() < now_ny.normalize()]
             wk = wk.assign(date=wk["ts"].dt.normalize()).groupby("date")["close"].last().reset_index()
             out = pd.concat([out, wk.assign(ticker=ticker)[["ticker", "date", "close"]]])
         if os.environ.get("PUBLIC_DEBUG"):
             print("  Public WEEK keys:", list(wj)[:12], "bars:", len(wb))
-    last = j.get("lastRegularTradingSessionClose") or j.get("lastTradingSessionClose") or {}
+    last = j.get("lastRegularTradingSessionClose") or {}
     if last.get("close") and last.get("closeDate"):
         out = pd.concat([out, pd.DataFrame({"ticker": [ticker], "date": [pd.to_datetime(str(last["closeDate"])[:10])],
                                             "close": [float(last["close"])]})])
@@ -129,6 +133,34 @@ def fetch_history_public(ticker: str) -> pd.DataFrame:
     if out.empty:
         raise RuntimeError(f"Public returned no prices for {ticker}")
     return out
+
+
+_public_account: str | None = None
+
+
+def fetch_quote_public(symbol: str) -> dict | None:
+    """Latest trade from Public.com's quotes: {"price", "date", "time", "status"}, or None."""
+    global _public_account
+    try:
+        token = public_token()
+        if not token:
+            return None
+        h = {"Authorization": f"Bearer {token}"}
+        if _public_account is None:
+            a = requests.get(f"{PUBLIC_API}/userapigateway/trading/account", headers=h, timeout=20).json()
+            _public_account = (a.get("accounts") or [{}])[0].get("accountId")
+        r = requests.post(f"{PUBLIC_API}/userapigateway/marketdata/{_public_account}/quotes", headers=h, timeout=20,
+                          json={"instruments": [{"symbol": symbol.replace("-", "."), "type": "EQUITY"}]})
+        q = ((r.json() or {}).get("quotes") or [{}])[0]
+        price = q.get("last")
+        stamp = q.get("lastTimestamp") or q.get("timestamp")
+        if price in (None, "") or not stamp:
+            return None
+        ts = pd.Timestamp(stamp).tz_convert("America/New_York") if pd.Timestamp(stamp).tzinfo else pd.Timestamp(stamp)
+        return {"price": float(price), "date": ts.strftime("%Y-%m-%d"),
+                "time": ts.strftime("%-I:%M %p ET"), "status": "live"}
+    except Exception:
+        return None
 
 
 def daily_prices(ticker: str, start: str) -> tuple[pd.DataFrame, str]:
@@ -255,6 +287,8 @@ def main() -> int:
                 except Exception:
                     cap = None
                 quote = fetch_quote(symbol)
+            elif source == "public":
+                quote = fetch_quote_public(symbol)
             if cap is None and old_latest is not None and "market_cap" in old_latest:
                 prev = old_latest.loc[old_latest["ticker"] == ticker, "market_cap"].dropna()
                 cap = float(prev.iloc[0]) if len(prev) else None   # keep the last known value
