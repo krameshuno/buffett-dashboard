@@ -190,14 +190,14 @@ if _q and (str(v.get("price_date", ""))[:16] < f"{_q['date']} {_q['time']}"[:16]
 
 # The same tests and valuation at the share price on the latest 10-K's fiscal year-end, so
 # today's reading can be set beside the one the annual report alone would give.
-v10 = None
+v10, v10_error = None, None
 try:
     _last = d.dropna(subset=["price"]).iloc[-1]
     v10 = pd.Series(buffett.assess(ticker, v["name"], v["financial_type"], v.get("sector", ""), d,
                                    float(_last["price"]), f"{str(_last['fy_end'])[:10]} (fiscal year-end)",
                                    market_now)[1])
-except Exception:
-    v10 = None
+except Exception as _e:
+    v10, v10_error = None, f"{type(_e).__name__}: {_e}"[:200]
 
 d["fy_end"] = pd.to_datetime(d["fy_end"])
 fin = v["financial_type"] in ("bank", "insurer")
@@ -260,6 +260,8 @@ with T_VERDICT:
     st.markdown(v["headline"])
     if isinstance(v.get("notes"), str) and v["notes"]:
         st.caption(v["notes"])
+    if v10 is None and v10_error:
+        st.caption(f"The comparison with the 10-K year-end price could not be worked out ({v10_error}).")
     if v10 is not None:
         st.markdown("**Today's price vs. the 10-K's fiscal year-end price**")
         def _pct(x):
