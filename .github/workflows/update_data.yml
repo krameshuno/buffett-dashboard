@@ -141,7 +141,8 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "Update data $(date -u +%Y-%m-%d)"
-            git push
+            # The page rebuild may push at the same time (it only touches docs/), so rebase and retry.
+            for i in 1 2 3 4 5; do git pull --rebase -q -X ours origin main && git push && break; sleep $((i * 5)); done
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
