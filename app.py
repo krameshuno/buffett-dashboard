@@ -267,22 +267,22 @@ with T_VERDICT:
         def _num(x, f="{:.1f}"):
             return f.format(x) if pd.notna(x) else "n/a"
         cmp = pd.DataFrame({
-            "Measure": ["Share price", "Price as of", "Intrinsic value (base case)", "Price vs. intrinsic value",
+            "Measure": ["Share price", "Price as of", "Intrinsic value (base case)", "Intrinsic value vs. price",
                         "Buy-below price", "Price / earnings", "Price / book", "Earnings yield", "Verdict"],
             "At today's price": [fmt_money(v["price"]), str(v["price_date"]), fmt_money(v["iv_base"]),
-                                 _pct(100 * (v["price"] / v["iv_base"] - 1)) if pd.notna(v["iv_base"]) and v["iv_base"] else "n/a",
+                                 _pct(v["upside_pct"]),
                                  fmt_money(v["buy_below"]), _num(v["pe_now"]), _num(v["pb_now"]),
                                  _num(v["earnings_yield"], "{:.1f}%"), v["verdict"]],
             "At the 10-K year-end price": [fmt_money(v10["price"]), str(v10["price_date"]), fmt_money(v10["iv_base"]),
-                                           _pct(100 * (v10["price"] / v10["iv_base"] - 1)) if pd.notna(v10["iv_base"]) and v10["iv_base"] else "n/a",
+                                           _pct(v10["upside_pct"]),
                                            fmt_money(v10["buy_below"]), _num(v10["pe_now"]), _num(v10["pb_now"]),
                                            _num(v10["earnings_yield"], "{:.1f}%"), v10["verdict"]],
         })
         st.dataframe(cmp, hide_index=True, width="stretch")
         st.caption("Both columns use the same 10-K figures (earnings, book value, owner earnings), so intrinsic "
                    "value and the buy-below price match; what changes is the price, and with it the price ratios, "
-                   "how far the price sits from value, and the verdict. Positive means the price is above "
-                   "intrinsic value.")
+                   "how far the price sits from value, and the verdict. A negative \"intrinsic value vs. price\" "
+                   "means the price is above value (the same measure as the -35% under the intrinsic value card).")
     t = st.columns(3) + st.columns(3)
     t[0].metric("Share price", fmt_money(v["price"]), help=f"Price as of {v['price_date']} (Eastern). During "
                 "trading hours this is the last trade, delayed about 15 minutes; otherwise the closing price.")
