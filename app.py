@@ -126,6 +126,9 @@ search_labels.update({r.ticker: f"{r.ticker} · {r.name.title() if r.name.isuppe
                       for r in tick_list.itertuples() if r.ticker not in labels})
 
 default = order.index("KO") if "KO" in order else 0
+_q = str(st.query_params.get("ticker", "")).upper().strip()    # links from the fast pages: ?ticker=XYZ
+if _q and _q in (order + others):
+    default = (order + others).index(_q)
 ticker = st.selectbox("Search any company by ticker or name", order + others, index=default,
                       format_func=lambda t: search_labels.get(t, t),
                       help="Every company that files with the SEC. The watchlist (listed first) updates every "

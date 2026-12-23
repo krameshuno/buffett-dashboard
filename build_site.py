@@ -22,6 +22,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+APP_URL = "https://buffett-value-check.streamlit.app"
 OUT = ROOT / "docs" / "index.html"
 
 try:
@@ -208,6 +209,7 @@ def _fake_streamlit() -> types.ModuleType:
     st.sidebar = _sidebar
     st.session_state = {}
     st.secrets = {}
+    st.query_params = {}
     st.__getattr__ = lambda name: (lambda *a, **k: None)
     comps = types.ModuleType("streamlit.components")
     v1 = types.ModuleType("streamlit.components.v1")
@@ -276,9 +278,19 @@ def _run_app() -> str:
 def _doc(body: str, ticker: str, tickers: list, names: dict, prefix: str) -> str:
     opts = "".join(f'<option value="{t}"{" selected" if t == ticker else ""}>{html.escape(names.get(t, t))}</option>'
                    for t in tickers)
-    picker = (f'<label class="pick">Company <select onchange="location.href=\'{prefix}c/\'+this.value+\'.html\'+location.hash">'
-              f"{opts}</select></label><div class=\"cap\">The watchlist companies, updated every weekday. Any other "
-              f"company can be analyzed live in the full dashboard.</div>")
+    picker = (f'<label class="pick">Watchlist <select onchange="location.href=\'{prefix}c/\'+this.value+\'.html\'+location.hash">'
+              f'{opts}</select></label> <label class="pick">or search any company '
+              f'<input id="q" list="allco" placeholder="Ticker or company name" autocomplete="off"></label>'
+              f'<datalist id="allco"></datalist>'
+              f'<div class="cap">The {len(tickers)} watchlist companies open instantly here. Any other company '
+              f"(about 10,000 file with the SEC) opens in the live dashboard, which analyzes it from its 10-K "
+              f"filings in a few seconds.</div>"
+              f"<script>(()=>{{const W=new Set({json.dumps(tickers)}),q=document.getElementById('q'),dl=document.getElementById('allco');"
+              f"let loaded=false;q.addEventListener('focus',()=>{{if(loaded)return;loaded=true;"
+              f"fetch('{prefix}tickers.json').then(r=>r.json()).then(a=>{{dl.innerHTML=a.map(([t,n])=>`<option value=\"${{t}} · ${{n}}\">`).join('')}})}});"
+              f"const go=()=>{{const t=q.value.split(' · ')[0].trim().toUpperCase();if(!t)return;"
+              f"location.href=W.has(t)?'{prefix}c/'+t+'.html':'{APP_URL}/?ticker='+encodeURIComponent(t)}};"
+              f"q.addEventListener('change',go);q.addEventListener('keydown',e=>{{if(e.key==='Enter')go()}})}})()</script>")
     body = body.replace('<div id="company-picker"></div>', picker, 1)
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
@@ -304,6 +316,14 @@ def build() -> Path:
         if t == "KO":
             OUT.write_text(_doc(body, t, tickers, names, ""))
         print(f"  {t}")
+    import pandas as pd
+    lst = pd.read_csv(config.SEC_TICKERS_FILE) if config.SEC_TICKERS_FILE.exists() else pd.DataFrame()
+    if len(lst):
+        tcol = "ticker" if "ticker" in lst else lst.columns[0]
+        ncol = "name" if "name" in lst else ("title" if "title" in lst else lst.columns[1])
+        rows = lst[[tcol, ncol]].dropna().drop_duplicates(tcol)
+        (OUT.parent / "tickers.json").write_text(json.dumps(
+            [[str(t), str(n).title() if str(n).isupper() else str(n)] for t, n in rows.itertuples(index=False)]))
     if not OUT.exists():
         OUT.write_text((OUT.parent / "c" / f"{tickers[0]}.html").read_text().replace("../c/", "c/"))
     (OUT.parent / ".nojekyll").write_text("")
