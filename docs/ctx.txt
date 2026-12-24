@@ -1,0 +1,491 @@
+Watchlist companies (one row each):
+ticker,name,sector,price,price_date,latest_fy,quality_passed,quality_total,quality_grade,iv_bear,iv_base,iv_bull,buy_below,upside_pct,mos,valuation_grade,verdict,pe_now,pb_now,roe5,earnings_yield,growth_used,method,dam_value,dam_verdict,dam_upside_pct
+KO,Coca-Cola,Beverages,94.04,2026-12-24 10:50 AM ET,2025,11,13,Strong,44.96,60.9,75.54,39.58,-35.24,35,Expensive,"Wonderful company, wait for a better price",30.93,12.61,43.47,3.23,11.02,Owner earnings (discounted),29.29,Overvalued: pass,-68.86
+AAPL,Apple,Electronic Computers,344.72,2026-12-24 10:50 AM ET,2026,11,13,Strong,133.05,184.99,217.59,120.25,-46.34,35,Expensive,"Wonderful company, wait for a better price",38.39,45.27,163.7,2.6,12.0,Owner earnings (discounted),115.38,Overvalued: pass,-66.53
+AXP,American Express,Finance Services,306.26,2026-12-24 10:51 AM ET,2025,6,7,Strong,196.79,210.53,224.28,136.85,-31.26,35,Expensive,"Wonderful company, wait for a better price",19.91,6.37,33.64,5.02,,Justified price-to-book,112.32,Overvalued: pass,-63.33
+MCO,Moody's,"Services-Consumer Credit Reporting, Collection Agencies",483.18,2026-12-24 10:50 AM ET,2025,11,13,Strong,206.92,287.71,338.42,187.02,-40.45,35,Expensive,"Wonderful company, wait for a better price",35.35,21.44,66.97,2.83,12.0,Owner earnings (discounted),236.3,Overvalued: pass,-51.1
+OXY,Occidental Petroleum,Crude Petroleum & Natural Gas,52.43,2026-12-24 10:51 AM ET,2025,3,13,Weak,42.76,47.86,53.54,31.11,-8.72,35,Expensive,Pass: fails most tests,32.57,1.46,18.44,3.07,0.0,Owner earnings (discounted),28.24,Overvalued: pass,-46.13
+CVX,Chevron,Petroleum Refining,210.01,2026-12-24 10:50 AM ET,2025,8,13,Mixed,176.6,245.55,288.82,159.61,16.92,35,Fair price,No clear edge,31.68,2.09,13.44,3.16,12.0,Owner earnings (discounted),192.05,Fairly valued: no edge,-8.55
+KHC,Kraft Heinz,"Canned, Frozen & Preservd Fruit, Veg & Food Specialties",24.43,2026-12-24 10:51 AM ET,2025,3,11,Weak,,,,,,35,Not valued,Pass: fails most tests,,0.7,1.07,-20.18,0.0,Owner earnings (discounted),-3.25,Equity worth nothing on this story,-113.3
+PEP,PepsiCo,Beverages,140.87,2026-12-24 10:50 AM ET,2025,7,13,Mixed,98.24,119.11,144.14,77.42,-15.45,35,Expensive,"Pass: mixed quality, full price",23.48,9.48,50.31,4.26,6.94,Owner earnings (discounted),87.81,Overvalued: pass,-37.67
+PG,Procter & Gamble,"Soap, Detergents, Cleang Preparations, Perfumes, Cosmetics",175.69,2026-12-24 10:50 AM ET,2026,9,13,Mixed,91.36,105.04,120.66,68.28,-40.21,35,Expensive,"Pass: mixed quality, full price",26.54,7.84,30.88,3.77,5.01,Owner earnings (discounted),75.68,Overvalued: pass,-56.93
+CL,Colgate-Palmolive,"Perfumes, Cosmetics & Other Toilet Preparations",96.13,2026-12-24 10:51 AM ET,2025,8,13,Mixed,41.91,46.87,52.38,30.46,-51.25,35,Expensive,"Pass: mixed quality, full price",36.55,1443.95,687.22,2.74,3.98,Owner earnings (discounted),45.81,Overvalued: pass,-52.35
+HSY,Hershey,Sugar & Confectionery Products,173.83,2026-12-24 10:51 AM ET,2025,8,12,Mixed,150.18,207.79,246.87,135.06,19.54,35,Fair price,No clear edge,37.9,7.22,46.63,2.64,11.82,Owner earnings (discounted),165.29,Fairly valued: no edge,-4.91
+JNJ,Johnson & Johnson,Pharmaceutical Preparations,257.65,2026-12-24 10:51 AM ET,2025,11,13,Strong,197.07,274.02,322.3,178.11,6.35,35,Fair price,Wonderful company at a fair price,23.36,7.68,31.52,4.28,12.0,Owner earnings (discounted),94.68,Overvalued: pass,-63.25
+COST,Costco,Retail-Variety Stores,1050.52,2026-12-24 10:50 AM ET,2026,10,13,Strong,321.86,447.53,526.39,290.89,-57.4,35,Expensive,"Wonderful company, wait for a better price",50.6,13.04,29.5,1.98,12.0,Owner earnings (discounted),291.14,Overvalued: pass,-72.29
+WMT,Walmart,Retail-Variety Stores,124.36,2026-12-24 10:51 AM ET,2026,7,13,Mixed,35.46,42.96,51.95,27.92,-65.46,35,Expensive,"Pass: mixed quality, full price",45.55,10.01,19.16,2.2,6.91,Owner earnings (discounted),37.24,Overvalued: pass,-70.06
+HD,Home Depot,Retail-Lumber & Other Building Materials Dealers,332.76,2026-12-24 10:51 AM ET,2026,8,13,Mixed,246.03,328.63,419.46,213.61,-1.24,35,Expensive,"Pass: mixed quality, full price",23.38,25.84,935.84,4.28,10.5,Owner earnings (discounted),186.94,Overvalued: pass,-43.82
+LOW,Lowe's,Retail-Lumber & Other Building Materials Dealers,219.0,2026-12-24 10:51 AM ET,2026,6,13,Weak,217.0,301.72,354.89,196.12,37.78,35,Fair price,Pass: fails most tests,18.48,,,5.41,12.0,Owner earnings (discounted),91.07,Overvalued: pass,-58.42
+MCD,McDonald's,Retail-Eating  Places,286.4,2026-12-24 10:51 AM ET,2025,6,11,Mixed,189.95,248.46,323.64,161.5,-13.25,35,Expensive,"Pass: mixed quality, full price",23.97,,,4.17,9.73,Owner earnings (discounted),166.62,Overvalued: pass,-41.82
+NKE,Nike,Rubber & Plastics Footwear,33.18,2026-12-24 10:51 AM ET,2026,8,12,Mixed,38.32,42.84,47.88,27.85,29.11,35,Fair price,No clear edge,15.8,3.31,32.65,6.33,4.0,Owner earnings (discounted),35.42,Modestly undervalued: lean buy,6.73
+V,Visa,"Services-Business Services, NEC",446.42,2026-12-24 10:51 AM ET,2026,9,11,Strong,216.15,300.54,353.5,195.35,-32.68,35,Expensive,"Wonderful company, wait for a better price",32.24,20.99,50.73,3.1,12.0,Owner earnings (discounted),368.72,Fairly valued: no edge,-17.41
+MA,Mastercard,"Services-Business Services, NEC",682.35,2026-12-24 10:51 AM ET,2025,11,12,Strong,254.29,353.58,415.88,229.82,-48.18,35,Expensive,"Wonderful company, wait for a better price",41.3,79.9,168.88,2.42,12.0,Owner earnings (discounted),512.81,Overvalued: pass,-24.85
+MSFT,Microsoft,Services-Prepackaged Software,463.86,2026-12-24 10:51 AM ET,2026,13,13,Strong,251.47,349.66,411.27,227.28,-24.62,35,Expensive,"Wonderful company, wait for a better price",25.84,7.81,38.09,3.87,12.0,Owner earnings (discounted),323.0,Overvalued: pass,-30.37
+GOOGL,Alphabet,"Services-Computer Programming, Data Processing, Etc.",291.96,2026-12-24 10:51 AM ET,2025,12,13,Strong,142.88,198.66,233.67,129.13,-31.96,35,Expensive,"Wonderful company, wait for a better price",27.01,8.6,30.33,3.7,12.0,Owner earnings (discounted),195.98,Overvalued: pass,-32.88
+AMZN,Amazon,Retail-Catalog & Mail-Order Houses,274.0,2026-12-24 10:51 AM ET,2025,9,13,Mixed,90.42,125.72,147.87,81.72,-54.12,35,Expensive,"Pass: mixed quality, full price",38.21,7.22,18.19,2.62,12.0,Owner earnings (discounted),63.58,Overvalued: pass,-76.8
+META,Meta Platforms,"Services-Computer Programming, Data Processing, Etc.",739.54,2026-12-24 10:51 AM ET,2025,11,13,Strong,360.61,501.4,589.75,325.91,-32.2,35,Expensive,"Wonderful company, wait for a better price",31.48,8.76,29.01,3.18,12.0,Owner earnings (discounted),646.97,Fairly valued: no edge,-12.52
+NVDA,NVIDIA,Semiconductors & Related Devices,142.42,2026-12-24 10:51 AM ET,2026,12,13,Strong,52.44,72.91,85.76,47.39,-48.8,35,Expensive,"Wonderful company, wait for a better price",29.06,22.2,74.98,3.44,12.0,Owner earnings (discounted),138.28,Fairly valued: no edge,-2.9
+ORCL,Oracle,Services-Prepackaged Software,119.82,2026-12-24 10:51 AM ET,2026,7,12,Mixed,80.64,112.13,131.88,72.88,-6.42,35,Expensive,"Pass: mixed quality, full price",20.55,8.21,117.92,4.87,12.0,Owner earnings (discounted),42.19,Overvalued: pass,-64.79
+ADBE,Adobe,Services-Prepackaged Software,209.4,2026-12-24 10:51 AM ET,2025,9,13,Mixed,260.8,362.62,426.52,235.7,73.17,35,Below buy-below price,"Cheap, but is the moat real?",12.54,7.69,38.92,7.98,12.0,Owner earnings (discounted),320.86,Undervalued: buy,53.23
+TXN,Texas Instruments,Semiconductors & Related Devices,297.29,2026-12-24 10:51 AM ET,2025,9,13,Mixed,90.01,109.57,133.11,71.22,-63.14,35,Expensive,"Pass: mixed quality, full price",54.55,16.68,46.32,1.83,7.08,Owner earnings (discounted),65.96,Overvalued: pass,-77.81
+UNP,Union Pacific,"Railroads, Line-Haul Operating",290.12,2026-12-24 10:51 AM ET,2025,5,12,Weak,156.8,176.84,199.31,114.95,-39.04,35,Expensive,Pass: fails most tests,24.22,9.36,45.08,4.13,4.31,Owner earnings (discounted),128.95,Overvalued: pass,-55.55
+INTC,Intel,Semiconductors & Related Devices,57.98,2026-12-24 10:51 AM ET,2025,5,11,Weak,,,,,,35,Not valued,Pass: fails most tests,,2.3,2.75,-0.1,0.0,Owner earnings (discounted),-2.97,Equity worth nothing on this story,-105.12
+F,Ford Motor,Motor Vehicles & Passenger Car Bodies,12.74,2026-12-24 10:51 AM ET,2025,3,12,Weak,6.19,7.13,8.21,4.64,-44.02,35,Expensive,Pass: fails most tests,,1.41,8.85,-16.17,-5.0,Owner earnings (discounted),-5.66,Equity worth nothing on this story,-144.4
+JPM,JPMorgan Chase,National Commercial Banks,311.55,2026-12-24 10:51 AM ET,2025,7,7,Strong,201.8,239.02,276.26,155.37,-23.28,35,Expensive,"Wonderful company, wait for a better price",15.56,2.39,15.84,6.43,,Justified price-to-book,171.05,Overvalued: pass,-45.1
+BAC,Bank of America,National Commercial Banks,47.3,2026-12-24 10:51 AM ET,2025,3,7,Weak,28.99,40.27,51.55,26.18,-14.85,35,Expensive,Pass: fails most tests,12.41,1.2,10.14,8.06,,Justified price-to-book,41.99,Overvalued: pass,-11.22
+CB,Chubb,"Fire, Marine & Casualty Insurance",361.52,2026-12-24 10:51 AM ET,2025,4,6,Mixed,238.84,291.32,343.81,189.36,-19.42,35,Expensive,"Pass: mixed quality, full price",14.08,1.97,14.1,7.1,,Justified price-to-book,240.27,Overvalued: pass,-33.54
+
+
+Buffett test results (passed True/False):
+ticker,group,name,rule,value,passed
+KO,Moat,Return on equity,15% or more in 8 of 10 years,9 of 10 years (latest 46%),True
+KO,Moat,Return on invested capital,12% or more in 8 of 10 years,8 of 10 years (latest 18%),True
+KO,Moat,Gross margin,40% or more (10-year median),61%,True
+KO,Moat,Net profit margin,10% or more (10-year median),23%,True
+KO,Moat,Capital spending / net income,50% or less (10-year median),18%,True
+KO,Moat,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 5,False
+KO,Financial strength,Years of earnings to repay debt,4 years or fewer,3.5 years,True
+KO,Financial strength,Debt / equity,0.5 or less,1.41,False
+KO,Financial strength,Interest coverage,Operating income 8x interest or more,8.3x,True
+KO,Financial strength,Current ratio,1.0 or more,1.46,True
+KO,Management,Share count,Flat or falling over 10 years,-2% over 10 years,True
+KO,Management,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$4.66 of market value per $1 retained,True
+KO,Management,Return on retained earnings,12% or more over 5 years,39%,True
+AAPL,Moat,Return on equity,15% or more in 8 of 10 years,10 of 10 years (latest 142%),True
+AAPL,Moat,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 90%),True
+AAPL,Moat,Gross margin,40% or more (10-year median),43%,True
+AAPL,Moat,Net profit margin,10% or more (10-year median),25%,True
+AAPL,Moat,Capital spending / net income,50% or less (10-year median),12%,True
+AAPL,Moat,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 2,True
+AAPL,Financial strength,Years of earnings to repay debt,4 years or fewer,0.6 years,True
+AAPL,Financial strength,Debt / equity,0.5 or less,0.71,False
+AAPL,Financial strength,Interest coverage,Operating income 8x interest or more,Little debt,True
+AAPL,Financial strength,Current ratio,1.0 or more,1.02,True
+AAPL,Management,Share count,Flat or falling over 10 years,-33% over 10 years,True
+AAPL,Management,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$5.55 of market value per $1 retained,True
+AAPL,Management,Return on retained earnings,12% or more over 5 years,11%,False
+AXP,Moat,Return on equity,10% or more in 8 of 10 years,10 of 10 years (latest 34%),True
+AXP,Moat,Return on assets,1% or more (10-year median),3.40%,True
+AXP,Moat,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 4,False
+AXP,Financial strength,Book value per share growth,6% a year or more,8.8% a year,True
+AXP,Management,Share count,Flat or falling over 10 years,-31% over 10 years,True
+AXP,Management,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$4.68 of market value per $1 retained,True
+AXP,Management,Return on retained earnings,12% or more over 5 years,24%,True
+MCO,Moat,Return on equity,15% or more in 8 of 10 years,8 of 8 years (latest 65%),True
+MCO,Moat,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 31%),True
+MCO,Moat,Gross margin,40% or more (10-year median),72%,True
+MCO,Moat,Net profit margin,10% or more (10-year median),29%,True
+MCO,Moat,Capital spending / net income,50% or less (10-year median),11%,True
+MCO,Moat,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 2,True
+MCO,Financial strength,Years of earnings to repay debt,4 years or fewer,2.8 years,True
+MCO,Financial strength,Debt / equity,0.5 or less,1.73,False
+MCO,Financial strength,Interest coverage,Operating income 8x interest or more,15.7x,True
+MCO,Financial strength,Current ratio,1.0 or more,1.74,True
+MCO,Management,Share count,Flat or falling over 10 years,-12% over 10 years,True
+MCO,Management,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$5.64 of market value per $1 retained,True
+MCO,Management,Return on retained earnings,12% or more over 5 years,11%,False
+OXY,Moat,Return on equity,15% or more in 8 of 10 years,3 of 10 years (latest 5%),False
+OXY,Moat,Return on invested capital,12% or more in 8 of 10 years,2 of 10 years (latest 5%),False
+OXY,Moat,Gross margin,40% or more (10-year median),87%,True
+OXY,Moat,Net profit margin,10% or more (10-year median),10%,False
+OXY,Moat,Capital spending / net income,50% or less (10-year median),124%,False
+OXY,Moat,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 5,False
+OXY,Financial strength,Years of earnings to repay debt,4 years or fewer,13.3 years,False
+OXY,Financial strength,Debt / equity,0.5 or less,0.59,False
+OXY,Financial strength,Interest coverage,Operating income 8x interest or more,3.9x,False
+OXY,Financial strength,Current ratio,1.0 or more,0.94,False
+OXY,Management,Share count,Flat or falling over 10 years,+31% over 10 years,False
+OXY,Management,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$1.34 of market value per $1 retained,True
+OXY,Management,Return on retained earnings,12% or more over 5 years,122%,True
+CVX,Moat,Return on equity,15% or more in 8 of 10 years,1 of 10 years (latest 7%),False
+CVX,Moat,Return on invested capital,12% or more in 8 of 10 years,2 of 10 years (latest 7%),False
+CVX,Moat,Gross margin,40% or more (10-year median),43%,True
+CVX,Moat,Net profit margin,10% or more (10-year median),8%,False
+CVX,Moat,Capital spending / net income,50% or less (10-year median),93%,False
+CVX,Moat,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 6,False
+CVX,Financial strength,Years of earnings to repay debt,4 years or fewer,3.3 years,True
+CVX,Financial strength,Debt / equity,0.5 or less,0.22,True
+CVX,Financial strength,Interest coverage,Operating income 8x interest or more,17.2x,True
+CVX,Financial strength,Current ratio,1.0 or more,1.15,True
+CVX,Management,Share count,Flat or falling over 10 years,-1% over 10 years,True
+CVX,Management,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$2.66 of market value per $1 retained,True
+CVX,Management,Return on retained earnings,12% or more over 5 years,40%,True
+KHC,Moat,Return on equity,15% or more in 8 of 10 years,1 of 10 years (latest -13%),False
+KHC,Moat,Return on invested capital,12% or more in 8 of 10 years,0 of 10 years (latest -7%),False
+KHC,Moat,Gross margin,40% or more (10-year median),34%,False
+KHC,Moat,Net profit margin,10% or more (10-year median),8%,False
+KHC,Moat,Capital spending / net income,50% or less (10-year median),38%,True
+KHC,Moat,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Down over 10 years; fell in 4,False
+KHC,Financial strength,Years of earnings to repay debt,4 years or fewer,Loss in the latest year,False
+KHC,Financial strength,Debt / equity,0.5 or less,0.51,False
+KHC,Financial strength,Interest coverage,Operating income 8x interest or more,-4.9x,False
+KHC,Financial strength,Current ratio,1.0 or more,1.15,True
+KHC,Management,Share count,Flat or falling over 10 years,+1% over 10 years,True
+KHC,Management,The $1 test (5 years),Each $1 retained adds $1 of market value,,
+KHC,Management,Return on retained earnings,12% or more,,
+PEP,Moat,Return on equity,15% or more in 8 of 10 years,10 of 10 years (latest 43%),True
+PEP,Moat,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 17%),True
+PEP,Moat,Gross margin,40% or more (10-year median),55%,True
+PEP,Moat,Net profit margin,10% or more (10-year median),10%,True
+PEP,Moat,Capital spending / net income,50% or less (10-year median),58%,False
+PEP,Moat,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 4,False
+PEP,Financial strength,Years of earnings to repay debt,4 years or fewer,5.6 years,False
+PEP,Financial strength,Debt / equity,0.5 or less,2.27,False
+PEP,Financial strength,Interest coverage,Operating income 8x interest or more,10.3x,True
+PEP,Financial strength,Current ratio,1.0 or more,0.85,False
+PEP,Management,Share count,Flat or falling over 10 years,-8% over 10 years,True
+PEP,Management,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$-0.46 of market value per $1 retained,False
+PEP,Management,Return on retained earnings,12% or more over 5 years,12%,True
+PG,Moat,Return on equity,15% or more in 8 of 10 years,9 of 10 years (latest 30%),True
+PG,Moat,Return on invested capital,12% or more in 8 of 10 years,9 of 10 years (latest 20%),True
+PG,Moat,Gross margin,40% or more (10-year median),50%,True
+PG,Moat,Net profit margin,10% or more (10-year median),18%,True
+PG,Moat,Capital spending / net income,50% or less (10-year median),23%,True
+PG,Moat,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 2,True
+PG,Financial strength,Years of earnings to repay debt,4 years or fewer,2.1 years,True
+PG,Financial strength,Debt / equity,0.5 or less,0.63,False
+PG,Financial strength,Interest coverage,Operating income 8x interest or more,22.5x,True
+PG,Financial strength,Current ratio,1.0 or more,0.68,False
+PG,Management,Share count,Flat or falling over 10 years,-15% over 10 years,True
+PG,Management,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$0.35 of market value per $1 retained,False
+PG,Management,Return on retained earnings,12% or more over 5 years,10%,False
+CL,Moat,Return on equity,15% or more in 8 of 10 years,7 of 7 years (latest 1603%),True
+CL,Moat,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 38%),True
+CL,Moat,Gross margin,40% or more (10-year median),60%,True
+CL,Moat,Net profit margin,10% or more (10-year median),14%,True
+CL,Moat,Capital spending / net income,50% or less (10-year median),25%,True
+CL,Moat,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 4,False
+CL,Financial strength,Years of earnings to repay debt,4 years or fewer,3.7 years,True
+CL,Financial strength,Debt / equity,0.5 or less,145.17,False
+CL,Financial strength,Interest coverage,Operating income 8x interest or more,12.4x,True
+CL,Financial strength,Current ratio,1.0 or more,0.83,False
+CL,Management,Share count,Flat or falling over 10 years,-11% over 10 years,True
+CL,Management,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$-3.47 of market value per $1 retained,False
+CL,Management,Return on retained earnings,12% or more over 5 years,-17%,False
+HSY,Moat,Return on equity,15% or more in 8 of 10 years,10 of 10 years (latest 19%),True
+HSY,Moat,Return on invested capital,12% or more in 8 of 10 years,9 of 10 years (latest 12%),True
+HSY,Moat,Gross margin,40% or more (10-year median),45%,True
+HSY,Moat,Net profit margin,10% or more (10-year median),15%,True
+HSY,Moat,Capital spending / net income,50% or less (10-year median),33%,True
+HSY,Moat,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 2,True
+HSY,Financial strength,Years of earnings to repay debt,4 years or fewer,6.1 years,False
+HSY,Financial strength,Debt / equity,0.5 or less,1.17,False
+HSY,Financial strength,Interest coverage,Operating income 8x interest or more,6.4x,False
+HSY,Financial strength,Current ratio,1.0 or more,1.19,True
+HSY,Management,Share count,Flat or falling over 10 years,Not reported,
+HSY,Management,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$1.72 of market value per $1 retained,True
+HSY,Management,Return on retained earnings,12% or more over 5 years,-11%,False
+JNJ,Moat,Return on equity,15% or more in 8 of 10 years,9 of 10 years (latest 35%),True
+JNJ,Moat,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 28%),True
+JNJ,Moat,Gross margin,40% or more (10-year median),68%,True
+JNJ,Moat,Net profit margin,10% or more (10-year median),21%,True
+JNJ,Moat,Capital spending / net income,50% or less (10-year median),23%,True
+JNJ,Moat,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 4,False
+JNJ,Financial strength,Years of earnings to repay debt,4 years or fewer,1.9 years,True
+JNJ,Financial strength,Debt / equity,0.5 or less,0.61,False
+JNJ,Financial strength,Interest coverage,Operating income 8x interest or more,34.6x,True
+JNJ,Financial strength,Current ratio,1.0 or more,1.03,True
+JNJ,Management,Share count,Flat or falling over 10 years,-14% over 10 years,True
+JNJ,Management,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$1.50 of market value per $1 retained,True
+JNJ,Management,Return on retained earnings,12% or more over 5 years,25%,True
+COST,Moat,Return on equity,15% or more in 8 of 10 years,10 of 10 years (latest 28%),True
+COST,Moat,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 41%),True
+COST,Moat,Gross margin,40% or more (10-year median),13%,False
+COST,Moat,Net profit margin,10% or more (10-year median),3%,False
+COST,Moat,Capital spending / net income,50% or less (10-year median),70%,False
+COST,Moat,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 0,True
+COST,Financial strength,Years of earnings to repay debt,4 years or fewer,0.7 years,True
+COST,Financial strength,Debt / equity,0.5 or less,0.17,True
+COST,Financial strength,Interest coverage,Operating income 8x interest or more,80.6x,True
+COST,Financial strength,Current ratio,1.0 or more,1.06,True
+COST,Management,Share count,Flat or falling over 10 years,+1% over 10 years,True
+COST,Management,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$10.79 of market value per $1 retained,True
+COST,Management,Return on retained earnings,12% or more over 5 years,21%,True
+WMT,Moat,Return on equity,15% or more in 8 of 10 years,7 of 10 years (latest 23%),False
+WMT,Moat,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 18%),True
+WMT,Moat,Gross margin,40% or more (10-year median),25%,False
+WMT,Moat,Net profit margin,10% or more (10-year median),2%,False
+WMT,Moat,Capital spending / net income,50% or less (10-year median),112%,False
+WMT,Moat,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 5,False
+WMT,Financial strength,Years of earnings to repay debt,4 years or fewer,2.0 years,True
+WMT,Financial strength,Debt / equity,0.5 or less,0.45,True
+WMT,Financial strength,Interest coverage,Operating income 8x interest or more,12.9x,True
+WMT,Financial strength,Current ratio,1.0 or more,0.79,False
+WMT,Management,Share count,Flat or falling over 10 years,-17% over 10 years,True
+WMT,Management,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$11.21 of market value per $1 retained,True
+WMT,Management,Return on retained earnings,12% or more over 5 years,19%,True
+HD,Moat,Return on equity,15% or more in 8 of 10 years,7 of 7 years (latest 146%),True
+HD,Moat,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 26%),True
+HD,Moat,Gross margin,40% or more (10-year median),34%,False
+HD,Moat,Net profit margin,10% or more (10-year median),10%,False
+HD,Moat,Capital spending / net income,50% or less (10-year median),22%,True
+HD,Moat,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 3,False
+HD,Financial strength,Years of earnings to repay debt,4 years or fewer,3.8 years,True
+HD,Financial strength,Debt / equity,0.5 or less,4.20,False
+HD,Financial strength,Interest coverage,Operating income 8x interest or more,8.7x,True
+HD,Financial strength,Current ratio,1.0 or more,1.06,True
+HD,Management,Share count,Flat or falling over 10 years,-22% over 10 years,True
+HD,Management,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$2.22 of market value per $1 retained,True
+HD,Management,Return on retained earnings,12% or more over 5 years,6%,False
+LOW,Moat,Return on equity,15% or more in 8 of 10 years,5 of 5 years (latest 342%),True
+LOW,Moat,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 32%),True
+LOW,Moat,Gross margin,40% or more (10-year median),33%,False
+LOW,Moat,Net profit margin,10% or more (10-year median),7%,False
+LOW,Moat,Capital spending / net income,50% or less (10-year median),32%,True
+LOW,Moat,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 4,False
+LOW,Financial strength,Years of earnings to repay debt,4 years or fewer,6.0 years,False
+LOW,Financial strength,Debt / equity,0.5 or less,Negative equity,False
+LOW,Financial strength,Interest coverage,Operating income 8x interest or more,7.2x,False
+LOW,Financial strength,Current ratio,1.0 or more,1.08,True
+LOW,Management,Share count,Flat or falling over 10 years,-40% over 10 years,True
+LOW,Management,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$1.01 of market value per $1 retained,True
+LOW,Management,Return on retained earnings,12% or more over 5 years,10%,False
+MCD,Moat,Return on equity,15% or more in 8 of 10 years,Negative equity,
+MCD,Moat,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 27%),True
+MCD,Moat,Gross margin,40% or more (10-year median),Not reported,
+MCD,Moat,Net profit margin,10% or more (10-year median),28%,True
+MCD,Moat,Capital spending / net income,50% or less (10-year median),35%,True
+MCD,Moat,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 3,False
+MCD,Financial strength,Years of earnings to repay debt,4 years or fewer,4.8 years,False
+MCD,Financial strength,Debt / equity,0.5 or less,Negative equity,False
+MCD,Financial strength,Interest coverage,Operating income 8x interest or more,7.8x,False
+MCD,Financial strength,Current ratio,1.0 or more,0.95,False
+MCD,Management,Share count,Flat or falling over 10 years,-24% over 10 years,True
+MCD,Management,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$3.76 of market value per $1 retained,True
+MCD,Management,Return on retained earnings,12% or more over 5 years,25%,True
+NKE,Moat,Return on equity,15% or more in 8 of 10 years,10 of 10 years (latest 22%),True
+NKE,Moat,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 21%),True
+NKE,Moat,Gross margin,40% or more (10-year median),44%,True
+NKE,Moat,Net profit margin,10% or more (10-year median),10%,True
+NKE,Moat,Capital spending / net income,50% or less (10-year median),21%,True
+NKE,Moat,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Down over 10 years; fell in 5,False
+NKE,Financial strength,Years of earnings to repay debt,4 years or fewer,2.6 years,True
+NKE,Financial strength,Debt / equity,0.5 or less,0.53,False
+NKE,Financial strength,Interest coverage,Operating income 8x interest or more,Not reported,
+NKE,Financial strength,Current ratio,1.0 or more,1.96,True
+NKE,Management,Share count,Flat or falling over 10 years,-15% over 10 years,True
+NKE,Management,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$-12.17 of market value per $1 retained,False
+NKE,Management,Return on retained earnings,12% or more over 5 years,-18%,False
+V,Moat,Return on equity,15% or more in 8 of 10 years,10 of 10 years (latest 64%),True
+V,Moat,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 52%),True
+V,Moat,Gross margin,40% or more (10-year median),Not reported,
+V,Moat,Net profit margin,10% or more (10-year median),51%,True
+V,Moat,Capital spending / net income,50% or less (10-year median),7%,True
+V,Moat,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 1,True
+V,Financial strength,Years of earnings to repay debt,4 years or fewer,0.9 years,True
+V,Financial strength,Debt / equity,0.5 or less,0.61,False
+V,Financial strength,Interest coverage,Operating income 8x interest or more,37.1x,True
+V,Financial strength,Current ratio,1.0 or more,0.97,False
+V,Management,Share count,Flat or falling over 10 years,Not reported,
+V,Management,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$3.09 of market value per $1 retained,True
+V,Management,Return on retained earnings,12% or more over 5 years,15%,True
+MA,Moat,Return on equity,15% or more in 8 of 10 years,10 of 10 years (latest 210%),True
+MA,Moat,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 94%),True
+MA,Moat,Gross margin,40% or more (10-year median),Not reported,
+MA,Moat,Net profit margin,10% or more (10-year median),45%,True
+MA,Moat,Capital spending / net income,50% or less (10-year median),5%,True
+MA,Moat,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 2,True
+MA,Financial strength,Years of earnings to repay debt,4 years or fewer,1.3 years,True
+MA,Financial strength,Debt / equity,0.5 or less,2.46,False
+MA,Financial strength,Interest coverage,Operating income 8x interest or more,26.2x,True
+MA,Financial strength,Current ratio,1.0 or more,1.03,True
+MA,Management,Share count,Flat or falling over 10 years,-20% over 10 years,True
+MA,Management,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$3.56 of market value per $1 retained,True
+MA,Management,Return on retained earnings,12% or more over 5 years,20%,True
+MSFT,Moat,Return on equity,15% or more in 8 of 10 years,10 of 10 years (latest 34%),True
+MSFT,Moat,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 31%),True
+MSFT,Moat,Gross margin,40% or more (10-year median),68%,True
+MSFT,Moat,Net profit margin,10% or more (10-year median),35%,True
+MSFT,Moat,Capital spending / net income,50% or less (10-year median),37%,True
+MSFT,Moat,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 1,True
+MSFT,Financial strength,Years of earnings to repay debt,4 years or fewer,0.3 years,True
+MSFT,Financial strength,Debt / equity,0.5 or less,0.09,True
+MSFT,Financial strength,Interest coverage,Operating income 8x interest or more,50.9x,True
+MSFT,Financial strength,Current ratio,1.0 or more,1.23,True
+MSFT,Management,Share count,Flat or falling over 10 years,-7% over 10 years,True
+MSFT,Management,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$2.13 of market value per $1 retained,True
+MSFT,Management,Return on retained earnings,12% or more over 5 years,21%,True
+GOOGL,Moat,Return on equity,15% or more in 8 of 10 years,9 of 10 years (latest 36%),True
+GOOGL,Moat,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 29%),True
+GOOGL,Moat,Gross margin,40% or more (10-year median),57%,True
+GOOGL,Moat,Net profit margin,10% or more (10-year median),22%,True
+GOOGL,Moat,Capital spending / net income,50% or less (10-year median),54%,False
+GOOGL,Moat,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 9 years; fell in 2,True
+GOOGL,Financial strength,Years of earnings to repay debt,4 years or fewer,0.4 years,True
+GOOGL,Financial strength,Debt / equity,0.5 or less,0.12,True
+GOOGL,Financial strength,Interest coverage,Operating income 8x interest or more,175.3x,True
+GOOGL,Financial strength,Current ratio,1.0 or more,2.01,True
+GOOGL,Management,Share count,Flat or falling over 10 years,-13% over 9 years,True
+GOOGL,Management,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$6.19 of market value per $1 retained,True
+GOOGL,Management,Return on retained earnings,12% or more over 5 years,24%,True
+AMZN,Moat,Return on equity,15% or more in 8 of 10 years,7 of 10 years (latest 22%),False
+AMZN,Moat,Return on invested capital,12% or more in 8 of 10 years,9 of 10 years (latest 20%),True
+AMZN,Moat,Gross margin,40% or more (10-year median),42%,True
+AMZN,Moat,Net profit margin,10% or more (10-year median),5%,False
+AMZN,Moat,Capital spending / net income,50% or less (10-year median),173%,False
+AMZN,Moat,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 1,True
+AMZN,Financial strength,Years of earnings to repay debt,4 years or fewer,0.9 years,True
+AMZN,Financial strength,Debt / equity,0.5 or less,0.17,True
+AMZN,Financial strength,Interest coverage,Operating income 8x interest or more,35.2x,True
+AMZN,Financial strength,Current ratio,1.0 or more,1.05,True
+AMZN,Management,Share count,Flat or falling over 10 years,+13% over 10 years,False
+AMZN,Management,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$4.33 of market value per $1 retained,True
+AMZN,Management,Return on retained earnings,12% or more over 5 years,27%,True
+META,Moat,Return on equity,15% or more in 8 of 10 years,10 of 10 years (latest 30%),True
+META,Moat,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 29%),True
+META,Moat,Gross margin,40% or more (10-year median),82%,True
+META,Moat,Net profit margin,10% or more (10-year median),34%,True
+META,Moat,Capital spending / net income,50% or less (10-year median),61%,False
+META,Moat,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 3,False
+META,Financial strength,Years of earnings to repay debt,4 years or fewer,1.0 years,True
+META,Financial strength,Debt / equity,0.5 or less,0.27,True
+META,Financial strength,Interest coverage,Operating income 8x interest or more,71.5x,True
+META,Financial strength,Current ratio,1.0 or more,2.60,True
+META,Management,Share count,Flat or falling over 10 years,-10% over 10 years,True
+META,Management,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$4.29 of market value per $1 retained,True
+META,Management,Return on retained earnings,12% or more over 5 years,17%,True
+NVDA,Moat,Return on equity,15% or more in 8 of 10 years,10 of 10 years (latest 101%),True
+NVDA,Moat,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 94%),True
+NVDA,Moat,Gross margin,40% or more (10-year median),62%,True
+NVDA,Moat,Net profit margin,10% or more (10-year median),33%,True
+NVDA,Moat,Capital spending / net income,50% or less (10-year median),5%,True
+NVDA,Moat,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 2,True
+NVDA,Financial strength,Years of earnings to repay debt,4 years or fewer,0.1 years,True
+NVDA,Financial strength,Debt / equity,0.5 or less,0.05,True
+NVDA,Financial strength,Interest coverage,Operating income 8x interest or more,503.4x,True
+NVDA,Financial strength,Current ratio,1.0 or more,3.91,True
+NVDA,Management,Share count,Flat or falling over 10 years,+8% over 10 years,False
+NVDA,Management,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$18.28 of market value per $1 retained,True
+NVDA,Management,Return on retained earnings,12% or more over 5 years,50%,True
+ORCL,Moat,Return on equity,15% or more in 8 of 10 years,7 of 8 years (latest 54%),True
+ORCL,Moat,Return on invested capital,12% or more in 8 of 10 years,9 of 10 years (latest 13%),True
+ORCL,Moat,Gross margin,40% or more (10-year median),Not reported,
+ORCL,Moat,Net profit margin,10% or more (10-year median),23%,True
+ORCL,Moat,Capital spending / net income,50% or less (10-year median),57%,False
+ORCL,Moat,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 2,True
+ORCL,Financial strength,Years of earnings to repay debt,4 years or fewer,7.6 years,False
+ORCL,Financial strength,Debt / equity,0.5 or less,3.05,False
+ORCL,Financial strength,Interest coverage,Operating income 8x interest or more,4.5x,False
+ORCL,Financial strength,Current ratio,1.0 or more,1.11,True
+ORCL,Management,Share count,Flat or falling over 10 years,-32% over 10 years,True
+ORCL,Management,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$12.66 of market value per $1 retained,True
+ORCL,Management,Return on retained earnings,12% or more over 5 years,11%,False
+ADBE,Moat,Return on equity,15% or more in 8 of 10 years,10 of 10 years (latest 55%),True
+ADBE,Moat,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 62%),True
+ADBE,Moat,Gross margin,40% or more (10-year median),87%,True
+ADBE,Moat,Net profit margin,10% or more (10-year median),27%,True
+ADBE,Moat,Capital spending / net income,50% or less (10-year median),9%,True
+ADBE,Moat,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 1,True
+ADBE,Financial strength,Years of earnings to repay debt,4 years or fewer,0.9 years,True
+ADBE,Financial strength,Debt / equity,0.5 or less,0.53,False
+ADBE,Financial strength,Interest coverage,Operating income 8x interest or more,33.1x,True
+ADBE,Financial strength,Current ratio,1.0 or more,1.00,False
+ADBE,Management,Share count,Flat or falling over 10 years,-16% over 10 years,True
+ADBE,Management,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$-3.43 of market value per $1 retained,False
+ADBE,Management,Return on retained earnings,12% or more over 5 years,10%,False
+TXN,Moat,Return on equity,15% or more in 8 of 10 years,10 of 10 years (latest 30%),True
+TXN,Moat,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 19%),True
+TXN,Moat,Gross margin,40% or more (10-year median),64%,True
+TXN,Moat,Net profit margin,10% or more (10-year median),35%,True
+TXN,Moat,Capital spending / net income,50% or less (10-year median),26%,True
+TXN,Moat,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 3,False
+TXN,Financial strength,Years of earnings to repay debt,4 years or fewer,2.8 years,True
+TXN,Financial strength,Debt / equity,0.5 or less,0.86,False
+TXN,Financial strength,Interest coverage,Operating income 8x interest or more,11.1x,True
+TXN,Financial strength,Current ratio,1.0 or more,4.35,True
+TXN,Management,Share count,Flat or falling over 10 years,-12% over 10 years,True
+TXN,Management,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$0.81 of market value per $1 retained,False
+TXN,Management,Return on retained earnings,12% or more over 5 years,-5%,False
+UNP,Moat,Return on equity,15% or more in 8 of 10 years,10 of 10 years (latest 40%),True
+UNP,Moat,Return on invested capital,12% or more in 8 of 10 years,10 of 10 years (latest 16%),True
+UNP,Moat,Gross margin,40% or more (10-year median),Not reported,
+UNP,Moat,Net profit margin,10% or more (10-year median),28%,True
+UNP,Moat,Capital spending / net income,50% or less (10-year median),54%,False
+UNP,Moat,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 4,False
+UNP,Financial strength,Years of earnings to repay debt,4 years or fewer,4.5 years,False
+UNP,Financial strength,Debt / equity,0.5 or less,1.72,False
+UNP,Financial strength,Interest coverage,Operating income 8x interest or more,7.5x,False
+UNP,Financial strength,Current ratio,1.0 or more,0.91,False
+UNP,Management,Share count,Flat or falling over 10 years,-31% over 10 years,True
+UNP,Management,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$-0.13 of market value per $1 retained,False
+UNP,Management,Return on retained earnings,12% or more over 5 years,14%,True
+INTC,Moat,Return on equity,15% or more in 8 of 10 years,5 of 10 years (latest -0%),False
+INTC,Moat,Return on invested capital,12% or more in 8 of 10 years,6 of 10 years (latest -1%),False
+INTC,Moat,Gross margin,40% or more (10-year median),56%,True
+INTC,Moat,Net profit margin,10% or more (10-year median),16%,True
+INTC,Moat,Capital spending / net income,50% or less (10-year median),94%,False
+INTC,Moat,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Down over 10 years; fell in 6,False
+INTC,Financial strength,Years of earnings to repay debt,4 years or fewer,Loss in the latest year,False
+INTC,Financial strength,Debt / equity,0.5 or less,0.41,True
+INTC,Financial strength,Interest coverage,Operating income 8x interest or more,-2.0x,False
+INTC,Financial strength,Current ratio,1.0 or more,2.02,True
+INTC,Management,Share count,Flat or falling over 10 years,-7% over 10 years,True
+INTC,Management,The $1 test (5 years),Each $1 retained adds $1 of market value,,
+INTC,Management,Return on retained earnings,12% or more,,
+F,Moat,Return on equity,15% or more in 8 of 10 years,3 of 10 years (latest -20%),False
+F,Moat,Return on invested capital,12% or more in 8 of 10 years,7 of 10 years (latest -37%),False
+F,Moat,Gross margin,40% or more (10-year median),15%,False
+F,Moat,Net profit margin,10% or more (10-year median),2%,False
+F,Moat,Capital spending / net income,50% or less (10-year median),152%,False
+F,Moat,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Down over 10 years; fell in 6,False
+F,Financial strength,Years of earnings to repay debt,4 years or fewer,Loss in the latest year,False
+F,Financial strength,Debt / equity,0.5 or less,,
+F,Financial strength,Interest coverage,Operating income 8x interest or more,-7.3x,False
+F,Financial strength,Current ratio,1.0 or more,1.07,True
+F,Management,Share count,Flat or falling over 10 years,-1% over 10 years,True
+F,Management,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$4.02 of market value per $1 retained,True
+F,Management,Return on retained earnings,12% or more over 5 years,-162%,False
+JPM,Moat,Return on equity,10% or more in 8 of 10 years,8 of 10 years (latest 16%),True
+JPM,Moat,Return on assets,1% or more (10-year median),1.26%,True
+JPM,Moat,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 2,True
+JPM,Financial strength,Book value per share growth,6% a year or more,7.1% a year,True
+JPM,Management,Share count,Flat or falling over 10 years,-26% over 10 years,True
+JPM,Management,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$2.89 of market value per $1 retained,True
+JPM,Management,Return on retained earnings,12% or more over 5 years,19%,True
+BAC,Moat,Return on equity,10% or more in 8 of 10 years,5 of 10 years (latest 10%),False
+BAC,Moat,Return on assets,1% or more (10-year median),0.86%,False
+BAC,Moat,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 3,False
+BAC,Financial strength,Book value per share growth,6% a year or more,5.7% a year,False
+BAC,Management,Share count,Flat or falling over 10 years,-32% over 10 years,True
+BAC,Management,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$1.67 of market value per $1 retained,True
+BAC,Management,Return on retained earnings,12% or more over 5 years,17%,True
+CB,Moat,Return on equity,10% or more in 8 of 10 years,5 of 10 years (latest 15%),False
+CB,Moat,Earnings consistency,"Earnings per share higher than 10 years ago, down in no more than 2 years",Up over 10 years; fell in 3,False
+CB,Financial strength,Book value per share growth,6% a year or more,12.0% a year,True
+CB,Management,Share count,Flat or falling over 10 years,-19% over 10 years,True
+CB,Management,The $1 test (5 years),Each $1 kept in the business added at least $1 of market value,$1.59 of market value per $1 retained,True
+CB,Management,Return on retained earnings,12% or more over 5 years,21%,True
+
+
+Berkshire Hathaway's current holdings (value in dollars, pct of portfolio):
+ticker,name,value,pct,last_quarter_action,held_since
+AAPL,Apple,75901200000.0,24.95,No change,2016Q1
+AXP,American Express,46104800000.0,15.16,No change,2013Q2 or earlier
+KO,Coca-Cola,34432000000.0,11.32,No change,2013Q2 or earlier
+GOOGL,Alphabet (Class A),27110500000.0,8.91,No change,2025Q3
+BAC,Bank of America,24812500000.0,8.16,Trimmed,2017Q3
+CVX,Chevron,17230400000.0,5.66,No change,2020Q3
+OXY,Occidental Petroleum,14656600000.0,4.82,No change,2022Q1
+MCO,Moody's,11203300000.0,3.68,No change,2013Q2 or earlier
+CB,Chubb,11139500000.0,3.66,No change,2023Q3
+GOOG,Alphabet (Class C),9264190000.0,3.05,No change,2026Q1
+KHC,Kraft Heinz,7398420000.0,2.43,No change,2015Q3
+DAL,Delta Air Lines Inc.,5379000000.0,1.77,Added,2026Q1
+DVA,Davita Inc.,5019720000.0,1.65,Trimmed,2013Q2 or earlier
+SIRI,Sirius XM Holdings Inc.,3230010000.0,1.06,No change,2024Q3
+LEN,Lennar Corp (Class A),2124150000.0,0.7,Added,2025Q1
+KR,Kroger Co,2051700000.0,0.67,Trimmed,2019Q4
+VRSN,Verisign Inc,1670100000.0,0.55,Trimmed,2013Q2 or earlier
+LLYVK,Liberty Live Holdings Inc. (Series C),1029600000.0,0.34,No change,2025Q4
+ALLY,Ally Financial Inc.,1015740000.0,0.33,No change,2022Q1
+NYT,New York Times Co (Class A),1000090000.0,0.33,No change,2025Q4
+,Bending Spoons Spa,689379000.0,0.23,New position,2026Q3
+LLYVA,Liberty Live Holdings Inc. (Series A),471931000.0,0.16,No change,2025Q4
+NUE,Nucor Corp,369506000.0,0.12,Trimmed,2025Q1
+LPX,Louisiana-Pacific Corp,365662000.0,0.12,No change,2022Q3
+COF,Capital One Financial Corp,222030000.0,0.07,Trimmed,2023Q1
+M,Macy's Inc.,171658000.0,0.06,Added,2026Q1
+NVR,NVR Inc,68387600.0,0.02,No change,2023Q2
+LEN-B,Lennar Corp (Class B),44234500.0,0.01,Added,2023Q2
+JEF,Jefferies Financial Group Inc.,19826600.0,0.01,No change,2022Q3
+DHI,Horton D R Inc,487021.0,0.0,No change,2026Q2

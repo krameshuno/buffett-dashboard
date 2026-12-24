@@ -23,6 +23,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 APP_URL = "https://buffett-value-check.streamlit.app"
+CHAT_URL = "https://afise-chat.sriram882004.workers.dev"   # Cloudflare relay that holds the NRP token
+CHAT_JS = (ROOT / "chat_widget.js").read_text() if (ROOT / "chat_widget.js").exists() else ""
+CHAT_CSS = (ROOT / "chat_widget.css").read_text() if (ROOT / "chat_widget.css").exists() else ""
 OUT = ROOT / "docs" / "index.html"
 
 try:
@@ -264,6 +267,7 @@ def _run_app() -> str:
     _stack[:] = [_page]
     sys.modules["streamlit"] = _fake_streamlit()
     import os
+    os.environ["BUILDING_STATIC_SITE"] = "1"   # app.py skips its live-only chat window
     cwd = os.getcwd()
     os.chdir(ROOT)
     try:
@@ -300,7 +304,18 @@ def _doc(body: str, ticker: str, tickers: list, names: dict, prefix: str) -> str
             f"</head><body><main>{body}"
             f'<div class="side"><p>Built {stamp} from the dashboard\'s data: SEC EDGAR 10-K filings, daily prices '
             f"and FRED. A rule-based reading of Buffett's published principles for learning, not investment advice.</p></div>"
-            f"</main><script>{JS}</script></body></html>")
+            f"</main><script>{JS}</script>{_chat(ticker, names, prefix, stamp)}</body></html>")
+
+
+def _chat(ticker: str, names: dict, prefix: str, stamp: str) -> str:
+    """The floating Ask AI window; questions go to NRP through the Cloudflare relay."""
+    if not CHAT_JS:
+        return ""
+    import assistant
+    cfg = {"url": CHAT_URL, "system": assistant.SYSTEM, "app": APP_URL, "ticker": ticker,
+           "name": names.get(ticker, ticker).split(" · ", 1)[-1], "prefix": prefix, "built": stamp}
+    return (f"<script>const CHAT={json.dumps(cfg)};\n{CHAT_JS}\ninitChat();</script>"
+            f"<style>{CHAT_CSS}</style>")
 
 
 def build() -> Path:
@@ -317,6 +332,10 @@ def build() -> Path:
             OUT.write_text(_doc(body, t, tickers, names, ""))
         print(f"  {t}")
     import pandas as pd
+    import assistant
+    _bc = pd.read_csv(config.BERKSHIRE_CURRENT_FILE) if config.BERKSHIRE_CURRENT_FILE.exists() else None
+    (OUT.parent / "ctx.txt").write_text(assistant.context(
+        pd.read_csv(config.VALUATION_FILE), pd.read_csv(config.CHECKS_FILE), _bc)[:110000])
     lst = pd.read_csv(config.SEC_TICKERS_FILE) if config.SEC_TICKERS_FILE.exists() else pd.DataFrame()
     if len(lst):
         tcol = "ticker" if "ticker" in lst else lst.columns[0]

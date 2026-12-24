@@ -1044,3 +1044,153 @@ st.caption("Sources: [SEC EDGAR XBRL APIs](https://www.sec.gov/search-filings/ed
            "(10-K financial statements), Public.com market data and Nasdaq quotes (prices and market value), and "
            "[FRED](https://fred.stlouisfed.org/) (Fed Z.1 corporate equities, GDP, S&P 500, 10-year Treasury). "
            "Charts use the IBM colorblind-safe palette.")
+
+
+# ---------------------------------------------------------------------------
+# Ask AI: a chat window docked at the bottom right (like the AFISE dashboard), answered by an
+# NRP-hosted LLM. Skipped when build_site.py renders the static pages (its stand-in st has no popover).
+# ---------------------------------------------------------------------------
+if not os.environ.get("BUILDING_STATIC_SITE"):
+    import html as _html
+    import assistant
+    st.markdown("""<style>
+    /* launcher */
+    .st-key-ai_fab { position: fixed; right: 24px; bottom: 22px; z-index: 1000; width: auto !important; }
+    .st-key-ai_fab button[data-testid="stPopoverButton"], .st-key-ai_fab > div > div > button {
+      border-radius: 999px; padding: 12px 20px; background: #0b57d0; color: #fff; border: 0;
+      box-shadow: 0 6px 20px rgba(0,0,0,.45); font-weight: 600; font-size: 15px; }
+    /* the window */
+    div[data-baseweb="popover"]:has(.st-key-ai_head) { position: fixed !important; inset: auto 24px 84px auto !important;
+      transform: none !important; z-index: 1001 !important; }
+    div[data-testid="stPopoverBody"]:has(.st-key-ai_head) { width: min(440px, 94vw) !important; max-width: 94vw !important;
+      height: min(660px, calc(100vh - 108px)) !important; max-height: none !important; padding: 0 !important;
+      border-radius: 18px !important; overflow: hidden !important; display: flex !important; flex-direction: column;
+      background: #1b1d22; border: 1px solid #34373e; box-shadow: 0 16px 48px rgba(0,0,0,.55); }
+    /* one scroll only: the window is a fixed-height column and the conversation takes the space left */
+    [data-testid="stVerticalBlock"]:has(> [data-testid="stLayoutWrapper"] > .st-key-ai_log) { height: 100% !important;
+      flex: 1 1 auto; min-height: 0; flex-wrap: nowrap !important; gap: 0 !important; }
+    [data-testid="stLayoutWrapper"]:has(> .st-key-ai_log) { flex: 1 1 auto !important; min-height: 0 !important;
+      height: auto !important; }
+    .st-key-ai_log { height: 100% !important; overscroll-behavior: contain; }
+    .st-key-ai_log > * { flex-shrink: 0 !important; }
+    /* Streamlit pulls markdown up by 1rem to hide paragraph margins; we remove those margins, so undo it
+       or the last line of every bubble is cut off */
+    .st-key-ai_log [data-testid="stMarkdownContainer"] { margin-bottom: 0 !important; }
+    .st-key-ai_log { overflow-x: hidden !important; }   /* never squeeze messages; scroll instead */
+    /* keep every character visible: wrap long words and numbers, let wide tables scroll sideways */
+    .st-key-ai_log [data-testid="stChatMessage"], .st-key-ai_log [data-testid="stChatMessageContent"] {
+      overflow-wrap: anywhere; word-break: break-word; min-width: 0; }
+    .st-key-ai_log [data-testid="stChatMessageContent"] table { display: block; max-width: 100%; overflow-x: auto; }
+    .st-key-ai_log [data-testid="stChatMessageContent"] pre { white-space: pre-wrap; }
+    .st-key-ai_tools { position: relative; z-index: 2; background: #1b1d22; padding-bottom: 8px !important; }
+    [data-testid="stLayoutWrapper"]:has(> .st-key-ai_log) { margin-top: 2px; }
+    .st-key-ai_log { padding-top: 14px !important; padding-bottom: 14px !important; }
+    /* header */
+    .st-key-ai_head { background: #0b57d0; padding: 12px 16px; gap: 2px !important; }
+    .st-key-ai_head p { margin: 0; color: #fff; }
+    .ai-title { font-size: 16px; font-weight: 700; }
+    .ai-sub { font-size: 12px; opacity: .85; }
+    .st-key-ai_tools { padding: 8px 12px 0; }
+    .st-key-ai_tools [data-baseweb="select"] > div { min-height: 34px; border-radius: 999px; font-size: 13px; }
+    .st-key-ai_tools button { border-radius: 999px !important; min-height: 34px !important; font-size: 13px !important; }
+    /* conversation */
+    .st-key-ai_log { padding: 10px 12px !important; gap: 6px !important; scroll-behavior: smooth; }
+    .st-key-ai_log [data-testid="stChatMessage"] { width: fit-content; max-width: 84%; padding: 9px 14px !important;
+      border-radius: 20px; margin: 2px 0; line-height: 1.45; font-size: 14.5px; background: transparent; }
+    .st-key-ai_log [data-testid="stChatMessage"] > div:first-child { display: none !important; }   /* no avatars */
+    .st-key-ai_log [data-testid="stChatMessage"] p { margin: 0 0 6px; }
+    .st-key-ai_log [data-testid="stChatMessage"] p:last-child { margin-bottom: 0; }
+    .st-key-ai_log [data-testid="stChatMessage"]:has(.u-msg) { margin-left: auto; background: #0b57d0;
+      border-bottom-right-radius: 6px; }
+    .st-key-ai_log [data-testid="stChatMessage"]:has(.u-msg) * { color: #fff !important; }
+    .st-key-ai_log [data-testid="stChatMessage"]:not(:has(.u-msg)) { background: #2d3038; border-bottom-left-radius: 6px; }
+    .st-key-ai_log [data-testid="stChatMessage"] table { font-size: 12.5px; }
+    .u-msg { display: none; }
+    .ai-empty { text-align: center; color: #9aa0a6; padding: 34px 16px 10px; font-size: 13.5px; }
+    .ai-empty .big { font-size: 34px; display: block; margin-bottom: 6px; }
+    .ai-empty b { color: #e8eaed; font-size: 15px; }
+    /* suggestion chips */
+    .st-key-ai_hints { flex-direction: row !important; flex-wrap: wrap; gap: 6px !important; padding: 4px 12px 6px; }
+    .st-key-ai_hints > div { width: auto !important; flex: 0 0 auto !important; }
+    .st-key-ai_hints button { border-radius: 999px !important; font-size: 12.5px !important; padding: 2px 12px !important;
+      min-height: 30px !important; background: #23324d !important; color: #c2d7ff !important; border: 1px solid #3b5584 !important; }
+    /* composer */
+    .st-key-ai_compose { padding: 6px 10px 10px; border-top: 1px solid #2d3038; }
+    .st-key-ai_compose [data-testid="stChatInput"] { border-radius: 999px !important; }
+    .st-key-ai_foot p { font-size: 11px; color: #80868b; text-align: center; margin: 0; padding: 0 0 8px; }
+    </style>""", unsafe_allow_html=True)
+    _token = ""
+    try:
+        _token = (st.secrets.get("NRP_LLM_TOKEN", "") or "").strip()
+    except Exception:
+        _token = ""
+    _nm = str(v.get("name", ticker)) if "v" in dir() else ticker
+    HINTS = {"Is it cheap?": f"Is {_nm} cheap or expensive by the dashboard's numbers?",
+             "Tests it fails": f"Which Buffett tests does {_nm} fail, and why?",
+             "Best quality": "Which watchlist companies pass the most Buffett tests?",
+             "Most upside": "Which watchlist companies trade furthest below their base-case value?",
+             "Berkshire owns?": f"Does Berkshire Hathaway own {_nm}, and how much?"}
+    with st.container(key="ai_fab"):
+        with st.popover("💬 Ask AI"):
+            with st.container(key="ai_head"):
+                st.markdown(f'<p class="ai-title">Buffett dashboard assistant</p><p class="ai-sub">{_html.escape(_nm)}'
+                            f' · {_html.escape(str(v.get("price_date", "")))} · Esc to close</p>', unsafe_allow_html=True)
+            if not _token:
+                st.info("The chat is not set up yet: add NRP_LLM_TOKEN to the app's secrets.")
+            else:
+                @st.cache_data(ttl=600, show_spinner=False)
+                def _models(tk: str) -> list[str]:
+                    return assistant.list_models(tk)
+                try:
+                    models = _models(_token)
+                except Exception as exc:
+                    models = []
+                    st.error(f"Could not reach the NRP models ({type(exc).__name__}).")
+                if models:
+                    st.session_state.setdefault("chat", [])
+                    pref = next((m for want in ("gemma4-12b", "gemma4-small", "gemma-small", "gemma", "gpt-oss")
+                                 for m in models if m == want), models[0])
+                    with st.container(key="ai_tools"):
+                        c1, c2 = st.columns([3, 1.2], vertical_alignment="center", gap="small")
+                        model = c1.selectbox("Model", models, index=models.index(pref), key="nrp_model",
+                                             label_visibility="collapsed", help="NRP-hosted models running now")
+                        if c2.button("✎ New chat", key="chat_clear", width="stretch"):
+                            st.session_state["chat"] = []
+                    try:
+                        log = st.container(height=290, key="ai_log", autoscroll=True)
+                    except TypeError:
+                        log = st.container(height=290, key="ai_log")
+                    if not st.session_state["chat"]:
+                        log.markdown('<div class="ai-empty"><span class="big">💬</span><b>Hi! Ask me about the '
+                                     'dashboard.</b><br>Buffett tests, intrinsic value, verdicts, the watchlist and '
+                                     "Berkshire's holdings.<br><br><small>Answers come from NRP-hosted models and "
+                                     'can be wrong. Not investment advice.</small></div>', unsafe_allow_html=True)
+                    for m in st.session_state["chat"]:
+                        log.chat_message(m["role"]).markdown(
+                            ('<span class="u-msg"></span>' + _html.escape(m["content"])) if m["role"] == "user"
+                            else m["content"], unsafe_allow_html=m["role"] == "user")
+                    pending = None
+                    if not st.session_state["chat"]:
+                        with st.container(key="ai_hints", horizontal=True):
+                            for i, h in enumerate(HINTS):
+                                if st.button(h, key=f"hint_{i}"):
+                                    pending = HINTS[h]
+                    with st.container(key="ai_compose"):
+                        q = st.chat_input("Message", key="chat_q") or pending
+                    if q:
+                        st.session_state["chat"].append({"role": "user", "content": q})
+                        log.chat_message("user").markdown('<span class="u-msg"></span>' + _html.escape(q),
+                                                          unsafe_allow_html=True)
+                        ctx = assistant.context(valuation, checks, bcur, focus=ticker, focus_row=v,
+                                                focus_checks=None, market_band=str(v.get("market_band", "")))
+                        if ticker not in set(valuation["ticker"]) and len(ck):
+                            ctx += "\n\nBuffett tests for " + ticker + ":\n" + ck.to_csv(index=False)
+                        msgs = [{"role": "system", "content": assistant.SYSTEM + "\n\nDATA\n" + ctx}] + \
+                               st.session_state["chat"][-10:]
+                        with log.chat_message("assistant"):
+                            try:
+                                answer = st.write_stream(assistant.stream_chat(_token, model, msgs))
+                            except Exception as exc:
+                                answer = f"The model did not answer ({type(exc).__name__}). Try again or pick another model."
+                                st.error(answer)
+                        st.session_state["chat"].append({"role": "assistant", "content": str(answer)})
