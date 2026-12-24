@@ -334,8 +334,10 @@ def build() -> Path:
     import pandas as pd
     import assistant
     _bc = pd.read_csv(config.BERKSHIRE_CURRENT_FILE) if config.BERKSHIRE_CURRENT_FILE.exists() else None
+    _val = pd.read_csv(config.VALUATION_FILE)
+    _band = str(_val["market_band"].dropna().iloc[0]) if "market_band" in _val and _val["market_band"].notna().any() else ""
     (OUT.parent / "ctx.txt").write_text(assistant.context(
-        pd.read_csv(config.VALUATION_FILE), pd.read_csv(config.CHECKS_FILE), _bc)[:110000])
+        _val, pd.read_csv(config.CHECKS_FILE), _bc, market_band=_band)[:110000])
     lst = pd.read_csv(config.SEC_TICKERS_FILE) if config.SEC_TICKERS_FILE.exists() else pd.DataFrame()
     if len(lst):
         tcol = "ticker" if "ticker" in lst else lst.columns[0]

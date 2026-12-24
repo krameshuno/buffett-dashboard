@@ -10,7 +10,8 @@ NRP_BASE = "https://ellm.nrp-nautilus.io/v1"
 SYSTEM = (
     "You answer questions about the Buffett Stock Dashboard, which grades companies with a rule-based reading "
     "of Warren Buffett's published principles from their SEC 10-K filings. Use only the data provided below. "
-    "Terms: 'quality' is how many of the Buffett tests a company passes; 'intrinsic value' is the dashboard's "
+    "Column meanings: roe5 is the five-year average return on equity (percent); pe_now and pb_now are the "
+    "current price-to-earnings and price-to-book ratios. Terms: 'quality' is how many of the Buffett tests a company passes; 'intrinsic value' is the dashboard's "
     "bear/base/bull estimate per share; 'buy below' is the base value less the margin of safety; 'upside' is "
     "how far the price is below (+) or above (-) the base value; 'verdict' is the dashboard's summary; the "
     "Damodaran columns are a second valuation from NYU professor Aswath Damodaran's industry data. Quote "
@@ -48,6 +49,7 @@ def context(valuation: pd.DataFrame, checks: pd.DataFrame, berkshire: pd.DataFra
     if focus_row is not None and focus not in set(valuation["ticker"]):
         fr = pd.DataFrame([focus_row])[[c for c in VCOLS if c in focus_row.index]]
         parts.append(f"Live analysis of {focus} (not on the watchlist):\n" + _num(fr).to_csv(index=False))
+    parts.append(summary(valuation, checks, berkshire, market_band))
     parts.append("Watchlist companies (one row each):\n" +
                  _num(valuation[[c for c in VCOLS if c in valuation.columns]]).to_csv(index=False))
     ck = focus_checks if focus_checks is not None and len(focus_checks) else checks
@@ -71,6 +73,47 @@ def _answers(token: str, model: str) -> bool:
         return r.ok and bool(((r.json().get("choices") or [{}])[0].get("message") or {}).get("content", "").strip())
     except Exception:
         return False
+
+
+def summary(valuation: pd.DataFrame, checks: pd.DataFrame, berkshire: pd.DataFrame | None = None,
+            market_band: str = "") -> str:
+    """Counts, rankings and per-company test results, worked out here so the model never has to count."""
+    v = valuation.copy()
+    nm = lambda t: f"{t} ({v.set_index('ticker').at[t, 'name']})" if t in set(v["ticker"]) else t
+    out = [f"PRECOMPUTED FACTS (use these for counts, rankings and lists; do not count rows yourself). "
+           f"The watchlist has {len(v)} companies. Prices as of {v['price_date'].iloc[0] if 'price_date' in v else ''}."]
+    if market_band:
+        out.append(f"Whole-market reading: {market_band}.")
+    vc = v.groupby("verdict")["ticker"].apply(list)
+    out.append("Verdicts: " + "; ".join(f"'{k}': {len(t)} companies ({', '.join(t)})" for k, t in
+                                       sorted(vc.items(), key=lambda kv: -len(kv[1]))) + ".")
+    q = v.sort_values(["quality_passed", "ticker"], ascending=[False, True])
+    out.append("Ranked by Buffett tests passed (passed/total): " +
+               ", ".join(f"{r.ticker} {int(r.quality_passed)}/{int(r.quality_total)}" for r in q.itertuples()) + ".")
+    for k in sorted(q["quality_passed"].unique(), reverse=True)[:4]:
+        t = list(q[q["quality_passed"] == k]["ticker"])
+        out.append(f"Companies passing exactly {int(k)} tests: {', '.join(t)}.")
+    u = v.dropna(subset=["upside_pct"]).sort_values("upside_pct", ascending=False)
+    if len(u):
+        out.append("Ranked by upside to base value (positive = price below base value, cheapest first): " +
+                   ", ".join(f"{r.ticker} {r.upside_pct:+.1f}%" for r in u.itertuples()) + ".")
+        out.append(f"Most upside: {nm(u.iloc[0].ticker)} at {u.iloc[0].upside_pct:+.1f}%. Most expensive versus base "
+                   f"value: {nm(u.iloc[-1].ticker)} at {u.iloc[-1].upside_pct:+.1f}%.")
+    nov = v[v["upside_pct"].isna()]["ticker"].tolist()
+    if nov:
+        out.append(f"No base-case value (not enough data): {', '.join(nov)}.")
+    if len(checks):
+        fails = checks[checks["passed"] == False].groupby("ticker")["name"].apply(lambda x: "; ".join(x))  # noqa: E712
+        out.append("Tests each company fails (all of them, from the test table):\n" +
+                   "\n".join(f"{t}: {f}" for t, f in fails.items()))
+    if berkshire is not None and len(berkshire):
+        b = berkshire.sort_values("pct", ascending=False)
+        out.append(f"Berkshire Hathaway holds {len(b)} stocks. Largest holdings by share of portfolio: " +
+                   ", ".join(f"{r.ticker} {r.pct:.1f}%" for r in b.head(10).itertuples()) + ".")
+        held = sorted(set(b["ticker"]) & set(v["ticker"]))
+        out.append("Watchlist companies Berkshire owns: " + ", ".join(
+            f"{t} {b.set_index('ticker').at[t, 'pct']:.2f}%" for t in held) + ".")
+    return "\n".join(out)
 
 
 def list_models(token: str) -> list[str]:

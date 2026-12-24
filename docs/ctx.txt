@@ -1,3 +1,52 @@
+Whole-market reading: Significantly overvalued.
+
+PRECOMPUTED FACTS (use these for counts, rankings and lists; do not count rows yourself). The watchlist has 34 companies. Prices as of 2026-12-24 close.
+Whole-market reading: Significantly overvalued.
+Verdicts: 'Wonderful company, wait for a better price': 12 companies (KO, AAPL, AXP, MCO, COST, V, MA, MSFT, GOOGL, META, NVDA, JPM); 'Pass: mixed quality, full price': 10 companies (PEP, PG, CL, WMT, HD, MCD, AMZN, ORCL, TXN, CB); 'Pass: fails most tests': 7 companies (OXY, KHC, LOW, UNP, INTC, F, BAC); 'No clear edge': 3 companies (CVX, HSY, NKE); 'Cheap, but is the moat real?': 1 companies (ADBE); 'Wonderful company at a fair price': 1 companies (JNJ).
+Ranked by Buffett tests passed (passed/total): MSFT 13/13, GOOGL 12/13, NVDA 12/13, AAPL 11/13, JNJ 11/13, KO 11/13, MA 11/12, MCO 11/13, META 11/13, COST 10/13, ADBE 9/13, AMZN 9/13, PG 9/13, TXN 9/13, V 9/11, CL 8/13, CVX 8/13, HD 8/13, HSY 8/12, NKE 8/12, JPM 7/7, ORCL 7/12, PEP 7/13, WMT 7/13, AXP 6/7, LOW 6/13, MCD 6/11, INTC 5/11, UNP 5/12, CB 4/6, BAC 3/7, F 3/12, KHC 3/11, OXY 3/13.
+Companies passing exactly 13 tests: MSFT.
+Companies passing exactly 12 tests: GOOGL, NVDA.
+Companies passing exactly 11 tests: AAPL, JNJ, KO, MA, MCO, META.
+Companies passing exactly 10 tests: COST.
+Ranked by upside to base value (positive = price below base value, cheapest first): ADBE +73.3%, LOW +37.5%, NKE +28.7%, HSY +19.5%, CVX +17.1%, JNJ +6.3%, HD -1.1%, ORCL -6.6%, OXY -8.9%, MCD -13.4%, BAC -15.1%, PEP -16.1%, CB -19.7%, JPM -23.3%, MSFT -25.1%, AXP -31.3%, META -32.0%, GOOGL -32.2%, V -32.7%, KO -35.3%, UNP -39.0%, PG -40.5%, MCO -40.7%, F -44.1%, AAPL -46.5%, MA -48.4%, NVDA -48.6%, CL -51.3%, AMZN -54.2%, COST -57.5%, TXN -62.7%, WMT -65.6%.
+Most upside: ADBE (Adobe) at +73.3%. Most expensive versus base value: WMT (Walmart) at -65.6%.
+No base-case value (not enough data): KHC, INTC.
+Tests each company fails (all of them, from the test table):
+AAPL: Debt / equity; Return on retained earnings
+ADBE: Debt / equity; Current ratio; The $1 test (5 years); Return on retained earnings
+AMZN: Return on equity; Net profit margin; Capital spending / net income; Share count
+AXP: Earnings consistency
+BAC: Return on equity; Return on assets; Earnings consistency; Book value per share growth
+CB: Return on equity; Earnings consistency
+CL: Earnings consistency; Debt / equity; Current ratio; The $1 test (5 years); Return on retained earnings
+COST: Gross margin; Net profit margin; Capital spending / net income
+CVX: Return on equity; Return on invested capital; Net profit margin; Capital spending / net income; Earnings consistency
+F: Return on equity; Return on invested capital; Gross margin; Net profit margin; Capital spending / net income; Earnings consistency; Years of earnings to repay debt; Interest coverage; Return on retained earnings
+GOOGL: Capital spending / net income
+HD: Gross margin; Net profit margin; Earnings consistency; Debt / equity; Return on retained earnings
+HSY: Years of earnings to repay debt; Debt / equity; Interest coverage; Return on retained earnings
+INTC: Return on equity; Return on invested capital; Capital spending / net income; Earnings consistency; Years of earnings to repay debt; Interest coverage
+JNJ: Earnings consistency; Debt / equity
+KHC: Return on equity; Return on invested capital; Gross margin; Net profit margin; Earnings consistency; Years of earnings to repay debt; Debt / equity; Interest coverage
+KO: Earnings consistency; Debt / equity
+LOW: Gross margin; Net profit margin; Earnings consistency; Years of earnings to repay debt; Debt / equity; Interest coverage; Return on retained earnings
+MA: Debt / equity
+MCD: Earnings consistency; Years of earnings to repay debt; Debt / equity; Interest coverage; Current ratio
+MCO: Debt / equity; Return on retained earnings
+META: Capital spending / net income; Earnings consistency
+NKE: Earnings consistency; Debt / equity; The $1 test (5 years); Return on retained earnings
+NVDA: Share count
+ORCL: Capital spending / net income; Years of earnings to repay debt; Debt / equity; Interest coverage; Return on retained earnings
+OXY: Return on equity; Return on invested capital; Net profit margin; Capital spending / net income; Earnings consistency; Years of earnings to repay debt; Debt / equity; Interest coverage; Current ratio; Share count
+PEP: Capital spending / net income; Earnings consistency; Years of earnings to repay debt; Debt / equity; Current ratio; The $1 test (5 years)
+PG: Debt / equity; Current ratio; The $1 test (5 years); Return on retained earnings
+TXN: Earnings consistency; Debt / equity; The $1 test (5 years); Return on retained earnings
+UNP: Capital spending / net income; Earnings consistency; Years of earnings to repay debt; Debt / equity; Interest coverage; Current ratio; The $1 test (5 years)
+V: Debt / equity; Current ratio
+WMT: Return on equity; Gross margin; Net profit margin; Capital spending / net income; Earnings consistency; Current ratio
+Berkshire Hathaway holds 30 stocks. Largest holdings by share of portfolio: AAPL 25.0%, AXP 15.2%, KO 11.3%, GOOGL 8.9%, BAC 8.2%, CVX 5.7%, OXY 4.8%, MCO 3.7%, CB 3.7%, GOOG 3.0%.
+Watchlist companies Berkshire owns: AAPL 24.95%, AXP 15.16%, BAC 8.16%, CB 3.66%, CVX 5.66%, GOOGL 8.91%, KHC 2.43%, KO 11.32%, MCO 3.68%, OXY 4.82%.
+
 Watchlist companies (one row each):
 ticker,name,sector,price,price_date,latest_fy,quality_passed,quality_total,quality_grade,iv_bear,iv_base,iv_bull,buy_below,upside_pct,mos,valuation_grade,verdict,pe_now,pb_now,roe5,earnings_yield,growth_used,method,dam_value,dam_verdict,dam_upside_pct
 KO,Coca-Cola,Beverages,94.07,2026-12-24 close,2025,11,13,Strong,44.96,60.9,75.54,39.58,-35.26,35,Expensive,"Wonderful company, wait for a better price",30.94,12.61,43.47,3.23,11.02,Owner earnings (discounted),29.28,Overvalued: pass,-68.87
