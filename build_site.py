@@ -224,6 +224,24 @@ def _fake_streamlit() -> types.ModuleType:
     return st
 
 
+
+# "● Data last checked …" under the title: the last successful data update, read live from GitHub
+# Actions. Green when it ran within its schedule (a weekday update allows the weekend), gray otherwise.
+LIVE_LINE = ('<p class="live" id="live-status" role="status">Prices and data last checked …</p>'
+             '<style>.live{margin:-6px 0 10px;color:#A8A8A8;font-size:.85rem}'
+             '.live.on::before{content:"●";color:#24a148;margin-right:6px}'
+             '.live.off::before{content:"●";color:#6f6f6f;margin-right:6px}</style>'
+             """<script>(async function live(){const el=document.getElementById("live-status");if(!el)return;
+const ny=d=>new Date(d).toLocaleString("en-US",{timeZone:"America/New_York",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
+const allowed=()=>{const n=new Date(new Date().toLocaleString("en-US",{timeZone:"America/New_York"}));const d=n.getDay();
+return (d===0||d===6||(d===1&&n.getHours()<11))?74:26;};
+try{const r=await fetch("https://api.github.com/repos/krameshuno/buffett-dashboard/actions/workflows/update_data.yml/runs?per_page=1&status=success");
+const run=(await r.json()).workflow_runs?.[0];if(!run)throw 0;const ok=(Date.now()-new Date(run.updated_at))<allowed()*3600e3;
+el.textContent=`Prices and data last checked ${ny(run.updated_at)} · updates weekdays at 9:50 AM, 12:35 PM and 4:35 PM`;el.className="live "+(ok?"on":"off");
+el.title=ok?"The last data update ran on schedule":"No successful data update on schedule; the page may show older data";}
+catch(e){el.textContent="Prices and data: updates weekdays at 9:50 AM, 12:35 PM and 4:35 PM";el.className="live off";}
+setTimeout(live,5*60*1000);})();</script>""")
+
 CSS = """
 :root{color-scheme:dark}
 body{margin:0;background:#0e1117;color:#e6e6e6;font:15px/1.5 "Source Sans Pro","IBM Plex Sans",system-ui,sans-serif}
@@ -301,7 +319,7 @@ def _doc(body: str, ticker: str, tickers: list, names: dict, prefix: str) -> str
             f'<meta name="viewport" content="width=device-width,initial-scale=1">'
             f"<title>Buffett Stock Dashboard: {html.escape(names.get(ticker, ticker))}</title>"
             f"<style>{CSS}.pick select{{font:inherit;padding:6px 10px;background:#1a1c24;color:#e6e6e6;border:1px solid #444;border-radius:6px;margin-left:8px}}</style>"
-            f"</head><body><main>{body}"
+            f"</head><body><main>{body.replace('</h1>', '</h1>' + LIVE_LINE, 1)}"
             f'<div class="side"><p>Built {stamp} from the dashboard\'s data: SEC EDGAR 10-K filings, daily prices '
             f"and FRED. A rule-based reading of Buffett's published principles for learning, not investment advice.</p></div>"
             f"</main><script>{JS}</script>{_chat(ticker, names, prefix, stamp)}</body></html>")

@@ -72,6 +72,27 @@ bcur = load(config.BERKSHIRE_CURRENT_FILE)
 meta = json.loads(config.METADATA_FILE.read_text()) if config.METADATA_FILE.exists() else {}
 
 st.title("Buffett Stock Dashboard")
+if not os.environ.get("BUILDING_STATIC_SITE"):
+    @st.cache_data(ttl=300, show_spinner=False)
+    def _last_update():
+        """Time of the last successful data update (GitHub Actions), cached five minutes."""
+        import requests
+        try:
+            r = requests.get("https://api.github.com/repos/krameshuno/buffett-dashboard/actions/workflows/update_data.yml/runs"
+                             "?per_page=1&status=success", timeout=8)
+            return r.json()["workflow_runs"][0]["updated_at"]
+        except Exception:
+            return None
+    _lu = _last_update()
+    if _lu:
+        _t = pd.Timestamp(_lu).tz_convert("America/New_York")
+        _now = pd.Timestamp.now(tz="America/New_York")
+        _allow = 74 if (_now.weekday() >= 5 or (_now.weekday() == 0 and _now.hour < 11)) else 26
+        _ok = (_now - _t) < pd.Timedelta(hours=_allow)
+        st.markdown(f'<p style="margin:-8px 0 8px;color:#A8A8A8;font-size:0.85rem">'
+                    f'<span style="color:{"#24a148" if _ok else "#6f6f6f"};margin-right:6px">●</span>'
+                    f'Prices and data last checked {_t.strftime("%b %-d, %-I:%M %p")} · updates weekdays at 9:50 AM, 12:35 PM and 4:35 PM</p>',
+                    unsafe_allow_html=True)
 st.caption("Does the company pass Warren Buffett's tests for a wonderful business, what is it worth, and does "
            "today's price leave a margin of safety? Figures come from each company's 10-K filings with the "
            "SEC, daily prices, and the Federal Reserve. Blue marks a pass or a favorable reading, orange a fail. "
