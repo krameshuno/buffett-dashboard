@@ -331,8 +331,21 @@ def _chat(ticker: str, names: dict, prefix: str, stamp: str) -> str:
     if not CHAT_JS:
         return ""
     import assistant
+    name = names.get(ticker, ticker).split(" · ", 1)[-1]
     cfg = {"url": CHAT_URL, "system": assistant.SYSTEM, "app": APP_URL, "ticker": ticker,
-           "name": names.get(ticker, ticker).split(" · ", 1)[-1], "prefix": prefix, "built": stamp}
+           "name": name, "prefix": prefix, "built": stamp,
+           "title": "Ask about the Buffett stock dashboard",
+           "greeting": f"Hi! Ask me anything about **{name}** or any company on the watchlist: Buffett's tests, "
+                       "intrinsic value, verdicts or Berkshire Hathaway's holdings.",
+           "hints": [f"Is {name} cheap or expensive?", f"Which Buffett tests does {name} fail?",
+                     "Which companies pass the most tests?", "Which companies have the most upside?"],
+           "box_hints": [f"Is {name} cheap or expensive?", "Which companies pass the most tests?",
+                         "Which companies have the most upside?"],
+           "box_placeholder": f"Ask a question about {name} or the watchlist, e.g. Is it a good business?",
+           "box_after": "#live-status",
+           "foot": "Answers can be wrong and are not investment advice.",
+           "ctx_note": f"The dashboard currently shows {ticker} ({name}); questions that name no company are "
+                       "about it.\n\n"}
     return (f"<script>const CHAT={json.dumps(cfg)};\n{CHAT_JS}\ninitChat();</script>"
             f"<style>{CHAT_CSS}</style>")
 
