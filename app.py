@@ -89,9 +89,11 @@ if not os.environ.get("BUILDING_STATIC_SITE"):
         _now = pd.Timestamp.now(tz="America/New_York")
         _allow = 2
         _ok = (_now - _t) < pd.Timedelta(hours=_allow)
+        _nx = _now.floor('min').replace(minute=50) + (pd.Timedelta(hours=1) if _now.minute >= 50 else pd.Timedelta(0))
+        _next = _nx.strftime('%-I:%M %p')
         st.markdown(f'<p style="margin:-8px 0 8px;color:#A8A8A8;font-size:0.85rem">'
                     f'<span style="color:{"#24a148" if _ok else "#6f6f6f"};margin-right:6px">●</span>'
-                    f'Prices and data last checked {_t.strftime("%b %-d, %-I:%M %p")} · checks every hour</p>',
+                    f'Prices and data last checked {_t.strftime("%b %-d, %-I:%M %p")} · next check about {_next} (every hour)</p>',
                     unsafe_allow_html=True)
 st.caption("Does the company pass Warren Buffett's tests for a wonderful business, what is it worth, and does "
            "today's price leave a margin of safety? Figures come from each company's 10-K filings with the "
