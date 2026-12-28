@@ -1549,7 +1549,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2021-06-30,2021Q2,58933Y105,MRK,Merck & Co. Inc.,1.78824e+07,9.15719e+06,-48.7922,Trimmed,1,-6.7856e+08
 2021-06-30,2021Q2,609207105,MDLZ,Mondelez International Inc. (Class A),578000,578000,0,No change,1,0
 2021-06-30,2021Q2,615369105,MCO,Moody's,2.46698e+07,2.46698e+07,0,No change,1,0
-2021-06-30,2021Q2,68622V106,OGN,Organon & Co.,0,1.55048e+06,,New position,1,4.6918e+07
+2021-06-30,2021Q2,68622V106,OGN,Organon & Co,0,1.55048e+06,,New position,1,4.6918e+07
 2021-06-30,2021Q2,742718109,PG,Procter & Gamble,315400,315400,0,No change,1,0
 2021-06-30,2021Q2,74967X103,RH,RH,1.75645e+06,1.79197e+06,2.02226,Added,1,2.41181e+07
 2021-06-30,2021Q2,82968B103,SIRI,Sirius XM Holdings Inc.,4.36588e+07,4.36588e+07,0,No change,1,0
@@ -1594,7 +1594,7 @@ period,quarter,cusip,ticker,name,shares_before,shares_after,change_pct,action,sp
 2021-09-30,2021Q3,58933Y105,MRK,Merck & Co. Inc.,9.15719e+06,0,-100,Sold out,1,-7.12155e+08
 2021-09-30,2021Q3,609207105,MDLZ,Mondelez International Inc. (Class A),578000,578000,0,No change,1,0
 2021-09-30,2021Q3,615369105,MCO,Moody's,2.46698e+07,2.46698e+07,0,No change,1,0
-2021-09-30,2021Q3,68622V106,OGN,Organon & Co.,1.55048e+06,0,-100,Sold out,1,-4.6918e+07
+2021-09-30,2021Q3,68622V106,OGN,Organon & Co,1.55048e+06,0,-100,Sold out,1,-4.6918e+07
 2021-09-30,2021Q3,742718109,PG,Procter & Gamble,315400,315400,0,No change,1,0
 2021-09-30,2021Q3,74967X103,RH,RH,1.79197e+06,1.79197e+06,0,No change,1,0
 2021-09-30,2021Q3,G7709Q104,RPRX,Royalty Pharma plc (Class A),0,1.31459e+07,,New position,1,4.75093e+08
