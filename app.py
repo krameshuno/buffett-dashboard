@@ -310,11 +310,18 @@ def brk_text(pos: dict) -> tuple[str, str, str]:
     if st_ == "Sold out":
         cls = pos["classes"]
         c0 = max(cls, key=lambda c_: c_.get("sold_quarter") or "")
+        pk = c0["peak_pct"]
+        pk_t = "under 0.1%" if pk < 0.05 else f"{pk:.1f}%"
+        sh = c0["shares_last"]
+        sh_t = f"{sh / 1e6:,.2f}M" if sh >= 1e6 else f"{sh:,.0f}"
+        trims = int(c0.get("trims") or 0)
+        trim_t = (f" It trimmed the position {trims} time{'s' if trims != 1 else ''} before selling out."
+                  if trims else "")
         return ("Sold out by Berkshire", "orange",
-                f"Berkshire held it from {c0['first_quarter']} to {c0['last_held']} (peak {c0['peak_pct']:.1f}% of its "
-                f"stock portfolio in {c0['peak_quarter']}) and sold its last shares in {c0['sold_quarter']}: "
-                f"{c0['shares_last'] / 1e6:,.2f}M shares worth {big(c0['value_last'])} at the end of {c0['last_held']}, "
-                f"sold {c0['trims']} times before the exit. It does not hold the stock now ({src}).")
+                f"Berkshire held it from {c0['first_quarter']} to {c0['last_held']} (peak {pk_t} of its "
+                f"stock portfolio, in {c0['peak_quarter']}) and sold its last shares in {c0['sold_quarter']}. "
+                f"Its last report showed {sh_t} shares worth {big(c0['value_last'])} at the end of {c0['last_held']}."
+                f"{trim_t} It does not hold the stock now ({src}).")
     held = [c_ for c_ in pos["classes"] if c_["held_now"]]
     parts = []
     for c_ in held:

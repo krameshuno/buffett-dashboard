@@ -57,6 +57,45 @@ def _history_via_worker(ticker: str, start: str) -> tuple[pd.DataFrame, str]:
     return out.drop_duplicates("date", keep="last").sort_values("date"), j.get("source", "worker")
 
 
+def say(step: str) -> None:
+    """Tell the page which step the analysis is on (shown in its progress window)."""
+    try:
+        import js
+        js.postMessage(js.JSON.parse('{"step": "%s"}' % step))
+    except Exception:
+        pass
+
+
+def _announce(module, name: str, step: str, when=None) -> None:
+    """Wrap module.name so each call first reports `step` (once per call, unless `when` says no)."""
+    f = getattr(module, name)
+    if getattr(f, "_announces", False):
+        return
+
+    def wrapped(*a, **k):
+        if when is None or when(*a, **k):
+            say(step)
+        return f(*a, **k)
+    wrapped._announces = True
+    setattr(module, name, wrapped)
+
+
+def _progress_hooks() -> None:
+    import berkshire
+    import buffett
+    import damodaran
+    import graham
+    import live
+    _announce(live, "_get_json", "sec", when=lambda url, *a, **k: "/sec/tickers" not in str(url))
+    _announce(collect_prices, "daily_prices", "prices")
+    _announce(collect_prices, "fetch_quote", "quote")
+    _announce(buffett, "assess", "buffett")
+    _announce(berkshire, "position", "berkshire")
+    _announce(graham, "assess", "graham")
+    _announce(damodaran, "story", "damodaran")
+    _announce(damodaran, "verdict", "page")
+
+
 def setup(worker_url: str) -> None:
     global WORKER
     WORKER = worker_url.rstrip("/")
@@ -75,6 +114,7 @@ def setup(worker_url: str) -> None:
     collect_prices.fetch_quote = _quote_via_worker
     collect_prices.fetch_market_cap = lambda symbol: None
     os.environ["BUILDING_STATIC_SITE"] = "1"
+    _progress_hooks()
 
 
 def render(ticker: str) -> str:
