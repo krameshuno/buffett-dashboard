@@ -8,6 +8,8 @@
 //   GET /history/SYMBOL?start=YYYY-MM-DD   daily closes {source, bars: [[date, close], ...]}
 //   GET /quote/SYMBOL                      latest trade {price, time, source}
 // Only these read-only paths are served; nothing else is passed on.
+// Deployed by .github/workflows/chat_worker.yml in krameshuno/bsu-enrollment-dashboard (it holds the
+// Cloudflare token); start that workflow by hand after changing this file.
 
 const ALLOWED = [
   "https://buffett-value-check.web.app",
@@ -119,11 +121,16 @@ async function historyYahoo(sym) {
 
 async function history(env, sym, start) {
   const errors = [];
-  for (const [name, f] of [["public", () => historyPublic(env, sym)], ["nasdaq", () => historyNasdaq(sym, start)],
-                           ["yahoo", () => historyYahoo(sym)]]) {
+  // Daily closes first (Nasdaq, then Yahoo): the tests need the price at each fiscal year-end, and
+  // Public.com's ten-year view has only monthly bars.
+  for (const [name, f] of [["nasdaq", () => historyNasdaq(sym, start)], ["yahoo", () => historyYahoo(sym)],
+                           ["public", () => historyPublic(env, sym)]]) {
     if (name === "public" && !env.PUBLIC_API_SECRET) continue;
-    try { return { source: name, bars: (await f()).filter(b => b[0] >= start) }; }
-    catch (e) { errors.push(String(e.message || e)); }
+    try {
+      const bars = (await f()).filter(b => b[0] >= start);
+      if (bars.length) return { source: name, bars };
+      errors.push(`${name}: no prices since ${start}`);
+    } catch (e) { errors.push(String(e.message || e)); }
   }
   throw new Error(errors.join("; "));
 }
