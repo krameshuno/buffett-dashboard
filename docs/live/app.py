@@ -439,7 +439,8 @@ with T_VERDICT:
         app = rows[rows["passed"].notna()]
         n_pass = int(app["passed"].astype(bool).sum())
         tone = "blue" if len(app) and n_pass == len(app) else "orange" if len(app) and n_pass < len(app) / 2 else "gray"
-        lines = [f"{'✓' if r.passed is True else '✗' if r.passed is False else '–'} {r.name}: **{r.value}**"
+        mark = lambda x: "–" if x is None or (isinstance(x, float) and np.isnan(x)) else ("✓" if bool(x) else "✗")
+        lines = [f"{mark(r.passed)} {r.name}: **{r.value}**"
                  for r in rows.itertuples()]
         card(group, f"{n_pass} of {len(app)} tests passed", tone, ["  \n".join(lines)])
 
