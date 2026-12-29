@@ -33,7 +33,9 @@ On Streamlit Cloud the live search needs the SEC contact as an app secret:
 ## Live search on the fast page (no Streamlit)
 
 The Firebase page (`docs/`, built by `build_site.py`) opens watchlist companies instantly. Any other
-company opens `live.html?t=TICKER`, which runs the dashboard's own Python in the browser with
+company is analyzed on the same page: a progress window (`docs/live/run.js`) lists each step with its
+time and the elapsed time, then the page updates in place and its address becomes `live.html?t=TICKER`
+(which also works as a direct link). The analysis runs the dashboard's own Python in the browser with
 [Pyodide](https://pyodide.org) (`web_live.py`): the same tests, Graham and Damodaran views and page layout
 as a watchlist company, in about 10 to 30 seconds the first time. Browsers cannot call the SEC or price
 services directly, so the page asks a Cloudflare Worker (`worker/`, `buffett-live`), which adds the SEC
