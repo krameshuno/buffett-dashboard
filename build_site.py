@@ -313,24 +313,20 @@ def _doc(body: str, ticker: str, tickers: list, names: dict, prefix: str) -> str
     opts = "".join(f'<option value="{t}"{" selected" if t == ticker else ""}>{html.escape(names.get(t, t))}</option>'
                    for t in tickers)
     picker = (f'<label class="pick">Watchlist <select onchange="location.href=\'{prefix}c/\'+this.value+\'.html\'+location.hash">'
-              f'{opts}</select></label> <label class="pick">or search any company '
-              f'<input id="q" list="allco" placeholder="Ticker or company name" autocomplete="off"></label>'
-              f'<datalist id="allco"></datalist>'
+              f'{opts}</select></label> <span class="pick srch">or search any company '
+              f'<input id="q" placeholder="Ticker or company name, e.g. UPS" autocomplete="off" spellcheck="false" '
+              f'role="combobox" aria-autocomplete="list" aria-controls="qlist" aria-expanded="false">'
+              f'<span id="qlist" role="listbox"></span></span>'
               f'<div class="cap">The {len(tickers)} watchlist companies open instantly here. Any other company '
               f"(about 10,000 file with the SEC) is analyzed on this page from its SEC filings, with the same "
-              f"tests (about 10 to 30 seconds the first time).</div>"
-              f"<script>(()=>{{const W=new Set({json.dumps(tickers)}),q=document.getElementById('q'),dl=document.getElementById('allco');"
-              f"let loaded=false;q.addEventListener('focus',()=>{{if(loaded)return;loaded=true;"
-              f"fetch('{prefix}tickers.json').then(r=>r.json()).then(a=>{{dl.innerHTML=a.map(([t,n])=>`<option value=\"${{t}} · ${{n}}\">`).join('')}})}});"
-              f"const go=()=>{{const t=q.value.split(' · ')[0].trim().toUpperCase();if(!t)return;"
-              f"location.href=W.has(t)?'{prefix}c/'+t+'.html':'{prefix}live.html?t='+encodeURIComponent(t)}};"
-              f"q.addEventListener('change',go);q.addEventListener('keydown',e=>{{if(e.key==='Enter')go()}})}})()</script>")
+              f"tests (about 10 to 30 seconds).</div>"
+              + SEARCH_JS.replace("__WATCH__", json.dumps(tickers)).replace("__PREFIX__", prefix))
     body = body.replace('<div id="company-picker"></div>', picker, 1)
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width,initial-scale=1">'
             f"<title>Buffett Stock Dashboard: {html.escape(names.get(ticker, ticker))}</title>"
-            f"<style>{CSS}.pick select{{font:inherit;padding:6px 10px;background:#1a1c24;color:#e6e6e6;border:1px solid #444;border-radius:6px;margin-left:8px}}</style>"
+            f"<style>{CSS}.pick select{{font:inherit;padding:6px 10px;background:#1a1c24;color:#e6e6e6;border:1px solid #444;border-radius:6px;margin-left:8px}}{SEARCH_CSS}</style>"
             f"</head><body><main>{body.replace('</h1>', '</h1>' + LIVE_LINE, 1)}"
             f'<div class="side"><p>Built {stamp} from the dashboard\'s data: SEC EDGAR 10-K filings, daily prices '
             f"and FRED. A rule-based reading of Buffett's published principles for learning, not investment advice.</p></div>"
@@ -421,6 +417,63 @@ def write_live(tickers: list) -> None:
                                           .replace("__APP__", APP_URL))
 
 
+# Search box: any ticker or company name; the best match (exact ticker first) is picked on Enter.
+SEARCH_CSS = """
+.srch{position:relative;display:inline-block}
+#q{font:inherit;padding:6px 10px;background:#1a1c24;color:#e6e6e6;border:1px solid #444;border-radius:6px;margin-left:8px;width:300px}
+#qlist{display:none;position:absolute;left:8px;top:calc(100% + 4px);z-index:50;width:420px;max-width:90vw;background:#1a1c24;
+  border:1px solid #444;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.5);overflow:hidden}
+#qlist.on{display:block}
+#qlist div{padding:7px 12px;cursor:pointer;display:flex;gap:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#qlist div b{min-width:64px;color:#a6c8ff}
+#qlist div.on,#qlist div:hover{background:#262f45}
+#qlist .w{margin-left:auto;color:#6fdc8c;font-size:12px}
+"""
+
+SEARCH_JS = r"""<script>(()=>{
+const W = new Set(__WATCH__), P = "__PREFIX__", q = document.getElementById("q"), box = document.getElementById("qlist");
+let all = null, hits = [], pick = 0;
+const load = () => all || (all = fetch(P + "tickers.json").then(r => r.json()).then(a =>
+  a.map(([t, n]) => ({ t, n, T: t.toUpperCase(), N: String(n).toUpperCase(), plain: !/[-.]/.test(t) }))));
+// Exact ticker first, then tickers that start with the text, then names whose words start with it,
+// then names that contain it; ordinary shares before warrants, units and other classes.
+const rank = (x, s) => x.T === s ? 0 : x.T.startsWith(s) ? 1 : (" " + x.N).includes(" " + s) ? 2 : x.N.includes(s) ? 3 : 9;
+function find(text) {
+  const s = text.split(" · ")[0].trim().toUpperCase();
+  if (!s || !Array.isArray(all)) return [];
+  const out = [];
+  for (const x of all) { const r = rank(x, s); if (r < 9) out.push([r, x.plain ? 0 : 1, W.has(x.t) ? 0 : 1, x.T.length, x]); }
+  out.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2] || a[3] - b[3]);
+  return out.slice(0, 8).map(o => o[4]);
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function show() {
+  box.innerHTML = hits.map((x, i) => `<div role="option" data-i="${i}" class="${i === pick ? "on" : ""}"><b>${esc(x.t)}</b>` +
+    `<span>${esc(x.n)}</span>${W.has(x.t) ? '<span class="w">watchlist</span>' : ""}</div>`).join("");
+  box.classList.toggle("on", hits.length > 0); q.setAttribute("aria-expanded", hits.length > 0);
+}
+function go(x) {
+  if (!x) return;
+  q.value = `${x.t} · ${x.n}`; box.classList.remove("on");
+  location.href = W.has(x.t) ? P + "c/" + x.t + ".html" :
+    P + "live.html?t=" + encodeURIComponent(x.t) + "&n=" + encodeURIComponent(x.n);
+}
+async function update() { await load(); all = await all; hits = find(q.value); pick = 0; show(); }
+q.addEventListener("focus", () => { load(); if (q.value) update(); });
+q.addEventListener("input", update);
+q.addEventListener("keydown", async e => {
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    e.preventDefault(); if (!hits.length) return;
+    pick = (pick + (e.key === "ArrowDown" ? 1 : hits.length - 1)) % hits.length; show();
+  } else if (e.key === "Enter") {
+    e.preventDefault(); await update(); go(hits[pick] || hits[0]);
+  } else if (e.key === "Escape") box.classList.remove("on");
+});
+box.addEventListener("mousedown", e => { const d = e.target.closest("div[data-i]"); if (d) { e.preventDefault(); go(hits[+d.dataset.i]); } });
+q.addEventListener("blur", () => setTimeout(() => box.classList.remove("on"), 150));
+})()</script>"""
+
+
 # The Web Worker that runs Python: loads Pyodide and the dashboard's files, then builds the page.
 RUNNER = r"""
 let py = null;
@@ -458,37 +511,50 @@ onmessage = async e => {
 """
 
 LIVE_PAGE = r"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Buffett Stock Dashboard: live search</title>
-<style>__CSS__ .wait{margin:30px 0;color:#c6c6c6} .bar{height:4px;background:#262730;border-radius:2px;overflow:hidden;max-width:520px}
-.bar i{display:block;height:100%;width:30%;background:#4589ff;animation:mv 1.6s ease-in-out infinite}
-@keyframes mv{0%{margin-left:-30%}100%{margin-left:100%}} .err{background:#4a1418;color:#ffb3b8;border-radius:8px;padding:10px 14px;white-space:pre-wrap}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Buffett Stock Dashboard: analyzing</title>
+<style>__CSS__
+.wait{display:flex;gap:18px;align-items:center;margin:40px 0 18px}
+.spin{width:44px;height:44px;border:4px solid #262730;border-top-color:#4589ff;border-radius:50%;animation:sp .9s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+.wait h2{margin:0 0 4px;font-size:21px}.wait .t{color:#a8a8a8;font-size:14px}.clock{font-variant-numeric:tabular-nums;color:#e6e6e6}
+.err{background:#4a1418;color:#ffb3b8;border-radius:8px;padding:10px 14px;white-space:pre-wrap;margin:30px 0 10px}</style>
 </head><body><main><h1>Buffett Stock Dashboard</h1>
-<div class="wait"><p id="msg">Starting…</p><div class="bar"><i></i></div>
-<p class="cap" id="sub">The company is analyzed right here from its SEC filings with the same Buffett, Graham and Damodaran tests as the watchlist. Nothing is installed.</p></div>
+<div id="box"><div class="wait"><div class="spin" aria-hidden="true"></div><div>
+<h2 id="what">Analyzing…</h2>
+<div class="t">Reading its SEC filings and prices and running the Buffett, Graham and Damodaran tests.
+This usually takes 10 to 30 seconds. <span class="clock" id="clock">0:00</span></div></div></div></div>
 <p><a href="index.html">Back to the watchlist</a></p></main>
 <script>
 const W = new Set(__WATCH__);
-const T = (new URLSearchParams(location.search).get("t") || "").toUpperCase().replace(/[^A-Z0-9.\-]/g, "").slice(0, 12);
-const msg = document.getElementById("msg");
+const Q = new URLSearchParams(location.search);
+const T = (Q.get("t") || "").toUpperCase().replace(/[^A-Z0-9.\-]/g, "").slice(0, 12);
+const N = (Q.get("n") || "").slice(0, 120);
 if (!T) { location.replace("index.html"); }
 else if (W.has(T)) { location.replace("c/" + T + ".html" + location.hash); }
 else {
-  document.title = "Buffett Stock Dashboard: " + T;
-  msg.textContent = "Analyzing " + T + "…";
+  const label = N ? `${N} (${T})` : T;
+  document.title = "Buffett Stock Dashboard: analyzing " + T;
+  document.getElementById("what").textContent = "Analyzing " + label + "…";
+  const t0 = Date.now(), clock = document.getElementById("clock");
+  const tick = setInterval(() => { const s = Math.round((Date.now() - t0) / 1000);
+    clock.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; }, 1000);
   const base = new URL("live/", location.href).href;
   const w = new Worker("live/runner.js");
+  let started = false;
+  const fail = text => { clearInterval(tick); w.terminate();
+    const box = document.getElementById("box");
+    box.innerHTML = '<div class="err"></div><p>Try again in a minute, or open <a id="alt"></a>.</p>';
+    box.querySelector(".err").textContent = "Could not analyze " + label + ": " + text;
+    const a = box.querySelector("#alt"); a.href = "__APP__/?ticker=" + encodeURIComponent(T); a.textContent = T + " in the Streamlit version"; };
   w.onmessage = e => {
-    if (e.data.status) msg.textContent = e.data.status;
-    if (e.data.html) { const h = location.hash; document.open(); document.write(e.data.html); document.close();
-                       if (h) { history.replaceState(null, "", h); } w.terminate(); }
+    if (e.data.status) started = true;
+    if (e.data.html) { clearInterval(tick); const h = location.hash;
+      document.open(); document.write(e.data.html); document.close();
+      if (h) history.replaceState(null, "", h); w.terminate(); }
     if (e.data.error) fail(e.data.error);
   };
-  const fail = text => { const b = document.querySelector(".bar"); if (b) b.remove();
-    msg.innerHTML = '<div class="err"></div><p>You can also open <a href="__APP__/?ticker=' + encodeURIComponent(T) +
-                    '">' + T + ' in the Streamlit version</a>.</p>';
-    msg.querySelector(".err").textContent = "Could not analyze " + T + ": " + text; };
   w.onerror = e => fail((e && e.message) || "the analysis could not start in this browser");
-  setTimeout(() => { if (msg.textContent.startsWith("Analyzing")) fail("Python did not start within 60 seconds."); }, 60000);
+  setTimeout(() => { if (!started) fail("the analysis did not start within 60 seconds."); }, 60000);
   w.postMessage({ ticker: T, worker: "__WORKER__", base });
 }
 </script></body></html>"""
