@@ -440,9 +440,7 @@ async function boot(base, say) {
     py.FS.mkdirTree(dir);
     py.FS.writeFile(root + f, new Uint8Array(await r.arrayBuffer()));
   }));
-  py.runPython(`import sys, os
-sys.path.insert(0, "${root}")
-os.chdir("${root}")`);
+  py.runPython(["import sys, os", `sys.path.insert(0, "${root}")`, `os.chdir("${root}")`].join("\n"));
 }
 onmessage = async e => {
   const { ticker, worker, base } = e.data;
@@ -451,9 +449,7 @@ onmessage = async e => {
     if (!py) await boot(base, say);
     say(`Reading ${ticker}'s SEC filings and prices, then running the Buffett, Graham and Damodaran tests…`);
     py.globals.set("W", worker); py.globals.set("T", ticker);
-    const html = py.runPython("import web_live
-web_live.setup(W)
-web_live.render(T)");
+    const html = py.runPython(["import web_live", "web_live.setup(W)", "web_live.render(T)"].join("\n"));
     postMessage({ html });
   } catch (err) {
     postMessage({ error: String(err && err.message || err).slice(-1200) });
