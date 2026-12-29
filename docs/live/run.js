@@ -90,7 +90,11 @@ function run(T, N, root, onLivePage) {
       step("page"); draw(); close();
       const url = root + "live.html?t=" + encodeURIComponent(T) + (N ? "&n=" + encodeURIComponent(N) : "");
       if (onLivePage) history.replaceState(null, "", url); else history.pushState(null, "", url);
-      const html = d.html.replace("</body>", "<script>addEventListener('popstate',()=>location.reload())<\/script></body>");
+      // The window stays the same, so each inline script gets its own block scope: a second "const CHAT" or
+      // "let x" would otherwise be refused as a redeclaration and that script (the Ask AI bubble) would not run.
+      const html = d.html.replace(/<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/g, (m, a, c) =>
+          /type=["']?(?!text\/javascript|module)[a-z]/i.test(a) ? m : `<script${a}>{\n${c}\n}<\/script>`)
+        .replace("</body>", "<script>addEventListener('popstate',()=>location.reload())<\/script></body>");
       document.open(); document.write(html); document.close(); window.scrollTo(0, 0);
     }
   };
