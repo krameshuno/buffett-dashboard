@@ -323,7 +323,7 @@ def _doc(body: str, ticker: str, tickers: list, names: dict, prefix: str) -> str
             f"</head><body><main>{body.replace('</h1>', '</h1>' + LIVE_LINE, 1)}"
             f'<div class="side"><p>Built {stamp} from the dashboard\'s data: SEC EDGAR 10-K filings, daily prices '
             f"and FRED. A rule-based reading of Buffett's published principles for learning, not investment advice.</p></div>"
-            f"</main><script>{JS}</script>{_chat(ticker, names, prefix, stamp)}</body></html>")
+            f"</main><script>{JS}</script>{_chat(ticker, names, prefix, stamp)}<script src='https://sriramdashboards.web.app/health/badge.js' data-app='buffett' defer></script></body></html>")
 
 
 def _chat(ticker: str, names: dict, prefix: str, stamp: str) -> str:
