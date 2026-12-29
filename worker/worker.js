@@ -176,7 +176,7 @@ export default {
       if (m) {
         const start = /^\d{4}-\d{2}-\d{2}$/.test(url.searchParams.get("start") || "") ? url.searchParams.get("start") : "2015-01-01";
         const sym = m[1].toUpperCase();
-        return withCors(await cached(request, ctx, `history/${sym}/${start}`, 3600,
+        return withCors(await cached(request, ctx, `h2/${sym}/${start}`, 3600,
           async () => json(await history(env, sym, start), 200, origin, 3600)));
       }
       m = p.match(/^\/quote\/([A-Za-z0-9.\-]{1,12})$/);
