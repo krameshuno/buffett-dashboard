@@ -19,6 +19,7 @@ import config
 from pipeline_utils import request_with_retry
 
 ANNUAL_FORMS = {"10-K", "10-K/A", "10-KT"}
+REPORT_FORMS = ANNUAL_FORMS | {"10-Q", "10-Q/A"}
 RAW_COLUMNS = ["ticker", "concept", "tag", "rank", "start", "end", "value", "filed", "form"]
 
 
@@ -38,6 +39,15 @@ def get_json(url: str) -> dict:
 def ticker_map(payload: dict) -> dict[str, tuple[int, str]]:
     """company_tickers.json -> {ticker: (cik, SEC company name)}."""
     return {row["ticker"].upper(): (int(row["cik_str"]), row["title"]) for row in payload.values()}
+
+
+def latest_report(submissions: dict) -> str | None:
+    """Accession number of the most recent 10-K or 10-Q, so the latest figures stay current."""
+    recent = submissions.get("filings", {}).get("recent", {})
+    for form, accn in zip(recent.get("form", []), recent.get("accessionNumber", [])):
+        if form in REPORT_FORMS:
+            return accn
+    return None
 
 
 def latest_annual_filing(submissions: dict) -> str | None:
@@ -91,5 +101,32 @@ def extract_annual(ticker: str, facts: dict, first_year: int) -> pd.DataFrame:
     if df.empty:
         return df
     # A restated year appears in several filings: keep the latest one.
+    df = df.sort_values("filed").drop_duplicates(["ticker", "tag", "start", "end"], keep="last")
+    return df.sort_values(["concept", "rank", "end"]).reset_index(drop=True)
+
+
+def extract_recent(ticker: str, facts: dict, since: str) -> pd.DataFrame:
+    """Figures from 10-Q and 10-K reports ending on or after `since`, any period length (quarter,
+    year to date, full year), stored as "q_" concepts. They give the trailing twelve months'
+    earnings and the latest balance sheet (see process.recent_figures)."""
+    gaap = facts.get("facts", {}).get("us-gaap", {})
+    rows = []
+    for concept in config.RECENT_CONCEPTS:
+        duration = concept in config.DURATION_TAGS
+        tags = config.DURATION_TAGS.get(concept) or config.INSTANT_TAGS.get(concept, [])
+        unit = config.UNITS.get(concept, "USD")
+        for rank, tag in enumerate(tags):
+            for e in gaap.get(tag, {}).get("units", {}).get(unit, []) or []:
+                end = e.get("end")
+                if not end or end < since or e.get("val") is None or e.get("form") not in REPORT_FORMS:
+                    continue
+                if duration and (not e.get("start") or not 80 <= _days(e["start"], end) <= 380):
+                    continue
+                rows.append({"ticker": ticker, "concept": f"q_{concept}", "tag": tag, "rank": rank,
+                             "start": e.get("start", "") if duration else "", "end": end,
+                             "value": float(e["val"]), "filed": e.get("filed", ""), "form": e.get("form", "")})
+    df = pd.DataFrame(rows, columns=RAW_COLUMNS)
+    if df.empty:
+        return df
     df = df.sort_values("filed").drop_duplicates(["ticker", "tag", "start", "end"], keep="last")
     return df.sort_values(["concept", "rank", "end"]).reset_index(drop=True)

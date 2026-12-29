@@ -1,8 +1,9 @@
 """Collect annual financial statements for the watchlist from the SEC.
 
-Writes data/raw/companies.csv (ticker, CIK, name, industry code, latest 10-K) and
-data/raw/sec_facts.csv (annual figures by tag). A company's full financials are
-downloaded only when it has filed a new annual report, or when it is new to the watchlist.
+Writes data/raw/companies.csv (ticker, CIK, name, industry code, latest 10-K and 10-Q) and
+data/raw/sec_facts.csv (annual figures by tag, plus recent 10-Q figures as "q_" concepts). A
+company's financials are downloaded only when it has filed a new 10-K or 10-Q, or when it is new
+to the watchlist.
 
 Run:  SEC_USER_AGENT="Your Name you@example.com" python collect_fundamentals.py
 """
@@ -21,7 +22,7 @@ import sec
 from pipeline_utils import read_csv_or_none, update_metadata, write_csv_if_changed
 
 COMPANY_COLUMNS = ["ticker", "name", "sec_name", "cik", "sic", "sic_description", "fiscal_year_end",
-                   "last_10k", "financial_type"]
+                   "last_10k", "last_report", "financial_type"]
 
 # Module attribute so tests can swap in fake downloads.
 get_json = sec.get_json
@@ -37,12 +38,13 @@ def financial_type(sic: int | None) -> str:
 
 def tags_version() -> str:
     """Fingerprint of the tag lists: when they change, every company is downloaded again."""
-    text = json.dumps([config.DURATION_TAGS, config.INSTANT_TAGS, config.UNITS], sort_keys=True)
+    text = json.dumps([config.DURATION_TAGS, config.INSTANT_TAGS, config.UNITS, config.RECENT_CONCEPTS], sort_keys=True)
     return hashlib.sha256(text.encode()).hexdigest()[:12]
 
 
 def main() -> int:
-    companies = read_csv_or_none(config.COMPANIES_FILE, dtype={"last_10k": str, "fiscal_year_end": str})
+    companies = read_csv_or_none(config.COMPANIES_FILE, dtype={"last_10k": str, "last_report": str,
+                                                               "fiscal_year_end": str})
     facts = read_csv_or_none(config.FACTS_RAW_FILE)
     known = {} if companies is None else companies.set_index("ticker").to_dict("index")
     have_facts = set() if facts is None else set(facts["ticker"])
@@ -65,14 +67,20 @@ def main() -> int:
         try:
             subs = get_json(config.SEC_SUBMISSIONS_URL.format(cik=cik))
             last_10k = sec.latest_annual_filing(subs)
+            last_report = sec.latest_report(subs)          # a new 10-Q refreshes the latest figures too
             sic = int(subs["sic"]) if str(subs.get("sic", "")).isdigit() else None
             rows.append({"ticker": ticker, "name": name, "sec_name": sec_name, "cik": cik, "sic": sic,
                          "sic_description": subs.get("sicDescription", ""),
                          "fiscal_year_end": subs.get("fiscalYearEnd", ""), "last_10k": last_10k,
-                         "financial_type": financial_type(sic)})
-            if ticker in have_facts and known.get(ticker, {}).get("last_10k") == last_10k:
-                continue                                   # no new annual report
-            df = sec.extract_annual(ticker, get_json(config.SEC_FACTS_URL.format(cik=cik)), first_year)
+                         "last_report": last_report, "financial_type": financial_type(sic)})
+            prev = known.get(ticker, {})
+            if ticker in have_facts and prev.get("last_10k") == last_10k and prev.get("last_report") == last_report:
+                continue                                   # no new 10-K or 10-Q
+            payload = get_json(config.SEC_FACTS_URL.format(cik=cik))
+            df = sec.extract_annual(ticker, payload, first_year)
+            if not df.empty:
+                recent = sec.extract_recent(ticker, payload, f"{first_year + config.FISCAL_YEARS - config.RECENT_YEARS}-01-01")
+                df = pd.concat([df, recent], ignore_index=True) if not recent.empty else df
             if df.empty:
                 print(f"Warning: no annual figures found for {ticker}.")
                 failed.append(ticker)

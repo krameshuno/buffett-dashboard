@@ -4,6 +4,7 @@
     GDP          nominal GDP (BEA, quarterly, $ billions at an annual rate)
     SP500        S&P 500 index (daily), carries the latest quarter forward as an estimate
     DGS10        10-year Treasury yield (daily, %), the bond yield stocks compete with
+    DAAA         Moody's Aaa corporate bond yield (daily, %), the Y in Graham's value formula
 
 Run:  python collect_market.py
 """
@@ -30,7 +31,12 @@ def main() -> int:
               "sp500": f"{year - 2}-01-01", "treasury_10y": f"{year - config.PRICE_YEARS}-01-01"}
     frames = []
     for key, (series_id, _) in config.MARKET_SERIES.items():
-        frames.append(parse_fred_csv(fetch_series(series_id, starts[key]), series_id, key))
+        try:
+            frames.append(parse_fred_csv(fetch_series(series_id, starts.get(key, f"{year - 2}-01-01")), series_id, key))
+        except Exception as err:
+            if key in ("equities", "gdp_nominal"):       # the Buffett Indicator cannot do without these
+                raise
+            print(f"Warning: {series_id} could not be read ({err}); keeping the stored values.")
         time.sleep(0.3)
     combined = upsert(read_csv_or_none(config.MARKET_RAW_FILE), pd.concat(frames, ignore_index=True),
                       keys=["series_id", "date"])

@@ -30,7 +30,39 @@ funds, and ETFs are not covered: the tests need 10-K statements.
 On Streamlit Cloud the live search needs the SEC contact as an app secret:
 **App settings > Secrets**: `SEC_USER_AGENT = "Your Name you@example.com"`.
 
+## Live search on the fast page (no Streamlit)
+
+The Firebase page (`docs/`, built by `build_site.py`) opens watchlist companies instantly. Any other
+company opens `live.html?t=TICKER`, which runs the dashboard's own Python in the browser with
+[Pyodide](https://pyodide.org) (`web_live.py`): the same tests, Graham and Damodaran views and page layout
+as a watchlist company, in about 10 to 30 seconds the first time. Browsers cannot call the SEC or price
+services directly, so the page asks a Cloudflare Worker (`worker/`, `buffett-live`), which adds the SEC
+contact (Worker secret `SEC_USER_AGENT`), reads prices (Public.com if the Worker has `PUBLIC_API_SECRET`,
+then Nasdaq, then Yahoo) and caches the answers. It serves only those read-only paths. The Worker is
+deployed by the "Deploy the chat relay" workflow in krameshuno/bsu-enrollment-dashboard, which holds the
+Cloudflare token.
+
+## Benjamin Graham's view
+
+The **Graham view** tab applies *The Intelligent Investor* (1973): the seven defensive-investor tests (size,
+current ratio of 2 with long-term debt below working capital, 10 years of profits, dividends, EPS up a third,
+P/E at most 15 on 3-year average earnings, P/B at most 1.5 or P/E x P/B at most 22.5), the five
+enterprising-investor tests, the Graham number, net current asset value ("net-nets"), and his 1974 formula
+EPS x (8.5 + 2g) x 4.4 / Y with today's Moody's Aaa yield (FRED `DAAA`) and a one-third margin of safety.
+Its recommendation sits beside the Buffett and Damodaran verdicts on the Verdict tab (`graham.py`).
+
+## Latest figures between annual reports
+
+Price ratios (P/E, P/B, earnings yield, Graham number) use the trailing twelve months' earnings and the
+latest balance sheet from the 10-Q reports filed since the last 10-K, as quote services do; a new 10-Q
+refreshes them. A stock split after the latest 10-K is recognized from the 10-Q share count. The tests and
+intrinsic value still use the 10-K years.
+
 ## Berkshire Hathaway's portfolio
+
+Every company page (watchlist or searched) shows Berkshire's position on the Verdict tab: shares, value,
+percent of the portfolio and rank if it holds the stock, and whether it trimmed or added in the last four
+quarters; or when it sold out; or that it never appeared in a 13F since 2013, with the 13F filing date.
 
 The **Berkshire portfolio** tab reads every 13F filing Berkshire Hathaway has made since
 mid-2013, when the filings became machine-readable (about 54 quarters). A 13F lists the
@@ -77,6 +109,8 @@ FRED (market, Treasury)  ──┘           commits only when something changed
 | `collect_market.py` | Corporate equity values, GDP, the S&P 500, and the 10-year Treasury yield from FRED |
 | `process.py` | Builds one row per company per fiscal year (fixing stock splits and odd share-count units) and the Buffett Indicator |
 | `buffett.py` | The tests, the valuation methods, and the verdict |
+| `graham.py` | Benjamin Graham's defensive and enterprising tests, his value formula, and his recommendation |
+| `web_live.py`, `worker/` | The live search on the Firebase page: the dashboard in the browser (Pyodide) and its Cloudflare Worker |
 | `collect_berkshire.py` | Reads Berkshire Hathaway's 13F filings (holdings each quarter since 2013) |
 | `berkshire.py` | Holdings by quarter, purchases and sales (splits recognized), and each holding's history |
 | `live.py` | Analyzes any searched ticker on demand with the same code path as the daily pipeline |

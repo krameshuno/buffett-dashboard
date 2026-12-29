@@ -24,6 +24,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 APP_URL = "https://buffett-value-check.streamlit.app"
 CHAT_URL = "https://afise-chat.sriram882004.workers.dev"   # Cloudflare relay that holds the NRP token
+LIVE_URL = "https://buffett-live.sriram882004.workers.dev"  # Cloudflare Worker for the live search (worker/)
+PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.29.3/full/"
+# What live.html needs to run the dashboard in the browser (Pyodide): its Python and its data files.
+LIVE_PY = ["app.py", "build_site.py", "config.py", "buffett.py", "graham.py", "berkshire.py", "damodaran.py",
+           "d3charts.py", "collect_prices.py", "collect_fundamentals.py", "live.py", "process.py", "sec.py",
+           "pipeline_utils.py", "fred.py", "assistant.py", "web_live.py", "chat_widget.js", "chat_widget.css"]
+LIVE_DATA = ["metadata.json", "processed/annual.csv", "processed/checks.csv", "processed/valuation.csv",
+             "processed/market.csv", "processed/market_now.csv", "processed/berkshire_holdings.csv",
+             "processed/berkshire_changes.csv", "processed/berkshire_current.csv", "raw/companies.csv",
+             "raw/sec_tickers.csv", "raw/prices_weekly.csv", "raw/damodaran_erp.csv",
+             "raw/damodaran_industries.csv", "raw/damodaran_ratings.csv", "raw/damodaran_tickers.csv"]
 CHAT_JS = (ROOT / "chat_widget.js").read_text() if (ROOT / "chat_widget.js").exists() else ""
 CHAT_CSS = (ROOT / "chat_widget.css").read_text() if (ROOT / "chat_widget.css").exists() else ""
 OUT = ROOT / "docs" / "index.html"
@@ -306,13 +317,13 @@ def _doc(body: str, ticker: str, tickers: list, names: dict, prefix: str) -> str
               f'<input id="q" list="allco" placeholder="Ticker or company name" autocomplete="off"></label>'
               f'<datalist id="allco"></datalist>'
               f'<div class="cap">The {len(tickers)} watchlist companies open instantly here. Any other company '
-              f"(about 10,000 file with the SEC) opens in the live dashboard, which analyzes it from its 10-K "
-              f"filings in a few seconds.</div>"
+              f"(about 10,000 file with the SEC) is analyzed on this page from its SEC filings, with the same "
+              f"tests (about 10 to 30 seconds the first time).</div>"
               f"<script>(()=>{{const W=new Set({json.dumps(tickers)}),q=document.getElementById('q'),dl=document.getElementById('allco');"
               f"let loaded=false;q.addEventListener('focus',()=>{{if(loaded)return;loaded=true;"
               f"fetch('{prefix}tickers.json').then(r=>r.json()).then(a=>{{dl.innerHTML=a.map(([t,n])=>`<option value=\"${{t}} · ${{n}}\">`).join('')}})}});"
               f"const go=()=>{{const t=q.value.split(' · ')[0].trim().toUpperCase();if(!t)return;"
-              f"location.href=W.has(t)?'{prefix}c/'+t+'.html':'{APP_URL}/?ticker='+encodeURIComponent(t)}};"
+              f"location.href=W.has(t)?'{prefix}c/'+t+'.html':'{prefix}live.html?t='+encodeURIComponent(t)}};"
               f"q.addEventListener('change',go);q.addEventListener('keydown',e=>{{if(e.key==='Enter')go()}})}})()</script>")
     body = body.replace('<div id="company-picker"></div>', picker, 1)
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d")
@@ -379,8 +390,109 @@ def build() -> Path:
             [[str(t), str(n).title() if str(n).isupper() else str(n)] for t, n in rows.itertuples(index=False)]))
     if not OUT.exists():
         OUT.write_text((OUT.parent / "c" / f"{tickers[0]}.html").read_text().replace("../c/", "c/"))
+    write_live(tickers)
     (OUT.parent / ".nojekyll").write_text("")
     return OUT
+
+
+def write_live(tickers: list) -> None:
+    """docs/live.html and docs/live/: any company, analyzed in the browser (see web_live.py)."""
+    import shutil
+    import config
+    live = OUT.parent / "live"
+    if live.exists():
+        shutil.rmtree(live)
+    files = []
+    for f in LIVE_PY:
+        if (ROOT / f).exists():
+            (live / f).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / f, live / f)
+            files.append(f)
+    for f in LIVE_DATA:
+        src = config.DATA_DIR / f
+        if src.exists():
+            (live / "data" / f).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, live / "data" / f)
+            files.append(f"data/{f}")
+    (live / "files.json").write_text(json.dumps(files))
+    (live / "runner.js").write_text(RUNNER.replace("__PYODIDE__", PYODIDE))
+    (OUT.parent / "live.html").write_text(LIVE_PAGE.replace("__WATCH__", json.dumps(tickers))
+                                          .replace("__WORKER__", LIVE_URL).replace("__CSS__", CSS)
+                                          .replace("__APP__", APP_URL))
+
+
+# The Web Worker that runs Python: loads Pyodide and the dashboard's files, then builds the page.
+RUNNER = r"""
+importScripts("__PYODIDE__pyodide.js");
+let py = null;
+async function boot(base, say) {
+  say("Starting Python in your browser (the first visit downloads about 20 MB; later visits are faster)…");
+  py = await loadPyodide({ indexURL: "__PYODIDE__" });
+  await py.loadPackage(["numpy", "pandas", "requests", "pyodide-http", "micropip"]);
+  try { await py.pyimport("micropip").install("markdown"); } catch (e) { /* plain-text fallback */ }
+  say("Loading the dashboard's code and data…");
+  const files = await (await fetch(base + "files.json", { cache: "no-cache" })).json();
+  const root = "/home/pyodide/app/";
+  await Promise.all(files.map(async f => {
+    const r = await fetch(base + f, { cache: "no-cache" });
+    if (!r.ok) throw new Error(`Could not load ${f} (${r.status})`);
+    const dir = (root + f).split("/").slice(0, -1).join("/");
+    py.FS.mkdirTree(dir);
+    py.FS.writeFile(root + f, new Uint8Array(await r.arrayBuffer()));
+  }));
+  py.runPython(`import sys, os
+sys.path.insert(0, "${root}")
+os.chdir("${root}")`);
+}
+onmessage = async e => {
+  const { ticker, worker, base } = e.data;
+  const say = s => postMessage({ status: s });
+  try {
+    if (!py) await boot(base, say);
+    say(`Reading ${ticker}'s SEC filings and prices, then running the Buffett, Graham and Damodaran tests…`);
+    py.globals.set("W", worker); py.globals.set("T", ticker);
+    const html = py.runPython("import web_live
+web_live.setup(W)
+web_live.render(T)");
+    postMessage({ html });
+  } catch (err) {
+    postMessage({ error: String(err && err.message || err).slice(-1200) });
+  }
+};
+"""
+
+LIVE_PAGE = r"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Buffett Stock Dashboard: live search</title>
+<style>__CSS__ .wait{margin:30px 0;color:#c6c6c6} .bar{height:4px;background:#262730;border-radius:2px;overflow:hidden;max-width:520px}
+.bar i{display:block;height:100%;width:30%;background:#4589ff;animation:mv 1.6s ease-in-out infinite}
+@keyframes mv{0%{margin-left:-30%}100%{margin-left:100%}} .err{background:#4a1418;color:#ffb3b8;border-radius:8px;padding:10px 14px;white-space:pre-wrap}</style>
+</head><body><main><h1>Buffett Stock Dashboard</h1>
+<div class="wait"><p id="msg">Starting…</p><div class="bar"><i></i></div>
+<p class="cap" id="sub">The company is analyzed right here from its SEC filings with the same Buffett, Graham and Damodaran tests as the watchlist. Nothing is installed.</p></div>
+<p><a href="index.html">Back to the watchlist</a></p></main>
+<script>
+const W = new Set(__WATCH__);
+const T = (new URLSearchParams(location.search).get("t") || "").toUpperCase().replace(/[^A-Z0-9.\-]/g, "").slice(0, 12);
+const msg = document.getElementById("msg");
+if (!T) { location.replace("index.html"); }
+else if (W.has(T)) { location.replace("c/" + T + ".html" + location.hash); }
+else {
+  document.title = "Buffett Stock Dashboard: " + T;
+  msg.textContent = "Analyzing " + T + "…";
+  const base = new URL("live/", location.href).href;
+  const w = new Worker("live/runner.js");
+  w.onmessage = e => {
+    if (e.data.status) msg.textContent = e.data.status;
+    if (e.data.html) { const h = location.hash; document.open(); document.write(e.data.html); document.close();
+                       if (h) { history.replaceState(null, "", h); } w.terminate(); }
+    if (e.data.error) { document.querySelector(".bar").remove();
+      msg.innerHTML = '<div class="err"></div><p>You can also open <a href="__APP__/?ticker=' + encodeURIComponent(T) +
+                      '">' + T + ' in the Streamlit version</a>.</p>';
+      msg.querySelector(".err").textContent = "Could not analyze " + T + ": " + e.data.error; }
+  };
+  w.postMessage({ ticker: T, worker: "__WORKER__", base });
+}
+</script></body></html>"""
 
 
 if __name__ == "__main__":

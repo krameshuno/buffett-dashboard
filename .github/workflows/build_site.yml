@@ -8,7 +8,8 @@ on:
   push:
     branches: [main]
     paths: ["app.py", "build_site.py", "d3charts.py", "config.py", "firebase.json", "assistant.py",
-            "chat_widget.js", "chat_widget.css"]
+            "chat_widget.js", "chat_widget.css", "graham.py", "berkshire.py", "buffett.py", "web_live.py",
+            "live.py", "process.py", "sec.py", "damodaran.py", "collect_prices.py"]
 
 permissions:
   contents: write

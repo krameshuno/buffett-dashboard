@@ -242,10 +242,12 @@ def test_dashboard_renders_every_tab():
     at = AppTest.from_file(str(config.ROOT / "app.py"), default_timeout=90).run()
     assert not at.exception, at.exception
     assert [t.label for t in at.tabs] == ["Verdict", "Moat", "Financial strength", "Management", "Valuation",
-                                          "Damodaran view", "Market", "Watchlist", "Berkshire portfolio",
-                                          "How we decide"]
+                                          "Graham view", "Damodaran view", "Market", "Watchlist",
+                                          "Berkshire portfolio", "How we decide"]
     assert at.metric[0].label == "Share price"
-    assert any("Two schools of value" in m.value for m in at.markdown)
+    assert any("Three schools of value" in m.value for m in at.markdown)
+    assert any("Berkshire Hathaway's position" in m.value for m in at.markdown)
+    assert any(m.value.startswith("Passes ") and "defensive tests" in m.value for m in at.markdown)
     assert any(m.value.startswith("**The story.**") for m in at.markdown)
     at.selectbox[0].set_value("BANK").run()
     assert not at.exception, at.exception
@@ -282,3 +284,92 @@ def test_daily_summary_after_the_close(monkeypatch):
     monkeypatch.setenv("GITHUB_EVENT_NAME", "workflow_dispatch")
     monkeypatch.setattr(notify, "is_daily_summary_run", lambda now=None: False)
     assert notify.build_alert(s, s, []) is None                                         # quiet midday run: no email
+
+
+# ---------------------------------------------------------------------------
+# Latest figures (10-Q), Graham, debt
+# ---------------------------------------------------------------------------
+def _q_rows(concept, entries):
+    return [{"ticker": "X", "concept": f"q_{concept}", "tag": "T", "rank": 0, "start": a, "end": b, "value": v,
+             "filed": f, "form": form} for a, b, v, f, form in entries]
+
+
+def test_trailing_twelve_months_and_latest_book():
+    rows = _q_rows("net_income", [
+        ("2025-01-01", "2025-12-31", 100.0, "2026-02-10", "10-K"),
+        ("2025-01-01", "2025-09-30", 70.0, "2026-10-30", "10-Q"),     # prior year to date (comparative)
+        ("2026-01-01", "2026-09-30", 90.0, "2026-10-30", "10-Q"),
+        ("2026-07-01", "2026-09-30", 32.0, "2026-10-30", "10-Q")])
+    rows += _q_rows("eps_diluted", [
+        ("2025-01-01", "2025-12-31", 1.00, "2026-02-10", "10-K"),
+        ("2025-01-01", "2025-09-30", 0.70, "2026-10-30", "10-Q"),
+        ("2026-01-01", "2026-09-30", 0.92, "2026-10-30", "10-Q")])
+    rows += _q_rows("shares_diluted", [("2026-07-01", "2026-09-30", 99.0, "2026-10-30", "10-Q")])
+    rows += [{"ticker": "X", "concept": "q_equity", "tag": "StockholdersEquity", "rank": 0, "start": "",
+              "end": e, "value": v, "filed": "2026-10-30", "form": "10-Q"} for e, v in
+             (("2025-12-31", 500.0), ("2026-09-30", 594.0))]
+    rows += [{"ticker": "X", "concept": "q_goodwill", "tag": "Goodwill", "rank": 0, "start": "", "end": "2026-09-30",
+              "value": 99.0, "filed": "2026-10-30", "form": "10-Q"}]
+    facts = pd.DataFrame(rows)
+    assert process.trailing_twelve_months(facts, "net_income")[0] == pytest.approx(120.0)
+    d = pd.DataFrame({"fy_end": [pd.Timestamp("2025-12-31")], "fiscal_year": [2025], "shares": [100.0],
+                      "shares_estimated": [False], "split_since_annual": [1.0]})
+    r = process.recent_figures(facts, d)
+    assert r["ttm_eps"] == pytest.approx(1.22)              # 1.00 + 0.92 - 0.70, the sum of reported EPS
+    assert r["ttm_end"] == "2026-09-30" and r["ttm_basis"] == "trailing 12 months"
+    assert r["bvps_now"] == pytest.approx(6.0) and r["tangible_bvps_now"] == pytest.approx(5.0)
+
+
+def test_split_after_the_10k_is_found():
+    facts = pd.DataFrame(_q_rows("shares_diluted", [("2026-07-01", "2026-09-30", 400.0, "2026-10-30", "10-Q")]))
+    ratio, shares = process.split_since_annual(facts, 100.0)
+    assert ratio == 4.0 and shares == 400.0
+    assert process.split_since_annual(facts, 390.0) == (1.0, 400.0)
+
+
+def test_price_ratios_use_the_latest_figures():
+    run_all()
+    annual = pd.read_csv(config.ANNUAL_FILE)
+    d = annual[annual["ticker"] == "GOOD"].reset_index(drop=True)
+    plain = buffett.value_company(d, "operating", 100.0, 25, 4.5)
+    newer = buffett.value_company(d, "operating", 100.0, 25, 4.5,
+                                  recent={"ttm_eps": 5.0, "ttm_end": "2026-09-30", "ttm_basis": "trailing 12 months",
+                                          "bvps_now": 20.0, "book_end": "2026-09-30"})
+    assert newer["pe_now"] == pytest.approx(20.0) and newer["pb_now"] == pytest.approx(5.0)
+    assert newer["iv_base"] == pytest.approx(plain["iv_base"])          # value still from the 10-K
+    assert "trailing 12 months" in newer["eps_basis"]
+
+
+def test_graham_tests_and_verdict():
+    import graham
+    run_all()
+    annual = pd.read_csv(config.ANNUAL_FILE)
+    good = annual[annual["ticker"] == "GOOD"].reset_index(drop=True)
+    mkt = pd.read_csv(config.MARKET_NOW_FILE)
+    assert mkt["aaa_yield"].iloc[0] == pytest.approx(5.40)
+    tests, row = graham.assess(good, "operating", 1e6, None, mkt)          # absurd price: fails price tests
+    keys = {t.key: t.passed for t in tests}
+    assert keys["size"] and keys["stability"] and keys["dividends"] and keys["growth"]
+    assert keys["pe"] is False and row["gr_def_total"] == 7
+    eps = good["eps"].iloc[-1]
+    g = row["gr_growth"]
+    assert row["gr_value"] == pytest.approx(eps * (8.5 + 2 * g) * 4.4 / 5.40)
+    cheap = graham.assess(good, "operating", 0.5 * good["bvps"].iloc[-1], None, mkt)[1]
+    assert cheap["gr_verdict"] != row["gr_verdict"]
+    weak = annual[annual["ticker"] == "WEAK"].reset_index(drop=True)
+    assert graham.assess(weak, "operating", 10.0, None, mkt)[1]["gr_tone"] == "orange"
+
+
+def test_debt_tags_are_not_counted_twice():
+    base = pd.DataFrame({"fy_end": pd.to_datetime(["2024-12-31", "2025-12-31"]), "fiscal_year": [2024, 2025],
+                         "net_income": [10.0, 10.0], "eps_diluted": [1.0, 1.0], "shares_diluted": [10.0, 10.0],
+                         "long_term_debt_total": [50.0, 50.0],
+                         "long_term_debt_total_tag": ["DebtLongtermAndShorttermCombinedAmount"] * 2,
+                         "short_term_borrowings": [5.0, 5.0], "interest_expense": [2.0, 2.0],
+                         **{c: [np.nan, np.nan] for c in process.BASE_COLUMNS
+                            if c not in ("net_income", "eps_diluted", "shares_diluted", "long_term_debt_total",
+                                         "short_term_borrowings", "interest_expense")}})
+    d = process.derive(base, None)
+    assert d["total_debt"].iloc[-1] == pytest.approx(50.0)               # already includes short-term debt
+    base["interest_expense"] = [40.0, 40.0]                              # 80% interest: a fragment of the debt
+    assert process.derive(base, None)["total_debt"].isna().all()

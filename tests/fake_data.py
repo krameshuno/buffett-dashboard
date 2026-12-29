@@ -100,7 +100,9 @@ def nasdaq(start_price: float = 50.0, growth: float = 0.08, end: str = "2026-12-
 
 def fred(series_id: str, start: str) -> str:
     lines = [f"observation_date,{series_id}"]
-    if series_id == "DGS10":
+    if series_id == "DAAA":
+        lines += [f"{d:%Y-%m-%d},5.40" for d in pd.bdate_range("2026-11-01", "2026-12-03")]
+    elif series_id == "DGS10":
         lines += [f"{d:%Y-%m-%d},4.50" for d in pd.bdate_range("2026-11-01", "2026-12-03")]
     elif series_id == "SP500":
         lines += [f"{d:%Y-%m-%d},{6000 if d <= pd.Timestamp('2026-06-30') else 6600}"

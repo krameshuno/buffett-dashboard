@@ -1,0 +1,13 @@
+name = "buffett-live"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# Per-IP rate limit (free on all plans): 60 requests a minute. One company search makes about five.
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "1002"
+simple = { limit = 60, period = 60 }
+
+# Secrets (wrangler secret put): SEC_USER_AGENT (name and contact the SEC asks for) and, optionally,
+# PUBLIC_API_SECRET (Public.com prices; without it the Worker uses Nasdaq, then Yahoo).

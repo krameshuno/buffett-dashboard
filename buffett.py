@@ -252,8 +252,11 @@ def scenario_growth(g: float) -> dict[str, float]:
 
 def value_company(d: pd.DataFrame, kind: str, price: float, mos: float, treasury: float | None,
                   discount: float = config.DISCOUNT_RATE, growth: float | None = None,
-                  terminal: float = config.TERMINAL_GROWTH, capex_mode: str | None = None) -> dict:
-    """All valuation figures for one company. growth=None uses the historical estimate."""
+                  terminal: float = config.TERMINAL_GROWTH, capex_mode: str | None = None,
+                  recent: dict | None = None) -> dict:
+    """All valuation figures for one company. growth=None uses the historical estimate.
+    recent: trailing-twelve-month EPS and the latest book value (process.recent_figures); the
+    price ratios use them, the 10-K's figures otherwise."""
     fin = kind in ("bank", "insurer")
     last = d.iloc[-1]
     out: dict = {"price": price, "mos": mos, "discount_rate": discount, "terminal_growth": terminal}
@@ -263,12 +266,24 @@ def value_company(d: pd.DataFrame, kind: str, price: float, mos: float, treasury
     out["payout5"] = float(pay5.clip(0, 100).mean()) if len(pay5) else 0.0
     eps, bvps = last["eps"], last["bvps"]
     out["eps"], out["bvps"] = eps, bvps
-    out["pe_now"] = price / eps if pd.notna(eps) and eps > 0 else np.nan
-    out["pb_now"] = price / bvps if pd.notna(bvps) and bvps > 0 else np.nan
-    out["earnings_yield"] = 100 * eps / price if pd.notna(eps) and price > 0 else np.nan
+    # Price ratios use the latest twelve months and balance sheet (10-Q), like quote services do.
+    recent = recent or {}
+    eps_now = recent.get("ttm_eps", np.nan)
+    eps_now = eps_now if pd.notna(eps_now) else eps
+    bv_now = recent.get("bvps_now", np.nan)
+    bv_now = bv_now if pd.notna(bv_now) else bvps
+    out["eps_now"], out["bvps_now"] = eps_now, bv_now
+    out["eps_basis"] = (f"trailing 12 months to {recent['ttm_end']}" if pd.notna(recent.get("ttm_eps", np.nan))
+                        and recent.get("ttm_basis") == "trailing 12 months" else
+                        f"fiscal {int(last['fiscal_year'])}")
+    out["book_basis"] = (f"balance sheet of {recent['book_end']}" if pd.notna(recent.get("bvps_now", np.nan))
+                         else f"fiscal {int(last['fiscal_year'])}")
+    out["pe_now"] = price / eps_now if pd.notna(eps_now) and eps_now > 0 else np.nan
+    out["pb_now"] = price / bv_now if pd.notna(bv_now) and bv_now > 0 else np.nan
+    out["earnings_yield"] = 100 * eps_now / price if pd.notna(eps_now) and price > 0 else np.nan
     out["treasury_10y"] = treasury
-    out["graham_number"] = (math.sqrt(config.GRAHAM_MULTIPLE * eps * bvps)
-                            if pd.notna(eps) and pd.notna(bvps) and eps > 0 and bvps > 0 else np.nan)
+    out["graham_number"] = (math.sqrt(config.GRAHAM_MULTIPLE * eps_now * bv_now)
+                            if pd.notna(eps_now) and pd.notna(bv_now) and eps_now > 0 and bv_now > 0 else np.nan)
     out["justified_pb"] = justified_pb(out["roe5"], discount) if pd.notna(out["roe5"]) else np.nan
 
     # Equity-bond method (Buffettology): grow book value at ROE x share retained, earn ROE on
@@ -375,16 +390,19 @@ def market_terms(market_now: pd.DataFrame | None) -> tuple[float, str, float | N
 
 
 def assess(ticker: str, name: str, kind: str, sector: str, d: pd.DataFrame, price: float, price_date: str,
-           market_now: pd.DataFrame | None) -> tuple[list[Check], dict]:
+           market_now: pd.DataFrame | None, recent: dict | None = None) -> tuple[list[Check], dict]:
     """Tests, valuation, and verdict for one company (d: its annual rows, oldest first)."""
     mos, band, treasury = market_terms(market_now)
     checks = checks_for(ticker, d, kind)
     fin = kind in ("bank", "insurer")
     passed, total, grade = quality(checks, config.FIN_MIN_TESTS if fin else config.MIN_TESTS)
-    v = value_company(d, kind, price, mos, treasury)
+    v = value_company(d, kind, price, mos, treasury, recent=recent)
     text, tone = verdict(grade, v["valuation_grade"])
     import damodaran                       # a second, independent valuation of the same stock
     dam = damodaran.assess(ticker, d, kind, price, treasury)
+    import graham                          # and Benjamin Graham's tests and value
+    _, gr = graham.assess(d, kind, price, recent, market_now)
+    rec = {f"recent_{k}": val for k, val in (recent or {}).items()}
     notes = []
     if bool(d["shares_estimated"].any()):
         notes.append("Share count estimated from Nasdaq's market value: the company reports shares only by class.")
@@ -394,12 +412,26 @@ def assess(ticker: str, name: str, kind: str, sector: str, d: pd.DataFrame, pric
            "quality_pct": round(100 * passed / total, 1) if total else np.nan,
            "quality_grade": grade, **v, "verdict": text, "verdict_tone": tone,
            "market_band": band, "headline": headline(name, passed, total, grade, v, band),
-           "notes": " ".join(notes), **dam}
+           "notes": " ".join(notes), **dam, **gr, **rec}
     return checks, row
 
 
-def run(annual: pd.DataFrame, companies: pd.DataFrame, latest: pd.DataFrame, market_now: pd.DataFrame | None):
+def recent_of(row) -> dict | None:
+    """A recent.csv row (or valuation row's recent_ columns) as the dict value_company expects."""
+    if row is None:
+        return None
+    r = dict(row)
+    if any(k.startswith("recent_") for k in r):
+        r = {k[len("recent_"):]: val for k, val in r.items() if k.startswith("recent_")}
+    for k in ("ttm_end", "ttm_basis", "book_end"):
+        r[k] = "" if r.get(k) is None or (isinstance(r.get(k), float) and np.isnan(r[k])) else str(r[k])
+    return r
+
+
+def run(annual: pd.DataFrame, companies: pd.DataFrame, latest: pd.DataFrame, market_now: pd.DataFrame | None,
+        recent: pd.DataFrame | None = None):
     info = companies.set_index("ticker")
+    rec = {} if recent is None or recent.empty else {r["ticker"]: r for r in recent.to_dict("records")}
     prices = latest.set_index("ticker")
     all_checks, rows = [], []
     for ticker in config.WATCHLIST:
@@ -411,7 +443,7 @@ def run(annual: pd.DataFrame, companies: pd.DataFrame, latest: pd.DataFrame, mar
         as_of = prices.loc[ticker, "as_of"] if "as_of" in prices.columns and pd.notna(prices.loc[ticker, "as_of"]) \
             else prices.loc[ticker, "date"]
         checks, row = assess(ticker, config.WATCHLIST[ticker], kind, sector, d,
-                             float(prices.loc[ticker, "close"]), str(as_of), market_now)
+                             float(prices.loc[ticker, "close"]), str(as_of), market_now, recent_of(rec.get(ticker)))
         all_checks += checks
         rows.append(row)
     checks_df = pd.DataFrame([c.__dict__ for c in all_checks])
@@ -426,7 +458,8 @@ def main() -> int:
     if annual is None or companies is None or latest is None:
         print("Run the collectors and process.py first.")
         return 1
-    checks, val = run(annual, companies, latest, read_csv_or_none(config.MARKET_NOW_FILE))
+    checks, val = run(annual, companies, latest, read_csv_or_none(config.MARKET_NOW_FILE),
+                      read_csv_or_none(config.RECENT_FILE, keep_default_na=True))
     write_csv_if_changed(checks, config.CHECKS_FILE)
     write_csv_if_changed(val.round(4), config.VALUATION_FILE)
     counts = val["verdict"].value_counts().to_dict()

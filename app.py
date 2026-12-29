@@ -18,8 +18,10 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
+import berkshire
 import buffett
 import config
+import graham
 import damodaran
 import d3charts as d3
 import collect_prices
@@ -30,7 +32,9 @@ import sec
 
 # Streamlit Cloud reruns app.py after each push but can keep older copies of the project's
 # own modules in memory; reloading them keeps rules and charts in step with app.py.
-for _module in (config, d3, sec, process, damodaran, buffett, collect_prices, live):
+# (Not when build_site.py or the in-browser live search runs it: those set up the modules themselves.)
+for _module in ((d3,) if os.environ.get("BUILDING_STATIC_SITE") else
+                (config, d3, sec, process, damodaran, graham, berkshire, buffett, collect_prices, live)):
     importlib.reload(_module)
 # The SEC asks for a contact on every request; on Streamlit Cloud it comes from the app's secrets.
 SECRETS_ERROR = None
@@ -140,7 +144,8 @@ def analyze_live(ticker: str, market_stamp: str, code_version: str) -> dict:
 
 # Live results are cached for six hours; a change to the analysis code starts a fresh cache.
 CODE_VERSION = hashlib.sha256(b"".join((config.ROOT / f).read_bytes() for f in
-                                        ("config.py", "sec.py", "process.py", "buffett.py", "live.py"))).hexdigest()[:12]
+                                        ("config.py", "sec.py", "process.py", "buffett.py", "graham.py",
+                                         "live.py"))).hexdigest()[:12]
 
 
 try:
@@ -182,17 +187,22 @@ if ticker not in labels:
         d = res["annual"].copy()
         ck = res["checks"]
         p = res["prices"].sort_values("date")
+        recent = res.get("recent")
         live_note = (f"{v['name']} is not on the daily watchlist, so it was analyzed live from its SEC filings and "
-                     f"daily prices with the same tests and valuation. Results are kept for six hours.")
+                     f"daily prices with the same tests and valuation." +
+                     (" The analysis ran in your browser; reload the page for fresh figures."
+                      if os.environ.get("BUILDING_STATIC_SITE") else " Results are kept for six hours."))
     except Exception as err:                       # explain, then fall back to a watchlist company
         live_error = (f"Could not analyze {ticker}: {err}" if isinstance(err, live.NotCovered)
-                      else f"Could not analyze {ticker} right now ({type(err).__name__}). Try again shortly.")
+                      else f"Could not analyze {ticker} right now ({type(err).__name__}: {str(err)[:160]}). "
+                           "Try again shortly.")
         ticker = "KO" if "KO" in order else order[0]
 if ticker in labels:
     v = valuation.set_index("ticker").loc[ticker]
     d = annual[annual["ticker"] == ticker].sort_values("fy_end").reset_index(drop=True)
     ck = checks[checks["ticker"] == ticker]
     p = weekly[weekly["ticker"] == ticker].sort_values("date")
+    recent = buffett.recent_of(v)
 @st.cache_data(ttl=60, show_spinner=False)
 def live_quote(symbol: str, minute: str) -> dict | None:
     """The latest trade from Public.com, at most a minute old (None if it cannot be read)."""
@@ -205,7 +215,7 @@ _q = live_quote(ticker, pd.Timestamp.now(tz="America/New_York").strftime("%Y-%m-
 if _q and (str(v.get("price_date", ""))[:16] < f"{_q['date']} {_q['time']}"[:16] or abs(_q["price"] - float(v["price"])) > 1e-6):
     try:
         ck_list, row = buffett.assess(ticker, v["name"], v["financial_type"], v.get("sector", ""), d,
-                                      _q["price"], f"{_q['date']} {_q['time']}", market_now)
+                                      _q["price"], f"{_q['date']} {_q['time']}", market_now, recent)
         v = pd.Series(row)
         ck = pd.DataFrame([c.__dict__ for c in ck_list])
     except Exception:
@@ -266,10 +276,76 @@ def threshold_grid(rows: list[tuple[str, str, float, bool, str]]) -> None:
                    missing_label="Not reported", row_height=34, show_values="all", clamp_quantile=0.9)
 
 
+def _q_date(s_: str) -> str:
+    try:
+        t_ = pd.Timestamp(s_)
+        return f"{t_:%b} {t_.day}, {t_.year}"
+    except Exception:
+        return str(s_)
+
+
+def brk_text(pos: dict) -> tuple[str, str, str]:
+    """(badge, badge color, one or two sentences) for Berkshire's position in a company."""
+    q, filed = pos.get("quarter", ""), pos.get("filed", "")
+    src = (f"Berkshire's 13F for {q}, filed with the SEC on {_q_date(filed)}" if filed and filed != "nan"
+           else f"Berkshire's 13F for {q}")
+    st_ = pos["status"]
+    if st_ == "No data":
+        return "Berkshire data not loaded", "gray", "Berkshire's 13F filings have not been collected yet."
+    if st_ == "Never held":
+        return ("Not held by Berkshire", "gray",
+                f"Berkshire Hathaway has not reported this stock in any 13F since {pos['first_quarter']} ({src}).")
+    if st_ == "Sold out":
+        cls = pos["classes"]
+        c0 = max(cls, key=lambda c_: c_.get("sold_quarter") or "")
+        return ("Sold out by Berkshire", "orange",
+                f"Berkshire held it from {c0['first_quarter']} to {c0['last_held']} (peak {c0['peak_pct']:.1f}% of its "
+                f"stock portfolio in {c0['peak_quarter']}) and sold its last shares in {c0['sold_quarter']}: "
+                f"{c0['shares_last'] / 1e6:,.2f}M shares worth {big(c0['value_last'])} at the end of {c0['last_held']}, "
+                f"sold {c0['trims']} times before the exit. It does not hold the stock now ({src}).")
+    held = [c_ for c_ in pos["classes"] if c_["held_now"]]
+    parts = []
+    for c_ in held:
+        move = {"Trimmed": f"trimmed {c_['last_change']:+.0f}% in {q}", "Added": f"added {c_['last_change']:+.0f}% in {q}",
+                "New position": f"new in {q}"}.get(c_.get("last_action"), f"unchanged in {q}")
+        parts.append(f"{c_['name']}: {c_['shares'] / 1e6:,.2f}M shares, {big(c_['value'])}, {c_['pct']:.1f}% of the "
+                     f"portfolio, held since {config.BERKSHIRE_FIRST_BOUGHT.get(ticker, c_['held_since'])}, {move}")
+    lead = (f"Berkshire Hathaway holds {big(pos['value'])} of it, {pos['pct']:.1f}% of its U.S. stock portfolio "
+            f"(its #{pos['rank']} holding). " if len(held) > 1 else
+            f"Berkshire Hathaway holds it, its #{pos['rank']} holding. ")
+    recent_txt = []
+    for c_ in held:
+        for r in c_["recent"]:
+            if r["action"] == "Trimmed":
+                recent_txt.append(f"sold {abs(r['change_pct']):.0f}% of its shares in {r['quarter']}")
+            elif r["action"] == "Added":
+                recent_txt.append(f"added {r['change_pct']:.0f}% in {r['quarter']}")
+            elif r["action"] == "New position":
+                recent_txt.append(f"opened a position in {r['quarter']}")
+    badge = {"Held, trimming": ("Held by Berkshire, trimming", "orange"),
+             "Held, adding": ("Held by Berkshire, adding", "blue"),
+             "Held, new position": ("New Berkshire holding", "blue"),
+             "Held, buying and selling": ("Held by Berkshire, buying and selling", "gray"),
+             "Held, unchanged": ("Held by Berkshire, unchanged", "blue")}[st_]
+    nq = config.BERKSHIRE_RECENT_QUARTERS
+    tail = (f" In the last {nq} quarters it " + ", ".join(recent_txt) + "." if recent_txt
+            else f" No change in its shares in the last {nq} quarters.")
+    return badge[0], badge[1], lead + "; ".join(parts) + "." + tail + f" Source: {src}."
+
+
+def brk_card(ticker_: str, name_: str) -> None:
+    pos = berkshire.position(ticker_, name_, bh, bch)
+    badge, color, text = brk_text(pos)
+    with st.container(border=True):
+        st.markdown("**Berkshire Hathaway's position**")
+        st.badge(badge, color=color)
+        st.markdown(text)
+
+
 # ---------------------------------------------------------------------------
-tabs = st.tabs(["Verdict", "Moat", "Financial strength", "Management", "Valuation", "Damodaran view",
-                "Market", "Watchlist", "Berkshire portfolio", "How we decide"])
-T_VERDICT, T_MOAT, T_STRENGTH, T_MGMT, T_VALUE, T_DAM, T_MARKET, T_WATCH, T_BRK, T_HOW = tabs
+tabs = st.tabs(["Verdict", "Moat", "Financial strength", "Management", "Valuation", "Graham view",
+                "Damodaran view", "Market", "Watchlist", "Berkshire portfolio", "How we decide"])
+T_VERDICT, T_MOAT, T_STRENGTH, T_MGMT, T_VALUE, T_GRAHAM, T_DAM, T_MARKET, T_WATCH, T_BRK, T_HOW = tabs
 
 # ---------------------------------------------------------------------------
 # Verdict
@@ -288,6 +364,7 @@ with T_VERDICT:
     st.markdown(v["headline"])
     if isinstance(v.get("notes"), str) and v["notes"]:
         st.caption(v["notes"])
+    brk_card(ticker, v["name"])
     if v10 is None and v10_error:
         st.caption(f"The comparison with the 10-K year-end price could not be worked out ({v10_error}).")
     if v10 is not None:
@@ -309,10 +386,10 @@ with T_VERDICT:
                                            _num(v10["earnings_yield"], "{:.1f}%"), v10["verdict"]],
         })
         st.dataframe(cmp, hide_index=True, width="stretch")
-        st.caption("Both columns use the same 10-K figures (earnings, book value, owner earnings), so intrinsic "
-                   "value and the buy-below price match; what changes is the price, and with it the price ratios, "
-                   "how far the price sits from value, and the verdict. A negative \"intrinsic value vs. price\" "
-                   "means the price is above value, the same measure shown under the intrinsic value card.")
+        st.caption("Intrinsic value and the buy-below price come from the 10-K in both columns, so they match. "
+                   f"Today's price ratios use the latest figures ({v.get('eps_basis', 'the 10-K')} earnings, "
+                   f"{v.get('book_basis', 'the 10-K')} book value); the year-end column uses the 10-K's. A negative "
+                   "\"intrinsic value vs. price\" means the price is above value.")
     t = st.columns(3) + st.columns(3)
     t[0].metric("Share price", fmt_money(v["price"]), help=f"Price as of {v['price_date']} (Eastern). During "
                 "trading hours this is the last trade, delayed about 15 minutes; otherwise the closing price.")
@@ -330,11 +407,14 @@ with T_VERDICT:
                 delta_color="blue" if v["quality_grade"] == "Strong" else "orange" if v["quality_grade"] == "Weak" else "gray")
     t[4].metric("Price / earnings", f"{v['pe_now']:.1f}" if pd.notna(v["pe_now"]) else "n/a",
                 delta=f"10-year median {v['pe_median']:.1f}" if pd.notna(v["pe_median"]) else None,
-                delta_color="gray", delta_arrow="off")
+                delta_color="gray", delta_arrow="off",
+                help=f"Price over earnings per share for the {v.get('eps_basis', 'latest fiscal year')} "
+                     f"(${v.get('eps_now', v['eps']):,.2f})." if pd.notna(v.get("eps_now", v["eps"])) else None)
     t[5].metric("Price / book", f"{v['pb_now']:.1f}" if pd.notna(v["pb_now"]) else "n/a",
                 delta=(f"Justified by ROE: {v['justified_pb']:.1f}" if pd.notna(v["justified_pb"]) else None),
                 delta_color="gray", delta_arrow="off",
-                help="The price-to-book a company's 5-year average return on equity supports: (ROE - 3%) / (10% - 3%).")
+                help="Book value from the " + str(v.get("book_basis", "latest 10-K")) + ". Justified: the price-to-book "
+                     "a company's 5-year average return on equity supports, (ROE - 3%) / (10% - 3%).")
 
     st.subheader("Price against value")
     st.caption("Weekly closing price over 10 years, with today's base-case intrinsic value and buy-below price.")
@@ -397,18 +477,27 @@ with T_VERDICT:
         else:
             agree = "They disagree. Damodaran's cash-flow story finds the stock cheap, while Buffett's approach holds back, usually on business quality or the margin of safety the expensive market demands."
         with st.container(border=True):
-            st.markdown("**Two schools of value**")
-            cols2 = st.columns(2)
+            st.markdown("**Three schools of value**")
+            cols2 = st.columns(3)
             with cols2[0]:
                 st.caption("Buffett (quality first, margin of safety)")
                 st.badge(v["verdict"], color=TONE.get(v["verdict_tone"], "gray"))
                 st.markdown(f"Intrinsic value **{fmt_money(v['iv_base'])}**, buy below **{fmt_money(v['buy_below'])}**")
             with cols2[1]:
+                st.caption("Graham (safety tests, a cheap price)")
+                st.badge(v.get("gr_verdict", "Not assessed"), color=TONE.get(v.get("gr_tone", "gray"), "gray"))
+                if pd.notna(v.get("gr_value", np.nan)):
+                    st.markdown(f"Passes **{int(v['gr_def_passed'])} of {int(v['gr_def_total'])}** defensive tests; "
+                                f"value **{fmt_money(v['gr_value'])}**, buy below **{fmt_money(v['gr_buy_below'])}**")
+                elif pd.notna(v.get("gr_def_total", np.nan)):
+                    st.markdown(f"Passes **{int(v['gr_def_passed'])} of {int(v['gr_def_total'])}** defensive tests; "
+                                "no formula value without positive earnings")
+            with cols2[2]:
                 st.caption("Damodaran (story, cash flows, price vs. value)")
                 st.badge(dverdict, color=TONE.get(v.get("dam_tone", "gray"), "gray"))
                 if pd.notna(dv):
                     st.markdown(f"Value **{fmt_money(dv)}** (range {fmt_money(v.get('dam_p10'))} to {fmt_money(v.get('dam_p90'))})")
-            st.markdown(agree + " See the Damodaran view tab for his reasoning.")
+            st.markdown(agree + " See the Graham view and Damodaran view tabs for their reasoning.")
 
 # ---------------------------------------------------------------------------
 # Moat
@@ -524,7 +613,7 @@ with T_VALUE:
     kind = v["financial_type"]
     vv = buffett.value_company(d, kind, float(v["price"]), mos, mkt["treasury_10y"] if mkt is not None else None,
                                discount=discount, growth=None if fin else growth, terminal=terminal,
-                               capex_mode=capex_mode)
+                               capex_mode=capex_mode, recent=recent)
     k = st.columns(4)
     k[0].metric("Share price", fmt_money(vv["price"]))
     k[1].metric("Intrinsic value (base)", fmt_money(vv["iv_base"]),
@@ -554,6 +643,8 @@ with T_VALUE:
         ("Growth assumed, years 1 to 5", pct(vv["growth_used"], 1) if not fin else "Not used"),
         ("Historical growth (owner earnings or EPS, the lower)", pct(vv["growth_hist"], 1) if not fin else "Not used"),
         ("Average return on equity, 5 years", pct(vv["roe5"], 1)),
+        (f"Earnings per share ({vv['eps_basis']})", fmt_money(vv["eps_now"])),
+        (f"Book value per share ({vv['book_basis']})", fmt_money(vv["bvps_now"])),
         ("Earnings yield (EPS / price)", pct(vv["earnings_yield"], 1)),
         ("10-year Treasury yield", pct(vv["treasury_10y"], 2) if vv["treasury_10y"] is not None else "n/a"),
         ("Equity-bond method: expected return a year", pct(vv["equity_bond_return"], 1)),
@@ -580,6 +671,78 @@ with T_VALUE:
                                     {"label": "Earnings per share", "color": GOLD, "values": d["eps"]}],
                       y_label="Dollars per share", fmt=",.2f", height=280, date_format="FY%Y",
                       tip_date_format="Fiscal year ending %b %-d, %Y")
+
+# ---------------------------------------------------------------------------
+# Graham view
+# ---------------------------------------------------------------------------
+with T_GRAHAM:
+    st.subheader("Benjamin Graham's view: is it safe, and is it cheap?")
+    st.caption("Benjamin Graham, Buffett's teacher, judged a stock by tests anyone can check and bought only at a "
+               "price well below value. From *The Intelligent Investor* (1973): seven tests for the defensive "
+               "investor, five looser ones for the enterprising investor, and his value formula, revised in 1974.")
+    gt, gr = graham.assess(d, v["financial_type"], float(v["price"]), recent, market_now)
+    k = st.columns(5)
+    k[0].metric("Graham's value", fmt_money(gr["gr_value"]),
+                delta=f"{gr['gr_upside_pct']:+.0f}% vs. price" if pd.notna(gr["gr_upside_pct"]) else None,
+                delta_color="blue" if pd.notna(gr["gr_upside_pct"]) and gr["gr_upside_pct"] > 0 else "orange",
+                delta_arrow="off", help="EPS x (8.5 + 2 x growth) x 4.4 / today's Aaa bond yield.")
+    k[1].metric("Buy below", fmt_money(gr["gr_buy_below"]), delta=f"{config.GRAHAM_MOS:.0f}% margin of safety",
+                delta_color="gray", delta_arrow="off")
+    k[2].metric("Graham number", fmt_money(gr["gr_number"]), help="The most a defensive investor should pay: "
+                f"square root of {config.GRAHAM_MULTIPLE} x EPS x book value per share.")
+    k[3].metric("Defensive tests", f"{gr['gr_def_passed']} of {gr['gr_def_total']}",
+                delta=f"Enterprising {gr['gr_ent_passed']} of {gr['gr_ent_total']}", delta_color="gray", delta_arrow="off")
+    k[4].metric("Price / 3-year earnings", f"{gr['gr_pe3']:.1f}" if pd.notna(gr["gr_pe3"]) else "n/a",
+                delta=f"P/B {gr['gr_pb']:.2f}" if pd.notna(gr["gr_pb"]) else None, delta_color="gray", delta_arrow="off")
+    st.badge(gr["gr_verdict"], color=TONE.get(gr["gr_tone"], "gray"))
+    st.markdown(graham.summary(gr, float(v["price"])))
+
+    def g_table(group: str) -> pd.DataFrame:
+        return pd.DataFrame([{"Test": t_.name, "Rule": t_.rule, "Result": t_.value,
+                              "Pass": {True: "✓ Pass", False: "✗ Fail"}.get(t_.passed, "Not applicable"),
+                              "Note": t_.note} for t_ in gt if t_.group == group])
+    gl, gr_ = st.columns([3, 2])
+    with gl:
+        st.markdown("**Defensive investor (chapter 14)**")
+        st.dataframe(g_table("Defensive"), hide_index=True, width="stretch", key="t_gr_def")
+    with gr_:
+        st.markdown("**Enterprising investor (chapter 15)**")
+        st.dataframe(g_table("Enterprising"), hide_index=True, width="stretch", key="t_gr_ent")
+    g_vals = [("Graham's formula value", gr["gr_value"]), ("Buy below (formula)", gr["gr_buy_below"]),
+              ("Graham number", gr["gr_number"]), ("Net current asset value", gr["gr_ncav_ps"]),
+              ("Share price today", float(v["price"]))]
+    g_vals = [(a, b) for a, b in g_vals if pd.notna(b)]
+    st.markdown("**Graham's measures of value per share**")
+    d3.hbar_chart([a for a, _ in g_vals], [b for _, b in g_vals], fmt=",.2f", x_label="Dollars per share",
+                  row_height=28, signed=True, prefix="$", highlight=["Share price today"])
+    st.caption(f"Inputs: EPS ${gr['gr_eps']:,.2f} ({v.get('eps_basis', 'latest fiscal year')}); growth "
+               f"{gr['gr_growth']:.1f}% a year (3-year average EPS growth over the record, held between 0% and "
+               f"{config.GRAHAM_GROWTH_CAP:.0f}%); bond yield {gr['gr_yield']:.2f}% ({gr['gr_yield_basis']}). "
+               "Net current asset value is current assets minus all liabilities, per share: a stock below "
+               "two-thirds of it is a Graham \"net-net\".")
+    with st.expander("How Graham decides, and how it differs from Buffett"):
+        st.markdown(f"""
+- **Defensive investor:** buy only companies that pass all seven tests: size (sales of
+  {big(config.GRAHAM_MIN_REVENUE)} or more), a current ratio of {config.GRAHAM_CURRENT_RATIO:.0f} with long-term
+  debt no more than working capital, ten years of profits, a long dividend record, EPS up a third over ten years,
+  a price no more than {config.GRAHAM_PE_MAX:.0f} times three-year average earnings, and a price no more than
+  {config.GRAHAM_PB_MAX} times book value (or P/E x P/B no more than {config.GRAHAM_PE_PB_MAX:g}).
+- **Enterprising investor:** looser tests (current ratio {config.GRAHAM_ENT_CURRENT_RATIO}, debt at most 110% of
+  working capital, no loss in five years, some dividend, higher earnings than five years ago) and a price under
+  120% of net tangible assets. Deepest bargains, "net-nets", sell below two-thirds of current assets minus all liabilities.
+- **Value formula (1974):** EPS x (8.5 + 2g) x 4.4 / Y, where 8.5 is the P/E of a company with no growth, g the
+  expected growth rate, 4.4% the Aaa bond yield of 1962 and Y today's. Buy with a margin of safety of about a third.
+- **Recommendation here:** all defensive tests passed is a buy for the defensive investor; otherwise a net-net or a
+  company passing every enterprising test is a bargain for the enterprising investor; a company that passes the
+  quality tests but not the two price tests is "sound, too expensive"; one that passes only the price tests is
+  "cheap, but fails the safety tests"; the rest are a pass.
+- **Where it differs from Buffett.** Graham paid little for assets and diversified widely; Buffett, with Munger,
+  pays a fair price for a wonderful business and holds it. That is why most of Buffett's favorites fail Graham's
+  price tests: they earn high returns on little book value.
+
+The 10-K data covers about ten years, so the dividend test checks every year on file rather than Graham's 20.
+A rule-based reading for learning, not investment advice.
+""")
 
 # ---------------------------------------------------------------------------
 # Damodaran view
@@ -781,6 +944,9 @@ with T_WATCH:
         "P/E": table["pe_now"].round(1), "P/B": table["pb_now"].round(1),
         "Damodaran value": table["dam_value"].round(2) if "dam_value" in table else None,
         "Damodaran verdict": table["dam_verdict"] if "dam_verdict" in table else None,
+        "Graham verdict": table["gr_verdict"] if "gr_verdict" in table else None,
+        "Berkshire": [brk_text(berkshire.position(t_, n_, bh, bch))[0].replace(" by Berkshire", "").replace("Berkshire ", "")
+                      for t_, n_ in zip(table["ticker"], table["name"])],
     }), hide_index=True, width="stretch", key="t_watch")
 
 # ---------------------------------------------------------------------------
@@ -1033,6 +1199,9 @@ year or more), and drop the margin, capital-spending, and debt tests.
   and up by half (at least two points).
 - **Banks and insurers:** justified price-to-book, (ROE - {config.TERMINAL_GROWTH:.0f}%) / ({config.DISCOUNT_RATE:.0f}% -
   {config.TERMINAL_GROWTH:.0f}%), times book value per share.
+- **Price ratios** (P/E, P/B, earnings yield, Graham number) use the trailing twelve months' earnings and the
+  latest balance sheet from the 10-Q reports filed since the 10-K, as quote services do; intrinsic value and the
+  tests use the 10-K figures.
 - **Cross-checks:** earnings yield against the 10-year Treasury, the Graham number
   (square root of {config.GRAHAM_MULTIPLE} x EPS x book value per share), price-to-book against the level
   return on equity justifies, and the equity-bond method from *Buffettology* (book value grows at ROE x
@@ -1053,6 +1222,33 @@ The buy-below price is intrinsic value minus a margin of safety that depends on 
 | Strong | Wonderful company at a good price | Wonderful company at a fair price | Wonderful company, wait for a better price |
 | Mixed | Cheap, but is the moat real? | No clear edge | Pass: mixed quality, full price |
 | Weak | Value trap risk | Pass: fails most tests | Pass: fails most tests |
+
+### Benjamin Graham's tests (Graham view tab)
+
+| Investor | Test | Passes when |
+| --- | --- | --- |
+| Defensive | Size | Annual sales of {big(config.GRAHAM_MIN_REVENUE)} or more |
+| Defensive | Financial condition | Current ratio {config.GRAHAM_CURRENT_RATIO:.0f} or more and long-term debt no more than working capital (not for banks and insurers) |
+| Defensive | Earnings stability | Profit in each of the last {config.GRAHAM_EARNINGS_YEARS} years |
+| Defensive | Dividend record | Dividends paid in every year on file (Graham: {config.GRAHAM_DIVIDEND_YEARS} years) |
+| Defensive | Earnings growth | 3-year average EPS up {config.GRAHAM_EPS_GROWTH:.0f}% or more over 10 years |
+| Defensive | Price to earnings | Price at most {config.GRAHAM_PE_MAX:.0f} x average EPS of the last 3 years |
+| Defensive | Price to assets | P/B at most {config.GRAHAM_PB_MAX}, or P/E x P/B at most {config.GRAHAM_PE_PB_MAX:g} |
+| Enterprising | Financial condition | Current ratio {config.GRAHAM_ENT_CURRENT_RATIO} or more, debt at most 110% of working capital |
+| Enterprising | Earnings stability | No loss in {config.GRAHAM_ENT_EARNINGS_YEARS} years |
+| Enterprising | Dividend | Some current dividend |
+| Enterprising | Earnings growth | EPS above 5 years earlier |
+| Enterprising | Price | Under {config.GRAHAM_ENT_PRICE_TO_TANGIBLE:.0%} of net tangible assets per share |
+
+**Value:** EPS x ({config.GRAHAM_BASE_PE} + 2g) x {config.GRAHAM_AAA_1962} / Aaa bond yield, buy below it less a
+{config.GRAHAM_MOS:.0f}% margin of safety. **Net-net:** price at most two-thirds of current assets minus all liabilities.
+
+### Berkshire Hathaway's position
+
+The Verdict tab shows, for any company searched, what Berkshire's latest 13F filing reports: the shares, value
+and percent of its portfolio if it holds the stock, whether it trimmed or added in the last
+{config.BERKSHIRE_RECENT_QUARTERS} quarters, or when it sold out. It updates when a new 13F is filed (mid-February,
+mid-May, mid-August, mid-November).
 
 ### Limits
 

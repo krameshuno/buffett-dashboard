@@ -57,12 +57,17 @@ def pick(facts: pd.DataFrame, concept: str, end: pd.Timestamp) -> tuple[float, s
     return float(best["value"]), best["tag"]
 
 
+TAGGED = ("long_term_debt_total", "debt_current")     # which tag was used matters for these
+
+
 def base_table(ticker: str, facts: pd.DataFrame) -> pd.DataFrame:
     rows = []
     for end in year_ends(facts):
         row = {"ticker": ticker, "fy_end": end, "fiscal_year": fiscal_year(end)}
         for concept in BASE_COLUMNS:
-            row[concept], _ = pick(facts, concept, end)
+            row[concept], t = pick(facts, concept, end)
+            if concept in TAGGED:
+                row[f"{concept}_tag"] = t or ""
         rows.append(row)
     return pd.DataFrame(rows)
 
@@ -107,7 +112,9 @@ def maintenance_capex(capex: pd.Series, dna: pd.Series, mode: str | None = None)
     return np.minimum(capex, dna.fillna(capex))
 
 
-def derive(df: pd.DataFrame, prices: pd.DataFrame | None) -> pd.DataFrame:
+def derive(df: pd.DataFrame, prices: pd.DataFrame | None, extra_split: float = 1.0) -> pd.DataFrame:
+    """extra_split: a stock split after the latest 10-K (seen in a later 10-Q's share count), so
+    every year's per-share figures match today's share basis and price."""
     d = df.sort_values("fy_end").reset_index(drop=True).copy()
     num = lambda c: pd.to_numeric(d[c], errors="coerce")
 
@@ -121,7 +128,7 @@ def derive(df: pd.DataFrame, prices: pd.DataFrame | None) -> pd.DataFrame:
     scale = np.where(np.abs(ratio / scale - 1) < 0.2, scale, 1.0)
     reported = reported * scale
     shares_asis = reported.where(reported.notna(), implied.where(implied > 0))
-    factor = split_factors(shares_asis)
+    factor = split_factors(shares_asis) * extra_split
     d["split_factor"] = factor
     d["shares"] = shares_asis * factor
     eps_reported = num("eps_diluted") / factor
@@ -147,10 +154,24 @@ def derive(df: pd.DataFrame, prices: pd.DataFrame | None) -> pd.DataFrame:
     d["interest_cover"] = _div(d["ebit"], interest)
 
     # Debt: total long-term debt (or its non-current and current parts) plus short-term borrowings.
+    # Two tags already include the short-term borrowings: DebtLongtermAndShorttermCombinedAmount and
+    # DebtCurrent (all debt due within a year), so nothing is added to them a second time.
     total_lt = num("long_term_debt_total")
-    parts = num("long_term_debt_noncurrent") + num("debt_current").fillna(0)
-    lt = total_lt.where(total_lt.notna(), parts)
-    d["total_debt"] = lt + num("short_term_borrowings").fillna(0)
+    noncurrent, current = num("long_term_debt_noncurrent"), num("debt_current")
+    short = num("short_term_borrowings").fillna(0)
+    tag = lambda c: d[f"{c}_tag"] if f"{c}_tag" in d else pd.Series("", index=d.index)
+    combined = tag("long_term_debt_total").eq("DebtLongtermAndShorttermCombinedAmount")
+    all_current = tag("debt_current").eq("DebtCurrent")
+    from_total = total_lt + short.where(~combined, 0)
+    from_parts = noncurrent + current.fillna(0) + short.where(~all_current, 0)
+    debt = from_total.where(total_lt.notna(), from_parts)
+    # DebtCurrent covers commercial paper that LongTermDebt leaves out (PepsiCo): take the larger.
+    debt = debt.where(~(all_current & noncurrent.notna() & total_lt.notna()),
+                      np.fmax(debt, noncurrent + current.fillna(0)))
+    # A debt figure that implies more than 25% interest a year is only a fragment of the company's
+    # debt (Ford reports its debt by segment only), so it counts as not reported.
+    rate = pd.Series(_div(interest, debt))
+    d["total_debt"] = debt.where(~((rate > 0.25) & (debt > 0)))
 
     eq = num("equity")
     avg_eq = (eq + eq.shift(1)).div(2).where(eq.shift(1).notna(), eq)
@@ -195,6 +216,116 @@ def derive(df: pd.DataFrame, prices: pd.DataFrame | None) -> pd.DataFrame:
     return d
 
 
+# ---------------------------------------------------------------------------
+# The latest figures: trailing twelve months and the latest balance sheet (10-Q reports)
+# ---------------------------------------------------------------------------
+def _q(facts: pd.DataFrame, concept: str) -> pd.DataFrame:
+    rows = facts[facts["concept"] == f"q_{concept}"].copy()
+    if rows.empty:
+        return rows
+    rows["end_d"] = pd.to_datetime(rows["end"])
+    if (rows["start"].fillna("") != "").any():
+        rows["start_d"] = pd.to_datetime(rows["start"].replace("", np.nan))
+        rows["days"] = (rows["end_d"] - rows["start_d"]).dt.days
+    # One value per period: the preferred tag, then the latest filing.
+    return rows.sort_values(["rank", "filed"], ascending=[True, False]) \
+        .drop_duplicates(["start", "end"]).sort_values("end_d")
+
+
+def _near(rows: pd.DataFrame, when: pd.Timestamp, days: int = 10) -> pd.DataFrame:
+    return rows[(rows["end_d"] - when).abs() <= pd.Timedelta(days=days)]
+
+
+def trailing_twelve_months(facts: pd.DataFrame, concept: str) -> tuple[float, pd.Timestamp, str] | None:
+    """(value, period end, basis): the latest full year if it is the latest period reported,
+    else last fiscal year + this year to date - the same period a year earlier."""
+    rows = _q(facts, concept)
+    if rows.empty or "days" not in rows:
+        return None
+    latest = rows["end_d"].max()
+    tag = rows[rows["end_d"] == latest].sort_values("rank")["tag"].iloc[0]
+    rows = rows[rows["tag"] == tag]
+    full = rows[rows["days"].between(350, 380)]
+    hit = _near(full, latest, 5)
+    if not hit.empty:
+        return float(hit["value"].iloc[0]), latest, "fiscal year"
+    ytd = rows[rows["end_d"] == latest].sort_values("days").iloc[-1]
+    fy = _near(full, ytd["start_d"] - pd.Timedelta(days=1))
+    prior = _near(rows, latest - pd.DateOffset(years=1))
+    prior = prior[(prior["days"] - ytd["days"]).abs() <= 10]
+    if fy.empty or prior.empty:
+        return None
+    return float(fy["value"].iloc[0] + ytd["value"] - prior["value"].iloc[0]), latest, "trailing 12 months"
+
+
+def _latest_quarter_shares(facts: pd.DataFrame) -> tuple[float, pd.Timestamp] | None:
+    rows = _q(facts, "shares_diluted")
+    if rows.empty or "days" not in rows:
+        return None
+    rows = rows[rows["end_d"] == rows["end_d"].max()].sort_values("days")
+    return float(rows["value"].iloc[0]), rows["end_d"].iloc[0]
+
+
+def split_since_annual(facts: pd.DataFrame, fy_shares: float | None) -> tuple[float, float | None]:
+    """(split ratio, latest share count on today's basis). A share count in a later 10-Q that is
+    a whole split ratio above the 10-K's means the stock split after the annual report."""
+    q = _latest_quarter_shares(facts)
+    if q is None or not fy_shares or not np.isfinite(fy_shares) or fy_shares <= 0:
+        return 1.0, None
+    shares = q[0]
+    ratio = shares / fy_shares
+    if ratio > 500 or ratio < 1 / 500:                 # counts tagged in thousands or millions by mistake
+        shares /= 10 ** np.round(np.log10(ratio))
+        ratio = shares / fy_shares
+    if ratio > 1.35:
+        match = [r for r in SPLIT_RATIOS if abs(ratio / r - 1) < 0.12]
+        return (float(match[0]), shares) if match else (1.0, None)
+    return (1.0, shares) if ratio > 0.6 else (1.0, None)
+
+
+def recent_figures(facts: pd.DataFrame, d: pd.DataFrame) -> dict:
+    """Trailing-twelve-month EPS and the latest book value per share (and tangible book value),
+    for price ratios that do not wait for the next 10-K. Missing figures fall back to the 10-K."""
+    out = {"ttm_eps": np.nan, "ttm_net_income": np.nan, "ttm_end": "", "ttm_basis": "",
+           "bvps_now": np.nan, "tangible_bvps_now": np.nan, "book_end": "", "shares_now": np.nan}
+    if d is None or d.empty:
+        return out
+    last = d.iloc[-1]
+    fy_shares = float(last["shares"]) if pd.notna(last["shares"]) else None
+    split = float(last.get("split_since_annual", 1.0) or 1.0)
+    _, shares = split_since_annual(facts, fy_shares / split if fy_shares else None)
+    if shares is None or bool(last.get("shares_estimated", False)):
+        shares = fy_shares                              # share classes only: keep the 10-K basis
+    out["shares_now"] = shares
+    ni = trailing_twelve_months(facts, "net_income")
+    eps = trailing_twelve_months(facts, "eps_diluted")
+    if eps is not None and split == 1.0 and not bool(last.get("shares_estimated", False)):
+        out["ttm_eps"], end, out["ttm_basis"] = eps[0], eps[1], eps[2]   # sum of reported EPS, as data vendors do
+        out["ttm_end"] = str(end.date())
+    elif ni is not None and shares:
+        out["ttm_eps"], end, out["ttm_basis"] = ni[0] / shares, ni[1], ni[2]
+        out["ttm_end"] = str(end.date())
+    if ni is not None:
+        out["ttm_net_income"] = ni[0]
+    eq = _q(facts, "equity")
+    if not eq.empty and shares:
+        row = eq[eq["end_d"] == eq["end_d"].max()].sort_values("rank").iloc[0]
+        end = row["end_d"]
+        intang = 0.0
+        for c in ("goodwill", "intangibles"):
+            g = _near(_q(facts, c), end, 5) if not _q(facts, c).empty else pd.DataFrame()
+            intang += float(g.sort_values("rank")["value"].iloc[0]) if not g.empty else 0.0
+        out["bvps_now"] = float(row["value"]) / shares
+        out["tangible_bvps_now"] = (float(row["value"]) - intang) / shares
+        out["book_end"] = str(end.date())
+    # The latest 10-Q must be newer than the 10-K to add anything.
+    fy_end = pd.Timestamp(last["fy_end"])
+    for key, end_key in (("ttm_eps", "ttm_end"), ("bvps_now", "book_end")):
+        if out[end_key] and pd.Timestamp(out[end_key]) < fy_end - pd.Timedelta(days=10):
+            out[key], out[end_key] = np.nan, ""
+    return out
+
+
 def company_table(ticker: str, facts: pd.DataFrame, prices: pd.DataFrame | None,
                   close: float | None = None, market_cap: float | None = None) -> pd.DataFrame:
     """One company's fiscal years with every ratio. Used by the daily pipeline and by the
@@ -208,7 +339,13 @@ def company_table(ticker: str, facts: pd.DataFrame, prices: pd.DataFrame | None,
     if base["shares_diluted"].isna().all() and market_cap and close and close > 0:
         base["shares_diluted"] = market_cap / close
         base["shares_estimated"] = True
-    return derive(base, prices)
+    d = derive(base, prices)
+    # A split after the latest 10-K: restate every year on today's share basis.
+    ratio, _ = split_since_annual(facts, d["shares"].iloc[-1] if len(d) else None)
+    if ratio != 1.0 and not base["shares_estimated"].any():
+        d = derive(base, prices, extra_split=ratio)
+    d["split_since_annual"] = ratio
+    return d
 
 
 def build_annual(facts: pd.DataFrame, weekly: pd.DataFrame | None, latest: pd.DataFrame | None) -> pd.DataFrame:
@@ -227,9 +364,13 @@ def build_annual(facts: pd.DataFrame, weekly: pd.DataFrame | None, latest: pd.Da
         table = company_table(ticker, f, p, close, cap)
         if not table.empty:
             frames.append(table)
+            RECENT.append({"ticker": ticker, **recent_figures(f, table)})
     out = pd.concat(frames, ignore_index=True)
     out["fy_end"] = out["fy_end"].dt.strftime("%Y-%m-%d")
     return out
+
+
+RECENT: list[dict] = []          # filled by build_annual, written to recent.csv
 
 
 # ---------------------------------------------------------------------------
@@ -265,6 +406,7 @@ def build_market(raw: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
             ratio, as_of, basis = 100 * eq_now / gdp_latest, idx.index.max(), "estimate"
     band, mos = buffett_band(ratio)
     y10 = wide["treasury_10y"].dropna() if "treasury_10y" in wide else pd.Series(dtype=float)
+    aaa = wide["aaa_yield"].dropna() if "aaa_yield" in wide else pd.Series(dtype=float)
     now = pd.DataFrame([{
         "as_of": as_of, "buffett_pct": round(ratio, 1), "basis": basis,
         "official_quarter": last["quarter"], "official_pct": round(float(last["ratio"]), 1),
@@ -272,6 +414,8 @@ def build_market(raw: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
         "band": band, "margin_of_safety": mos,
         "treasury_10y": float(y10.iloc[-1]) if not y10.empty else np.nan,
         "treasury_date": y10.index[-1] if not y10.empty else "",
+        "aaa_yield": float(aaa.iloc[-1]) if not aaa.empty else np.nan,
+        "aaa_date": aaa.index[-1] if not aaa.empty else "",
     }])
     return hist, now
 
@@ -284,8 +428,10 @@ def main() -> int:
         return 1
     weekly = read_csv_or_none(config.PRICES_RAW_FILE, parse_dates=["date"])
     latest = read_csv_or_none(config.LATEST_PRICE_FILE)
+    RECENT.clear()
     annual = build_annual(facts, weekly, latest)
     write_csv_if_changed(annual.round(6), config.ANNUAL_FILE)
+    write_csv_if_changed(pd.DataFrame(RECENT), config.RECENT_FILE)
     print(f"annual.csv: {annual['ticker'].nunique()} companies, {len(annual)} company-years")
 
     market_raw = read_csv_or_none(config.MARKET_RAW_FILE)

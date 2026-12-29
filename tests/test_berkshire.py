@@ -137,3 +137,18 @@ def test_alert_line_and_dashboard_tab(fake_sec):
     at = AppTest.from_file(str(config.ROOT / "app.py"), default_timeout=90).run()
     assert not at.exception, at.exception
     assert any(m.label.startswith("Portfolio value") for m in at.metric)
+
+
+def test_position_for_a_searched_company(fake_sec):
+    run_all()
+    add_to_listing([("BAC", 70858, "BANK OF AMERICA CORP /DE/")])
+    assert collect_berkshire.main() == 0
+    assert berkshire.main() == 0
+    h = pd.read_csv(config.BERKSHIRE_HOLDINGS_FILE, dtype={"cusip": str})
+    ch = pd.read_csv(config.BERKSHIRE_CHANGES_FILE, dtype={"cusip": str})
+    apple = berkshire.position("AAPL", "Apple Inc.", h, ch)
+    assert apple["status"] == "Held, trimming" and apple["shares"] > 0 and apple["filed"]
+    assert apple["classes"][0]["recent"][-1]["action"] == "Trimmed"
+    bac = berkshire.position("BAC", "Bank of America Corp", h, ch)
+    assert bac["status"] == "Sold out" and bac["sold_quarter"] == "2022Q4"
+    assert berkshire.position("ZZZZ", "Nobody Inc", h, ch)["status"] == "Never held"

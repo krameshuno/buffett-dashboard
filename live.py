@@ -61,7 +61,8 @@ def analyze(ticker: str, market_now: pd.DataFrame | None, listing: pd.DataFrame 
     sic = int(subs["sic"]) if str(subs.get("sic", "")).isdigit() else None
     name = subs.get("name") or hit["name"].iloc[0]
     first_year = datetime.now(timezone.utc).year - config.FISCAL_YEARS - 1
-    facts = sec.extract_annual(ticker, _get_json(config.SEC_FACTS_URL.format(cik=cik)), first_year)
+    payload = _get_json(config.SEC_FACTS_URL.format(cik=cik))
+    facts = sec.extract_annual(ticker, payload, first_year)
     if facts.empty or facts[facts["concept"] == "net_income"].empty:
         raise NotCovered(f"{name} has no annual 10-K figures. Foreign companies file 20-F reports and "
                          "funds and ETFs file other forms; the Buffett tests need 10-K statements.")
@@ -83,12 +84,15 @@ def analyze(ticker: str, market_now: pd.DataFrame | None, listing: pd.DataFrame 
         quote = collect_prices.fetch_quote_public(symbol)
     weekly = collect_prices.weekly(daily)
     now = collect_prices.latest_price(daily, quote)
-    d = process.company_table(ticker, facts, weekly, now["close"], cap)
+    recent_facts = sec.extract_recent(ticker, payload, f"{first_year + config.FISCAL_YEARS - config.RECENT_YEARS}-01-01")
+    allf = pd.concat([facts, recent_facts], ignore_index=True) if not recent_facts.empty else facts
+    d = process.company_table(ticker, allf, weekly, now["close"], cap)
     if d.empty or d["net_income"].notna().sum() < 3:
         raise NotCovered(f"{name} has fewer than three years of annual figures, too few for the Buffett tests.")
     d = d.sort_values("fy_end").reset_index(drop=True)
     kind = collect_fundamentals.financial_type(sic)
+    recent = process.recent_figures(allf, d)
     checks, row = buffett.assess(ticker, name.title() if name.isupper() else name, kind,
-                                 subs.get("sicDescription", ""), d, now["close"], now["as_of"], market_now)
-    return {"valuation": row, "checks": pd.DataFrame([c.__dict__ for c in checks]), "annual": d,
+                                 subs.get("sicDescription", ""), d, now["close"], now["as_of"], market_now, recent)
+    return {"valuation": row, "recent": recent, "checks": pd.DataFrame([c.__dict__ for c in checks]), "annual": d,
             "prices": weekly.assign(date=pd.to_datetime(weekly["date"]))}

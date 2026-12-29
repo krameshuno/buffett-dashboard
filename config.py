@@ -30,6 +30,7 @@ CHECKS_FILE = PROCESSED_DIR / "checks.csv"           # one row per company per B
 VALUATION_FILE = PROCESSED_DIR / "valuation.csv"     # one row per company
 MARKET_FILE = PROCESSED_DIR / "market.csv"           # Buffett Indicator history (quarterly)
 MARKET_NOW_FILE = PROCESSED_DIR / "market_now.csv"   # today's market reading
+RECENT_FILE = PROCESSED_DIR / "recent.csv"           # trailing-12-month EPS and latest book value per company
 
 DASHBOARD_URL = os.environ.get("DASHBOARD_URL", "https://buffett-value-check.streamlit.app")
 
@@ -100,6 +101,7 @@ MARKET_SERIES = {
     "gdp_nominal": ("GDP", "Nominal GDP ($ billions, annual rate)"),
     "sp500": ("SP500", "S&P 500 index"),
     "treasury_10y": ("DGS10", "10-year Treasury yield (%)"),
+    "aaa_yield": ("DAAA", "Moody's Seasoned Aaa corporate bond yield (%), the Y in Graham's formula"),
 }
 MARKET_HISTORY_START = "1950-01-01"
 
@@ -153,8 +155,15 @@ INSTANT_TAGS = {
     "debt_current": ["LongTermDebtCurrent", "DebtCurrent", "LongTermDebtAndCapitalLeaseObligationsCurrent"],
     "short_term_borrowings": ["ShortTermBorrowings", "CommercialPaper", "OtherShortTermBorrowings"],
     "shares_outstanding_bs": ["CommonStockSharesOutstanding"],
+    "goodwill": ["Goodwill"],                         # Graham's tangible book value leaves these out
+    "intangibles": ["IntangibleAssetsNetExcludingGoodwill", "FiniteLivedIntangibleAssetsNet"],
 }
 UNITS = {"eps_diluted": "USD/shares", "shares_diluted": "shares", "shares_outstanding_bs": "shares"}
+
+# The latest figures from 10-Q reports, so price ratios use the trailing twelve months and the latest
+# balance sheet rather than a 10-K that can be up to a year old. Stored in sec_facts.csv as "q_" concepts.
+RECENT_CONCEPTS = ["net_income", "eps_diluted", "shares_diluted", "equity", "goodwill", "intangibles"]
+RECENT_YEARS = 3               # years of 10-Q figures kept
 
 # SEC Standard Industrial Classification codes treated as banks and insurers, which get
 # their own rules (margins, capital spending, and debt mean something different there).
@@ -203,6 +212,31 @@ SCENARIOS = {"Bear": 0.5, "Base": 1.0, "Bull": 1.5}   # multiples of the base gr
 PE_CAP = 25.0                  # highest P/E the equity-bond method assumes in 10 years
 GRAHAM_MULTIPLE = 22.5         # Graham number: sqrt(22.5 x EPS x book value per share)
 
+# ---------------------------------------------------------------------------
+# Benjamin Graham (The Intelligent Investor, 1973 edition, chapters 14 and 15)
+# ---------------------------------------------------------------------------
+# Defensive investor. Graham's size floor was $100 million of annual sales in 1972 dollars, about
+# $800 million today with consumer prices up about 8-fold; rounded up to $1 billion here.
+GRAHAM_MIN_REVENUE = 1e9
+GRAHAM_CURRENT_RATIO = 2.0          # current assets at least twice current liabilities
+GRAHAM_EARNINGS_YEARS = 10          # positive earnings in each of the past 10 years
+GRAHAM_DIVIDEND_YEARS = 20          # uninterrupted dividends for 20 years (the data holds about 10)
+GRAHAM_EPS_GROWTH = 33.3            # % rise in 3-year average EPS over 10 years ("at least one-third")
+GRAHAM_PE_MAX = 15.0                # price at most 15 x average earnings of the past 3 years
+GRAHAM_PB_MAX = 1.5                 # price at most 1.5 x book value ...
+GRAHAM_PE_PB_MAX = 22.5             # ... or P/E x P/B at most 22.5
+# Enterprising investor (chapter 15)
+GRAHAM_ENT_CURRENT_RATIO = 1.5
+GRAHAM_ENT_DEBT_TO_NCA = 1.1        # debt at most 110% of net current assets
+GRAHAM_ENT_EARNINGS_YEARS = 5       # no deficit in the past 5 years
+GRAHAM_ENT_PRICE_TO_TANGIBLE = 1.2  # price under 120% of net tangible assets per share
+# Graham's revised formula (1974): value = EPS x (8.5 + 2g) x 4.4 / Y, Y = today's Aaa bond yield
+GRAHAM_BASE_PE = 8.5                # P/E of a company with no growth
+GRAHAM_AAA_1962 = 4.4               # the Aaa yield when he wrote the formula
+GRAHAM_GROWTH_CAP = 15.0            # % a year, the most growth the formula is given
+GRAHAM_MOS = 33.0                   # % margin of safety: buy at two-thirds of value or less
+GRAHAM_NET_NET = 2 / 3              # net-net: price at most two-thirds of net current asset value
+
 # Buffett Indicator bands (upper bound in %, verdict, margin of safety required in %).
 # The classic cutoffs are often traced to Buffett's 2001 Fortune remarks. The more
 # expensive the market, the bigger the discount we ask for before calling a price good.
@@ -228,6 +262,7 @@ BERKSHIRE_HOLDINGS_FILE = PROCESSED_DIR / "berkshire_holdings.csv"   # every hol
 BERKSHIRE_CHANGES_FILE = PROCESSED_DIR / "berkshire_changes.csv"     # buys and sales, quarter by quarter
 BERKSHIRE_CURRENT_FILE = PROCESSED_DIR / "berkshire_current.csv"     # latest holdings with their history
 BERKSHIRE_NO_CHANGE_PCT = 0.5   # share-count changes smaller than this (%) count as no change
+BERKSHIRE_RECENT_QUARTERS = 4   # quarters looked at to say whether Berkshire is trimming or adding
 # When Berkshire first bought positions it still holds that predate the 13F XML data (2013Q2).
 # Sources: news coverage of Berkshire's holdings (Motley Fool, CNN Money, Bloomberg).
 BERKSHIRE_FIRST_BOUGHT = {

@@ -90,7 +90,9 @@ def build_holdings(raw: pd.DataFrame, tickers: pd.DataFrame | None, listing: pd.
     df["pct"] = 100 * df["value"] / df["total"]
     df["price"] = df["value"] / df["shares"]
     df["quarter"] = df["period"].map(quarter)
-    return df[["period", "quarter", "cusip", "ticker", "name", "shares", "value", "pct", "price"]] \
+    filed = raw.groupby("period")["filed"].max()              # the latest 13F (or amendment) for the quarter
+    df["filed"] = df["period"].map(filed)
+    return df[["period", "quarter", "cusip", "ticker", "name", "shares", "value", "pct", "price", "filed"]] \
         .sort_values(["period", "value"], ascending=[True, False]).reset_index(drop=True)
 
 
@@ -168,6 +170,114 @@ def build_current(h: pd.DataFrame, ch: pd.DataFrame) -> pd.DataFrame:
             "quarters_unchanged": len([p for p in periods if p > (last_move or since)]),
         })
     return pd.DataFrame(out).sort_values("value", ascending=False).reset_index(drop=True)
+
+
+_SUFFIX = {"inc", "corp", "corporation", "co", "company", "ltd", "plc", "the", "hldgs", "holdings", "holding",
+           "group", "new", "nv", "n", "v", "sa", "ag", "spa", "de", "del", "com", "class", "cl", "a", "b", "c"}
+
+
+def _norm(name: str) -> str:
+    words = re.sub(r"\(.*?\)|[^a-z0-9 ]", " ", str(name).lower()).split()
+    return " ".join(w for w in words if w not in _SUFFIX)
+
+
+def _rows_for(ticker: str, name: str | None, h: pd.DataFrame) -> pd.DataFrame:
+    """Every holding row (all share classes) for a company, by ticker, else by name."""
+    t = ticker.upper().strip()
+    base = re.split(r"[-.]", t)[0]
+    alias = {t, ALIASES.get(t, t)} | {k for k, v_ in ALIASES.items() if v_ == t}
+    tk = h["ticker"].fillna("").astype(str).str.upper()
+    hit = h[tk.isin(alias) | (tk.str.split(r"[-.]", regex=True).str[0] == base) & (base != "")]
+    if hit.empty and name:
+        n = _norm(name)
+        if n:
+            hit = h[h["name"].map(_norm) == n]
+    return hit
+
+
+def position(ticker: str, name: str | None, h: pd.DataFrame | None, ch: pd.DataFrame | None) -> dict:
+    """Berkshire Hathaway's position in one company from its 13F filings: held now (how much, and
+    whether it has been trimming or adding lately), held before and sold out, or never held.
+    Each share class (Alphabet A and C) is a line of its own; totals add them up."""
+    out: dict = {"status": "No data", "lines": [], "classes": []}
+    if h is None or h.empty:
+        return out
+    periods = sorted(h["period"].unique())
+    last = periods[-1]
+    out.update(quarter=quarter(last), period=last, first_quarter=quarter(periods[0]),
+               filed=str(h.loc[h["period"] == last, "filed"].max()) if "filed" in h else "")
+    rows = _rows_for(ticker, name, h)
+    if rows.empty:
+        out["status"] = "Never held"
+        return out
+    total_now = h.loc[h["period"] == last, "value"].sum()
+    now = rows[rows["period"] == last]
+    recent_q = periods[-config.BERKSHIRE_RECENT_QUARTERS:]
+    moves = ch[ch["cusip"].isin(rows["cusip"].unique())] if ch is not None and not ch.empty else pd.DataFrame(
+        columns=["period", "cusip", "action", "change_pct", "shares_before", "shares_after", "est_value", "name"])
+    for c, g in rows.groupby("cusip"):
+        g = g.sort_values("period")
+        m = moves[moves["cusip"] == c].sort_values("period")
+        held_now = last in set(g["period"])
+        held = set(g["period"])
+        idx = len(periods) - 1
+        if held_now:
+            while idx > 0 and periods[idx - 1] in held:
+                idx -= 1
+        run = m[m["period"] > periods[idx]] if held_now else m
+        cls = {"cusip": c, "name": g["name"].iloc[-1], "held_now": held_now,
+               "peak_pct": float(g["pct"].max()), "peak_quarter": quarter(g.loc[g["pct"].idxmax(), "period"]),
+               "first_quarter": quarter(g["period"].min()),
+               "held_since": (f"{quarter(periods[0])} or earlier" if held_now and idx == 0 else
+                              quarter(periods[idx]) if held_now else quarter(g["period"].min())),
+               "trims": int((run["action"] == "Trimmed").sum()), "adds": int((run["action"] == "Added").sum()),
+               "recent": [{"quarter": quarter(r.period), "action": r.action, "change_pct": r.change_pct,
+                           "shares_before": r.shares_before, "shares_after": r.shares_after, "est_value": r.est_value}
+                          for r in m[m["period"].isin(recent_q)].itertuples()
+                          if r.action != "No change"]}
+        if held_now:
+            r = g[g["period"] == last].iloc[0]
+            cls.update(shares=float(r["shares"]), value=float(r["value"]), pct=float(r["pct"]),
+                       rank=int((h.loc[h["period"] == last].groupby("cusip")["value"].sum() > r["value"]).sum()) + 1)
+            lastmove = m[m["period"] == last]
+            cls["last_action"] = lastmove["action"].iloc[0] if not lastmove.empty else "No change"
+            cls["last_change"] = float(lastmove["change_pct"].iloc[0]) if not lastmove.empty else 0.0
+            peak_sh = g["shares"].max()
+            cls["off_peak_pct"] = 100 * (1 - r["shares"] / peak_sh) if peak_sh > 0 else 0.0
+        else:
+            lastp = g["period"].max()
+            gone = m[(m["action"] == "Sold out")]
+            cls.update(last_held=quarter(lastp), shares_last=float(g.loc[g["period"] == lastp, "shares"].iloc[0]),
+                       value_last=float(g.loc[g["period"] == lastp, "value"].iloc[0]),
+                       sold_quarter=quarter(gone["period"].max()) if not gone.empty else
+                       quarter(periods[periods.index(lastp) + 1]) if periods.index(lastp) + 1 < len(periods) else "")
+        out["classes"].append(cls)
+    out["classes"].sort(key=lambda c_: (not c_["held_now"], -(c_.get("value") or 0)))
+    held = [c_ for c_ in out["classes"] if c_["held_now"]]
+    if held:
+        out["shares"] = sum(c_["shares"] for c_ in held)
+        out["value"] = sum(c_["value"] for c_ in held)
+        out["pct"] = 100 * out["value"] / total_now if total_now else np.nan
+        out["rank"] = min(c_["rank"] for c_ in held)
+        acts = [x for c_ in held for x in c_["recent"]]
+        trims = [x for x in acts if x["action"] == "Trimmed"]
+        adds = [x for x in acts if x["action"] in ("Added", "New position")]
+        new = any(x["action"] == "New position" for x in acts)
+        if trims and not adds:
+            out["status"] = "Held, trimming"
+        elif adds and not trims:
+            out["status"] = "Held, new position" if new and len(adds) == 1 else "Held, adding"
+        elif adds and trims:
+            out["status"] = "Held, buying and selling"
+        else:
+            out["status"] = "Held, unchanged"
+        out["recent_trims"], out["recent_adds"] = len(trims), len(adds)
+    else:
+        out["status"] = "Sold out"
+        c0 = max(out["classes"], key=lambda c_: c_.get("sold_quarter") or "")
+        out["sold_quarter"] = c0.get("sold_quarter", "")
+        out["value_last"] = sum(c_.get("value_last", 0) for c_ in out["classes"])
+    return out
 
 
 def main() -> int:
