@@ -239,6 +239,18 @@ except Exception as _e:
 
 d["fy_end"] = pd.to_datetime(d["fy_end"])
 fin = v["financial_type"] in ("bank", "insurer")
+# Graham's tests at today's price (the Verdict card and the Graham view use the same reading).
+try:
+    G_TESTS, G = graham.assess(d, v["financial_type"], float(v["price"]), recent, market_now)
+    v = v.copy()
+    for _k, _x in G.items():
+        v[_k] = _x
+except Exception as _e:
+    G_TESTS = []
+    G = {"gr_verdict": f"Not assessed ({type(_e).__name__})", "gr_tone": "gray", "gr_def_passed": 0, "gr_def_total": 0,
+         "gr_ent_passed": 0, "gr_ent_total": 0, "gr_value": np.nan, "gr_buy_below": np.nan, "gr_upside_pct": np.nan,
+         "gr_number": np.nan, "gr_pe3": np.nan, "gr_pb": np.nan, "gr_ncav_ps": np.nan, "gr_growth": 0.0,
+         "gr_growth_hist": np.nan, "gr_eps": np.nan, "gr_yield": np.nan, "gr_yield_basis": ""}
 years = [f"FY{y}" for y in d["fiscal_year"]]
 
 
@@ -677,11 +689,13 @@ with T_VALUE:
 # Graham view
 # ---------------------------------------------------------------------------
 with T_GRAHAM:
-    st.subheader("Benjamin Graham's view: is it safe, and is it cheap?")
+    st.subheader(f"Benjamin Graham's view of {v['name']} ({ticker}): is it safe, and is it cheap?")
     st.caption("Benjamin Graham, Buffett's teacher, judged a stock by tests anyone can check and bought only at a "
                "price well below value. From *The Intelligent Investor* (1973): seven tests for the defensive "
                "investor, five looser ones for the enterprising investor, and his value formula, revised in 1974.")
-    gt, gr = graham.assess(d, v["financial_type"], float(v["price"]), recent, market_now)
+    gt, gr = G_TESTS, G
+    st.caption(f"{v['name']} ({ticker}) at {fmt_money(v['price'])}, price as of {v['price_date']}; "
+               f"latest annual report fiscal {int(v['latest_fy'])}.")
     k = st.columns(4)
     k[0].metric("Graham's value", fmt_money(gr["gr_value"]),
                 delta=f"{gr['gr_upside_pct']:+.0f}% vs. price" if pd.notna(gr["gr_upside_pct"]) else None,
@@ -943,7 +957,11 @@ with T_WATCH:
         "P/E": table["pe_now"].round(1), "P/B": table["pb_now"].round(1),
         "Damodaran value": table["dam_value"].round(2) if "dam_value" in table else None,
         "Damodaran verdict": table["dam_verdict"] if "dam_verdict" in table else None,
-        "Graham verdict": table["gr_verdict"] if "gr_verdict" in table else None,
+        "Graham verdict": table["gr_verdict"] if "gr_verdict" in table and table["gr_verdict"].notna().all() else [
+            graham.assess(annual[annual["ticker"] == t_].sort_values("fy_end").reset_index(drop=True), k_, float(p_),
+                          buffett.recent_of(r_), market_now)[1]["gr_verdict"]
+            for t_, k_, p_, r_ in zip(table["ticker"], table["financial_type"], table["price"],
+                                      (r__ for _, r__ in table.iterrows()))],
         "Berkshire": [brk_text(berkshire.position(t_, n_, bh, bch))[0].replace(" by Berkshire", "").replace("Berkshire ", "")
                       for t_, n_ in zip(table["ticker"], table["name"])],
     }), hide_index=True, width="stretch", key="t_watch")
