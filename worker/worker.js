@@ -119,15 +119,22 @@ async function historyYahoo(sym) {
   return bars;
 }
 
+// Today's bar during trading hours is a session in progress, not a close: leave it to the live quote.
+function sessionOpen() {
+  const ny = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }));
+  return { today: `${ny.getFullYear()}-${String(ny.getMonth() + 1).padStart(2, "0")}-${String(ny.getDate()).padStart(2, "0")}`,
+           open: ny.getDay() > 0 && ny.getDay() < 6 && ny.getHours() < 16 };
+}
+
 async function history(env, sym, start) {
-  const errors = [];
+  const errors = [], { today, open } = sessionOpen();
   // Daily closes first (Nasdaq, then Yahoo): the tests need the price at each fiscal year-end, and
   // Public.com's ten-year view has only monthly bars.
   for (const [name, f] of [["nasdaq", () => historyNasdaq(sym, start)], ["yahoo", () => historyYahoo(sym)],
                            ["public", () => historyPublic(env, sym)]]) {
     if (name === "public" && !env.PUBLIC_API_SECRET) continue;
     try {
-      const bars = (await f()).filter(b => b[0] >= start);
+      const bars = (await f()).filter(b => b[0] >= start && !(open && b[0] === today));
       if (bars.length) return { source: name, bars };
       errors.push(`${name}: no prices since ${start}`);
     } catch (e) { errors.push(String(e.message || e)); }
@@ -176,7 +183,7 @@ export default {
       if (m) {
         const start = /^\d{4}-\d{2}-\d{2}$/.test(url.searchParams.get("start") || "") ? url.searchParams.get("start") : "2015-01-01";
         const sym = m[1].toUpperCase();
-        return withCors(await cached(request, ctx, `h2/${sym}/${start}`, 3600,
+        return withCors(await cached(request, ctx, `h3/${sym}/${start}`, 900,
           async () => json(await history(env, sym, start), 200, origin, 3600)));
       }
       m = p.match(/^\/quote\/([A-Za-z0-9.\-]{1,12})$/);
