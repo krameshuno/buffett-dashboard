@@ -682,19 +682,17 @@ with T_GRAHAM:
                "price well below value. From *The Intelligent Investor* (1973): seven tests for the defensive "
                "investor, five looser ones for the enterprising investor, and his value formula, revised in 1974.")
     gt, gr = graham.assess(d, v["financial_type"], float(v["price"]), recent, market_now)
-    k = st.columns(5)
+    k = st.columns(4)
     k[0].metric("Graham's value", fmt_money(gr["gr_value"]),
                 delta=f"{gr['gr_upside_pct']:+.0f}% vs. price" if pd.notna(gr["gr_upside_pct"]) else None,
                 delta_color="blue" if pd.notna(gr["gr_upside_pct"]) and gr["gr_upside_pct"] > 0 else "orange",
                 delta_arrow="off", help="EPS x (8.5 + 2 x growth) x 4.4 / today's Aaa bond yield.")
     k[1].metric("Buy below", fmt_money(gr["gr_buy_below"]), delta=f"{config.GRAHAM_MOS:.0f}% margin of safety",
-                delta_color="gray", delta_arrow="off")
+                delta_color="off", delta_arrow="off")
     k[2].metric("Graham number", fmt_money(gr["gr_number"]), help="The most a defensive investor should pay: "
                 f"square root of {config.GRAHAM_MULTIPLE} x EPS x book value per share.")
     k[3].metric("Defensive tests", f"{gr['gr_def_passed']} of {gr['gr_def_total']}",
-                delta=f"Enterprising {gr['gr_ent_passed']} of {gr['gr_ent_total']}", delta_color="gray", delta_arrow="off")
-    k[4].metric("Price / 3-year earnings", f"{gr['gr_pe3']:.1f}" if pd.notna(gr["gr_pe3"]) else "n/a",
-                delta=f"P/B {gr['gr_pb']:.2f}" if pd.notna(gr["gr_pb"]) else None, delta_color="gray", delta_arrow="off")
+                delta=f"Enterprising {gr['gr_ent_passed']} of {gr['gr_ent_total']}", delta_color="off", delta_arrow="off")
     st.badge(gr["gr_verdict"], color=TONE.get(gr["gr_tone"], "gray"))
     st.markdown(graham.summary(gr, float(v["price"])))
 
