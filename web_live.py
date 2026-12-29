@@ -93,7 +93,6 @@ def _progress_hooks() -> None:
     _announce(berkshire, "position", "berkshire")
     _announce(graham, "assess", "graham")
     _announce(damodaran, "story", "damodaran")
-    _announce(damodaran, "verdict", "page")
 
 
 def setup(worker_url: str) -> None:

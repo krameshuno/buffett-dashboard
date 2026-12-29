@@ -487,7 +487,7 @@ const W = new Set(__WATCH__);
 const STEPS = {
   boot: "Starting the analysis engine in your browser (the first search downloads about 20 MB)",
   code: "Loading the dashboard's code and data",
-  running: "Looking the company up in the SEC's list",
+  running: "Preparing the analysis (the watchlist's market data and Berkshire's 13F history)",
   sec: "Reading its SEC filings (10-K and 10-Q financial statements)",
   prices: "Reading 10 years of daily prices",
   quote: "Getting today's price",
