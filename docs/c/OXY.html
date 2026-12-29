@@ -68,8 +68,13 @@ function show() {
 function go(x) {
   if (!x) return;
   q.value = `${x.t} · ${x.n}`; box.classList.remove("on");
-  location.href = W.has(x.t) ? P + "c/" + x.t + ".html" :
-    P + "live.html?t=" + encodeURIComponent(x.t) + "&n=" + encodeURIComponent(x.n);
+  if (W.has(x.t)) { location.href = P + "c/" + x.t + ".html"; return; }
+  q.blur();
+  const start = () => window.BuffettLive.run(x.t, x.n, new URL(P || "./", location.href).href);
+  if (window.BuffettLive) return start();
+  const sc = document.createElement("script"); sc.src = P + "live/run.js"; sc.onload = start;
+  sc.onerror = () => { location.href = P + "live.html?t=" + encodeURIComponent(x.t) + "&n=" + encodeURIComponent(x.n); };
+  document.head.appendChild(sc);
 }
 async function update() { await load(); all = await all; hits = find(q.value); pick = 0; show(); }
 q.addEventListener("focus", () => { load(); if (q.value) update(); });

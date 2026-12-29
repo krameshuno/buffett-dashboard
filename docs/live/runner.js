@@ -1,12 +1,12 @@
 
 let py = null;
 async function boot(base, say) {
-  say("Starting Python in your browser (the first visit downloads about 20 MB; later visits are faster)…");
+  postMessage({ step: "boot" });
   if (typeof loadPyodide === "undefined") importScripts("https://cdn.jsdelivr.net/pyodide/v0.29.3/full/pyodide.js");
   py = await loadPyodide({ indexURL: "https://cdn.jsdelivr.net/pyodide/v0.29.3/full/" });
   await py.loadPackage(["numpy", "pandas", "requests", "pyodide-http", "micropip"]);
   try { await py.pyimport("micropip").install("markdown"); } catch (e) { /* plain-text fallback */ }
-  say("Loading the dashboard's code and data…");
+  postMessage({ step: "code" });
   const files = await (await fetch(base + "files.json", { cache: "no-cache" })).json();
   const root = "/home/pyodide/app/";
   await Promise.all(files.map(async f => {
@@ -23,7 +23,7 @@ onmessage = async e => {
   const say = s => postMessage({ status: s });
   try {
     if (!py) await boot(base, say);
-    say(`Reading ${ticker}'s SEC filings and prices, then running the Buffett, Graham and Damodaran tests…`);
+    say("running");
     py.globals.set("W", worker); py.globals.set("T", ticker);
     const html = py.runPython(["import web_live", "web_live.setup(W)", "web_live.render(T)"].join("\n"));
     postMessage({ html });

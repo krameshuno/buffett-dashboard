@@ -25,49 +25,12 @@ th,td{padding:4px 8px;border-bottom:1px solid #262730;text-align:right;white-spa
 th{position:sticky;top:0;background:#1a1c24}
 .side{color:#a8a8a8;font-size:13px;border-top:1px solid #333;margin-top:30px;padding-top:10px}
 .side h2,.side h3{font-size:15px;color:#e6e6e6}
-
-.wait{display:flex;gap:18px;align-items:center;margin:40px 0 18px}
-.spin{width:44px;height:44px;border:4px solid #262730;border-top-color:#4589ff;border-radius:50%;animation:sp .9s linear infinite;flex:none}
-@keyframes sp{to{transform:rotate(360deg)}}
-.wait h2{margin:0 0 4px;font-size:21px}.wait .t{color:#a8a8a8;font-size:14px}.clock{font-variant-numeric:tabular-nums;color:#e6e6e6}
-.err{background:#4a1418;color:#ffb3b8;border-radius:8px;padding:10px 14px;white-space:pre-wrap;margin:30px 0 10px}</style>
-</head><body><main><h1>Buffett Stock Dashboard</h1>
-<div id="box"><div class="wait"><div class="spin" aria-hidden="true"></div><div>
-<h2 id="what">Analyzing…</h2>
-<div class="t">Reading its SEC filings and prices and running the Buffett, Graham and Damodaran tests.
-This usually takes 10 to 30 seconds. <span class="clock" id="clock">0:00</span></div></div></div></div>
+</style></head><body><main><h1>Buffett Stock Dashboard</h1>
 <p><a href="index.html">Back to the watchlist</a></p></main>
+<script src="live/run.js"></script>
 <script>
-const W = new Set(["KO", "AAPL", "AXP", "MCO", "OXY", "CVX", "KHC", "PEP", "PG", "CL", "HSY", "JNJ", "COST", "WMT", "HD", "LOW", "MCD", "NKE", "V", "MA", "MSFT", "GOOGL", "AMZN", "META", "NVDA", "ORCL", "ADBE", "TXN", "UNP", "INTC", "F", "JPM", "BAC", "CB"]);
 const Q = new URLSearchParams(location.search);
 const T = (Q.get("t") || "").toUpperCase().replace(/[^A-Z0-9.\-]/g, "").slice(0, 12);
-const N = (Q.get("n") || "").slice(0, 120);
-if (!T) { location.replace("index.html"); }
-else if (W.has(T)) { location.replace("c/" + T + ".html" + location.hash); }
-else {
-  const label = N ? `${N} (${T})` : T;
-  document.title = "Buffett Stock Dashboard: analyzing " + T;
-  document.getElementById("what").textContent = "Analyzing " + label + "…";
-  const t0 = Date.now(), clock = document.getElementById("clock");
-  const tick = setInterval(() => { const s = Math.round((Date.now() - t0) / 1000);
-    clock.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; }, 1000);
-  const base = new URL("live/", location.href).href;
-  const w = new Worker("live/runner.js");
-  let started = false;
-  const fail = text => { clearInterval(tick); w.terminate();
-    const box = document.getElementById("box");
-    box.innerHTML = '<div class="err"></div><p>Try again in a minute, or open <a id="alt"></a>.</p>';
-    box.querySelector(".err").textContent = "Could not analyze " + label + ": " + text;
-    const a = box.querySelector("#alt"); a.href = "https://buffett-value-check.streamlit.app/?ticker=" + encodeURIComponent(T); a.textContent = T + " in the Streamlit version"; };
-  w.onmessage = e => {
-    if (e.data.status) started = true;
-    if (e.data.html) { clearInterval(tick); const h = location.hash;
-      document.open(); document.write(e.data.html); document.close();
-      if (h) history.replaceState(null, "", h); w.terminate(); }
-    if (e.data.error) fail(e.data.error);
-  };
-  w.onerror = e => fail((e && e.message) || "the analysis could not start in this browser");
-  setTimeout(() => { if (!started) fail("the analysis did not start within 60 seconds."); }, 60000);
-  w.postMessage({ ticker: T, worker: "https://buffett-live.sriram882004.workers.dev", base });
-}
+if (!T) location.replace("index.html");
+else BuffettLive.run(T, (Q.get("n") || "").slice(0, 120), new URL("./", location.href).href, true);
 </script></body></html>
