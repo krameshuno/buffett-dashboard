@@ -423,10 +423,10 @@ def write_live(tickers: list) -> None:
 
 # The Web Worker that runs Python: loads Pyodide and the dashboard's files, then builds the page.
 RUNNER = r"""
-importScripts("__PYODIDE__pyodide.js");
 let py = null;
 async function boot(base, say) {
   say("Starting Python in your browser (the first visit downloads about 20 MB; later visits are faster)…");
+  if (typeof loadPyodide === "undefined") importScripts("__PYODIDE__pyodide.js");
   py = await loadPyodide({ indexURL: "__PYODIDE__" });
   await py.loadPackage(["numpy", "pandas", "requests", "pyodide-http", "micropip"]);
   try { await py.pyimport("micropip").install("markdown"); } catch (e) { /* plain-text fallback */ }
@@ -485,11 +485,14 @@ else {
     if (e.data.status) msg.textContent = e.data.status;
     if (e.data.html) { const h = location.hash; document.open(); document.write(e.data.html); document.close();
                        if (h) { history.replaceState(null, "", h); } w.terminate(); }
-    if (e.data.error) { document.querySelector(".bar").remove();
-      msg.innerHTML = '<div class="err"></div><p>You can also open <a href="__APP__/?ticker=' + encodeURIComponent(T) +
-                      '">' + T + ' in the Streamlit version</a>.</p>';
-      msg.querySelector(".err").textContent = "Could not analyze " + T + ": " + e.data.error; }
+    if (e.data.error) fail(e.data.error);
   };
+  const fail = text => { const b = document.querySelector(".bar"); if (b) b.remove();
+    msg.innerHTML = '<div class="err"></div><p>You can also open <a href="__APP__/?ticker=' + encodeURIComponent(T) +
+                    '">' + T + ' in the Streamlit version</a>.</p>';
+    msg.querySelector(".err").textContent = "Could not analyze " + T + ": " + text; };
+  w.onerror = e => fail((e && e.message) || "the analysis could not start in this browser");
+  setTimeout(() => { if (msg.textContent.startsWith("Analyzing")) fail("Python did not start within 60 seconds."); }, 60000);
   w.postMessage({ ticker: T, worker: "__WORKER__", base });
 }
 </script></body></html>"""

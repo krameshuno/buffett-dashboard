@@ -1,8 +1,8 @@
 
-importScripts("https://cdn.jsdelivr.net/pyodide/v0.29.3/full/pyodide.js");
 let py = null;
 async function boot(base, say) {
   say("Starting Python in your browser (the first visit downloads about 20 MB; later visits are faster)…");
+  if (typeof loadPyodide === "undefined") importScripts("https://cdn.jsdelivr.net/pyodide/v0.29.3/full/pyodide.js");
   py = await loadPyodide({ indexURL: "https://cdn.jsdelivr.net/pyodide/v0.29.3/full/" });
   await py.loadPackage(["numpy", "pandas", "requests", "pyodide-http", "micropip"]);
   try { await py.pyimport("micropip").install("markdown"); } catch (e) { /* plain-text fallback */ }

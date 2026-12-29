@@ -47,11 +47,14 @@ else {
     if (e.data.status) msg.textContent = e.data.status;
     if (e.data.html) { const h = location.hash; document.open(); document.write(e.data.html); document.close();
                        if (h) { history.replaceState(null, "", h); } w.terminate(); }
-    if (e.data.error) { document.querySelector(".bar").remove();
-      msg.innerHTML = '<div class="err"></div><p>You can also open <a href="https://buffett-value-check.streamlit.app/?ticker=' + encodeURIComponent(T) +
-                      '">' + T + ' in the Streamlit version</a>.</p>';
-      msg.querySelector(".err").textContent = "Could not analyze " + T + ": " + e.data.error; }
+    if (e.data.error) fail(e.data.error);
   };
+  const fail = text => { const b = document.querySelector(".bar"); if (b) b.remove();
+    msg.innerHTML = '<div class="err"></div><p>You can also open <a href="https://buffett-value-check.streamlit.app/?ticker=' + encodeURIComponent(T) +
+                    '">' + T + ' in the Streamlit version</a>.</p>';
+    msg.querySelector(".err").textContent = "Could not analyze " + T + ": " + text; };
+  w.onerror = e => fail((e && e.message) || "the analysis could not start in this browser");
+  setTimeout(() => { if (msg.textContent.startsWith("Analyzing")) fail("Python did not start within 60 seconds."); }, 60000);
   w.postMessage({ ticker: T, worker: "https://buffett-live.sriram882004.workers.dev", base });
 }
 </script></body></html>
