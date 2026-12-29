@@ -33,7 +33,7 @@ const nx=new Date();nx.setSeconds(0,0);if(nx.getMinutes()>=50)nx.setHours(nx.get
 el.textContent=`Prices and data last checked ${ny(run.updated_at)} · next check about ${nx.toLocaleTimeString("en-US",{timeZone:"America/New_York",hour:"numeric",minute:"2-digit"})} (every hour)`;el.className="live "+(ok?"on":"off");
 el.title=ok?"Checked within the last two hours":"No successful check in the last two hours";}
 catch(e){el.textContent="Prices and data: checked for new data every hour";el.className="live off";}
-setTimeout(live,5*60*1000);})();</script><div class="cap"><p>Does the company pass Warren Buffett's tests for a wonderful business, what is it worth, and does today's price leave a margin of safety? Figures come from each company's 10-K filings with the SEC, daily prices, and the Federal Reserve. Blue marks a pass or a favorable reading, orange a fail. This is a rule-based reading of Buffett's published principles for learning, not investment advice.</p></div><label class="pick">Watchlist <select onchange="location.href='../c/'+this.value+'.html'+location.hash"><option value="KO">KO · Coca-Cola</option><option value="AAPL">AAPL · Apple</option><option value="AXP">AXP · American Express</option><option value="MCO">MCO · Moody&#x27;s</option><option value="OXY">OXY · Occidental Petroleum</option><option value="CVX">CVX · Chevron</option><option value="KHC">KHC · Kraft Heinz</option><option value="PEP">PEP · PepsiCo</option><option value="PG">PG · Procter &amp; Gamble</option><option value="CL">CL · Colgate-Palmolive</option><option value="HSY">HSY · Hershey</option><option value="JNJ">JNJ · Johnson &amp; Johnson</option><option value="COST">COST · Costco</option><option value="WMT">WMT · Walmart</option><option value="HD">HD · Home Depot</option><option value="LOW">LOW · Lowe&#x27;s</option><option value="MCD">MCD · McDonald&#x27;s</option><option value="NKE">NKE · Nike</option><option value="V">V · Visa</option><option value="MA">MA · Mastercard</option><option value="MSFT">MSFT · Microsoft</option><option value="GOOGL">GOOGL · Alphabet</option><option value="AMZN">AMZN · Amazon</option><option value="META">META · Meta Platforms</option><option value="NVDA">NVDA · NVIDIA</option><option value="ORCL">ORCL · Oracle</option><option value="ADBE" selected>ADBE · Adobe</option><option value="TXN">TXN · Texas Instruments</option><option value="UNP">UNP · Union Pacific</option><option value="INTC">INTC · Intel</option><option value="F">F · Ford Motor</option><option value="JPM">JPM · JPMorgan Chase</option><option value="BAC">BAC · Bank of America</option><option value="CB">CB · Chubb</option></select></label> <label class="pick">or search any company <input id="q" list="allco" placeholder="Ticker or company name" autocomplete="off"></label><datalist id="allco"></datalist><div class="cap">The 34 watchlist companies open instantly here. Any other company (about 10,000 file with the SEC) opens in the live dashboard, which analyzes it from its 10-K filings in a few seconds.</div><script>(()=>{const W=new Set(["KO", "AAPL", "AXP", "MCO", "OXY", "CVX", "KHC", "PEP", "PG", "CL", "HSY", "JNJ", "COST", "WMT", "HD", "LOW", "MCD", "NKE", "V", "MA", "MSFT", "GOOGL", "AMZN", "META", "NVDA", "ORCL", "ADBE", "TXN", "UNP", "INTC", "F", "JPM", "BAC", "CB"]),q=document.getElementById('q'),dl=document.getElementById('allco');let loaded=false;q.addEventListener('focus',()=>{if(loaded)return;loaded=true;fetch('../tickers.json').then(r=>r.json()).then(a=>{dl.innerHTML=a.map(([t,n])=>`<option value="${t} · ${n}">`).join('')})});const go=()=>{const t=q.value.split(' · ')[0].trim().toUpperCase();if(!t)return;location.href=W.has(t)?'../c/'+t+'.html':'https://buffett-value-check.streamlit.app/?ticker='+encodeURIComponent(t)};q.addEventListener('change',go);q.addEventListener('keydown',e=>{if(e.key==='Enter')go()})})()</script><div class="cap"><p>Type a ticker or company name: 34 watchlist companies first, then 10,267 more that file with the SEC. Add a company to the daily watchlist (and its email alerts) in <code>config.py</code>.</p></div><nav class="tabs"><button class="tb on" data-i="0">Verdict</button><button class="tb" data-i="1">Moat</button><button class="tb" data-i="2">Financial strength</button><button class="tb" data-i="3">Management</button><button class="tb" data-i="4">Valuation</button><button class="tb" data-i="5">Damodaran view</button><button class="tb" data-i="6">Market</button><button class="tb" data-i="7">Watchlist</button><button class="tb" data-i="8">Berkshire portfolio</button><button class="tb" data-i="9">How we decide</button></nav><section class="pane on"><h3>Adobe (ADBE)</h3><div class="cap"><p>Services-Prepackaged Software · latest annual report: fiscal 2025 · price as of 2026-12-29 2:52 PM ET</p></div><span class="badge gray">Cheap, but is the moat real?</span><div class="md"><p>Adobe passes 9 of 13 Buffett tests (mixed business). At $204.73 it trades 77% below our base-case intrinsic value of $362.62. With the market significantly overvalued, we ask for a 35% margin of safety, so the buy-below price is $235.70.</p></div><div class="md"><p><strong>Today's price vs. the 10-K's fiscal year-end price</strong></p></div><div class="tbl"><table class="dataframe">
+setTimeout(live,5*60*1000);})();</script><div class="cap"><p>Does the company pass Warren Buffett's tests for a wonderful business, what is it worth, and does today's price leave a margin of safety? Figures come from each company's 10-K filings with the SEC, daily prices, and the Federal Reserve. Blue marks a pass or a favorable reading, orange a fail. This is a rule-based reading of Buffett's published principles for learning, not investment advice.</p></div><label class="pick">Watchlist <select onchange="location.href='../c/'+this.value+'.html'+location.hash"><option value="KO">KO · Coca-Cola</option><option value="AAPL">AAPL · Apple</option><option value="AXP">AXP · American Express</option><option value="MCO">MCO · Moody&#x27;s</option><option value="OXY">OXY · Occidental Petroleum</option><option value="CVX">CVX · Chevron</option><option value="KHC">KHC · Kraft Heinz</option><option value="PEP">PEP · PepsiCo</option><option value="PG">PG · Procter &amp; Gamble</option><option value="CL">CL · Colgate-Palmolive</option><option value="HSY">HSY · Hershey</option><option value="JNJ">JNJ · Johnson &amp; Johnson</option><option value="COST">COST · Costco</option><option value="WMT">WMT · Walmart</option><option value="HD">HD · Home Depot</option><option value="LOW">LOW · Lowe&#x27;s</option><option value="MCD">MCD · McDonald&#x27;s</option><option value="NKE">NKE · Nike</option><option value="V">V · Visa</option><option value="MA">MA · Mastercard</option><option value="MSFT">MSFT · Microsoft</option><option value="GOOGL">GOOGL · Alphabet</option><option value="AMZN">AMZN · Amazon</option><option value="META">META · Meta Platforms</option><option value="NVDA">NVDA · NVIDIA</option><option value="ORCL">ORCL · Oracle</option><option value="ADBE" selected>ADBE · Adobe</option><option value="TXN">TXN · Texas Instruments</option><option value="UNP">UNP · Union Pacific</option><option value="INTC">INTC · Intel</option><option value="F">F · Ford Motor</option><option value="JPM">JPM · JPMorgan Chase</option><option value="BAC">BAC · Bank of America</option><option value="CB">CB · Chubb</option></select></label> <label class="pick">or search any company <input id="q" list="allco" placeholder="Ticker or company name" autocomplete="off"></label><datalist id="allco"></datalist><div class="cap">The 34 watchlist companies open instantly here. Any other company (about 10,000 file with the SEC) is analyzed on this page from its SEC filings, with the same tests (about 10 to 30 seconds the first time).</div><script>(()=>{const W=new Set(["KO", "AAPL", "AXP", "MCO", "OXY", "CVX", "KHC", "PEP", "PG", "CL", "HSY", "JNJ", "COST", "WMT", "HD", "LOW", "MCD", "NKE", "V", "MA", "MSFT", "GOOGL", "AMZN", "META", "NVDA", "ORCL", "ADBE", "TXN", "UNP", "INTC", "F", "JPM", "BAC", "CB"]),q=document.getElementById('q'),dl=document.getElementById('allco');let loaded=false;q.addEventListener('focus',()=>{if(loaded)return;loaded=true;fetch('../tickers.json').then(r=>r.json()).then(a=>{dl.innerHTML=a.map(([t,n])=>`<option value="${t} · ${n}">`).join('')})});const go=()=>{const t=q.value.split(' · ')[0].trim().toUpperCase();if(!t)return;location.href=W.has(t)?'../c/'+t+'.html':'../live.html?t='+encodeURIComponent(t)};q.addEventListener('change',go);q.addEventListener('keydown',e=>{if(e.key==='Enter')go()})})()</script><div class="cap"><p>Type a ticker or company name: 34 watchlist companies first, then 10,267 more that file with the SEC. Add a company to the daily watchlist (and its email alerts) in <code>config.py</code>.</p></div><nav class="tabs"><button class="tb on" data-i="0">Verdict</button><button class="tb" data-i="1">Moat</button><button class="tb" data-i="2">Financial strength</button><button class="tb" data-i="3">Management</button><button class="tb" data-i="4">Valuation</button><button class="tb" data-i="5">Graham view</button><button class="tb" data-i="6">Damodaran view</button><button class="tb" data-i="7">Market</button><button class="tb" data-i="8">Watchlist</button><button class="tb" data-i="9">Berkshire portfolio</button><button class="tb" data-i="10">How we decide</button></nav><section class="pane on"><h3>Adobe (ADBE)</h3><div class="cap"><p>Services-Prepackaged Software · latest annual report: fiscal 2025 · price as of 2026-12-29 2:52 PM ET</p></div><span class="badge gray">Cheap, but is the moat real?</span><div class="md"><p>Adobe passes 9 of 13 Buffett tests (mixed business). At $204.73 it trades 77% below our base-case intrinsic value of $362.62. With the market significantly overvalued, we ask for a 35% margin of safety, so the buy-below price is $235.70.</p></div><div class="card"><div class="md"><p><strong>Berkshire Hathaway's position</strong></p></div><span class="badge gray">Not held by Berkshire</span><div class="md"><p>Berkshire Hathaway has not reported this stock in any 13F since 2013Q2 (Berkshire's 13F for 2026Q3).</p></div></div><div class="md"><p><strong>Today's price vs. the 10-K's fiscal year-end price</strong></p></div><div class="tbl"><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
       <th>Measure</th>
@@ -88,7 +88,7 @@ setTimeout(live,5*60*1000);})();</script><div class="cap"><p>Does the company pa
       <td>No clear edge</td>
     </tr>
   </tbody>
-</table></div><div class="cap"><p>Both columns use the same 10-K figures (earnings, book value, owner earnings), so intrinsic value and the buy-below price match; what changes is the price, and with it the price ratios, how far the price sits from value, and the verdict. A negative "intrinsic value vs. price" means the price is above value, the same measure shown under the intrinsic value card.</p></div><div class="cols"><div class="col"><div class="metric" title="Price as of 2026-12-29 2:52 PM ET (Eastern). During trading hours this is the last trade, delayed about 15 minutes; otherwise the closing price."><div class="ml">Share price</div><div class="mv">$204.73</div></div></div><div class="col"><div class="metric" title="Method: Owner earnings (discounted). See the Valuation tab."><div class="ml">Intrinsic value (base case)</div><div class="mv">$362.62</div><div class="delta pos">+77% vs. price</div></div></div><div class="col"><div class="metric" title="Intrinsic value minus the margin of safety. The margin grows when the whole market is expensive (see the Market tab)."><div class="ml">Buy-below price</div><div class="mv">$235.70</div><div class="delta pos">35% margin of safety</div></div></div></div><div class="cols"><div class="col"><div class="metric"><div class="ml">Buffett tests passed</div><div class="mv">9 of 13</div><div class="delta pos">Mixed business</div></div></div><div class="col"><div class="metric"><div class="ml">Price / earnings</div><div class="mv">12.3</div><div class="delta pos">10-year median 48.2</div></div></div><div class="col"><div class="metric" title="The price-to-book a company&#x27;s 5-year average return on equity supports: (ROE - 3%) / (10% - 3%)."><div class="ml">Price / book</div><div class="mv">7.5</div><div class="delta pos">Justified by ROE: 5.1</div></div></div></div><h3>Price against value</h3><div class="cap"><p>Weekly closing price over 10 years, with today's base-case intrinsic value and buy-below price.</p></div><iframe loading="lazy" style="height:368px" srcdoc="&lt;!DOCTYPE html&gt;
+</table></div><div class="cap"><p>Intrinsic value and the buy-below price come from the 10-K in both columns, so they match. Today's price ratios use the latest figures (the 10-K earnings, the 10-K book value); the year-end column uses the 10-K's. A negative "intrinsic value vs. price" means the price is above value.</p></div><div class="cols"><div class="col"><div class="metric" title="Price as of 2026-12-29 2:52 PM ET (Eastern). During trading hours this is the last trade, delayed about 15 minutes; otherwise the closing price."><div class="ml">Share price</div><div class="mv">$204.73</div></div></div><div class="col"><div class="metric" title="Method: Owner earnings (discounted). See the Valuation tab."><div class="ml">Intrinsic value (base case)</div><div class="mv">$362.62</div><div class="delta pos">+77% vs. price</div></div></div><div class="col"><div class="metric" title="Intrinsic value minus the margin of safety. The margin grows when the whole market is expensive (see the Market tab)."><div class="ml">Buy-below price</div><div class="mv">$235.70</div><div class="delta pos">35% margin of safety</div></div></div></div><div class="cols"><div class="col"><div class="metric"><div class="ml">Buffett tests passed</div><div class="mv">9 of 13</div><div class="delta pos">Mixed business</div></div></div><div class="col"><div class="metric" title="Price over earnings per share for the latest fiscal year ($16.70)."><div class="ml">Price / earnings</div><div class="mv">12.3</div><div class="delta pos">10-year median 48.2</div></div></div><div class="col"><div class="metric" title="Book value from the latest 10-K. Justified: the price-to-book a company&#x27;s 5-year average return on equity supports, (ROE - 3%) / (10% - 3%)."><div class="ml">Price / book</div><div class="mv">7.5</div><div class="delta pos">Justified by ROE: 5.1</div></div></div></div><h3>Price against value</h3><div class="cap"><p>Weekly closing price over 10 years, with today's base-case intrinsic value and buy-below price.</p></div><iframe loading="lazy" style="height:368px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: #161616; color: #F4F4F4;
@@ -575,7 +575,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
 ✗ Current ratio: <strong>1.00</strong></p></div></div><div class="card"><div class="md"><p><strong>Valuation</strong></p></div><span class="badge blue">Below buy-below price</span><div class="md"><p>Base-case intrinsic value <strong>$362.62</strong> (bear $260.80, bull $426.52)<br />
 Earnings yield <strong>8.2%</strong> vs. 10-year Treasury <strong>5.04%</strong> (above the bond by 3.1 pts)<br />
 Expected return from the equity-bond method: <strong>30.0% a year</strong><br />
-Graham number (Graham's maximum fair price): <strong>$101.13</strong></p></div></div></div></div><div class="card"><div class="md"><p><strong>Two schools of value</strong></p></div><div class="cols"><div class="col"><div class="cap"><p>Buffett (quality first, margin of safety)</p></div><span class="badge gray">Cheap, but is the moat real?</span><div class="md"><p>Intrinsic value <strong>$362.62</strong>, buy below <strong>$235.70</strong></p></div></div><div class="col"><div class="cap"><p>Damodaran (story, cash flows, price vs. value)</p></div><span class="badge blue">Undervalued: buy</span><div class="md"><p>Value <strong>$320.19</strong> (range $209.38 to $479.78)</p></div></div></div><div class="md"><p>Both approaches find the price reasonable: the business passes Buffett's tests and the cash flows Damodaran's story projects are worth more than the price. See the Damodaran view tab for his reasoning.</p></div></div></section><section class="pane"><h3>Does it have a durable competitive advantage?</h3><div class="cap"><p>Buffett looks for businesses that earn high returns year after year without needing much new capital. Each cell is one fiscal year: blue clears the test's bar, orange falls short.</p></div><iframe loading="lazy" style="height:284px" srcdoc="&lt;!DOCTYPE html&gt;
+Graham number (Graham's maximum fair price): <strong>$101.13</strong></p></div></div></div></div><div class="card"><div class="md"><p><strong>Three schools of value</strong></p></div><div class="cols"><div class="col"><div class="cap"><p>Buffett (quality first, margin of safety)</p></div><span class="badge gray">Cheap, but is the moat real?</span><div class="md"><p>Intrinsic value <strong>$362.62</strong>, buy below <strong>$235.70</strong></p></div></div><div class="col"><div class="cap"><p>Graham (safety tests, a cheap price)</p></div><span class="badge gray">Not assessed</span></div><div class="col"><div class="cap"><p>Damodaran (story, cash flows, price vs. value)</p></div><span class="badge blue">Undervalued: buy</span><div class="md"><p>Value <strong>$320.19</strong> (range $209.38 to $479.78)</p></div></div></div><div class="md"><p>Both approaches find the price reasonable: the business passes Buffett's tests and the cash flows Damodaran's story projects are worth more than the price. See the Graham view and Damodaran view tabs for their reasoning.</p></div></div></section><section class="pane"><h3>Does it have a durable competitive advantage?</h3><div class="cap"><p>Buffett looks for businesses that earn high returns year after year without needing much new capital. Each cell is one fiscal year: blue clears the test's bar, orange falls short.</p></div><iframe loading="lazy" style="height:284px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: #161616; color: #F4F4F4;
@@ -4993,6 +4993,14 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>38.9%</td>
     </tr>
     <tr>
+      <td>Earnings per share (fiscal 2025)</td>
+      <td>$16.70</td>
+    </tr>
+    <tr>
+      <td>Book value per share (fiscal 2025)</td>
+      <td>$27.22</td>
+    </tr>
+    <tr>
       <td>Earnings yield (EPS / price)</td>
       <td>8.2%</td>
     </tr>
@@ -6435,7 +6443,609 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
   setInterval(render, 500);
 });
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
-"></iframe></section><section class="pane"><h3>Damodaran&#x27;s view: what is the story worth?</h3><div class="cap"><p>A Damodaran-style intrinsic valuation, following the approach Aswath Damodaran (NYU Stern) teaches: tell a story about the business, turn it into revenue growth, margins, reinvestment, and risk, value the cash flows, and act on the gap between price and value. Inputs he publishes: his implied equity risk premium (4.62% on 2026-12-01) and his industry data (betas, margins, sales-to-capital), with the 10-year Treasury rate as the risk-free rate.</p></div><details><summary>Change the story</summary><div class="cols"><div class="col"></div><div class="col"></div><div class="col"></div><div class="col"></div></div></details><div class="cols"><div class="col"><div class="metric"><div class="ml">Value per share</div><div class="mv">$320.53</div><div class="delta pos">+57% vs. price</div></div></div><div class="col"><div class="metric"><div class="ml">Share price</div><div class="mv">$204.73</div></div></div><div class="col"><div class="metric" title="Share of 1,000 simulations of the story&#x27;s uncertain inputs in which the value per share exceeds today&#x27;s price."><div class="ml">Outcomes worth more than the price</div><div class="mv">89%</div></div></div><div class="col"><div class="metric"><div class="ml">Cost of capital</div><div class="mv">10.65%</div><div class="delta pos">Risk premium 4.62%</div></div></div></div><span class="badge blue">Undervalued: buy</span><div class="md"><p><strong>The story.</strong> Revenue grows 13.1% a year for five years (its pace over the last five), slowing to 5.04% (the risk-free rate) by year 10. The operating margin goes from 36.6% to 34.6% (its five-year median; his "Software (System &amp; Application)" industry averages 33.0%). Growth is not free: each $1 of new revenue needs $0.52 of new capital (sales-to-capital of 1.92, its own last three years).</p></div><div class="md"><p><strong>The risk.</strong> Cost of capital 10.65%: cost of equity 11.11% (Treasury 5.04% + beta 1.31 x implied risk premium 4.62% as of 2026-12-01), cost of debt 5.44% (a synthetic AAA rating from its interest coverage), 7% debt. It drifts to 8.63%, a mature company's, by year 10.</p></div><div class="md"><p><strong>The end game.</strong> After year 10 the company earns its cost of capital on new investment, so growth adds no value from then on. The terminal value is 58% of the value of operations, which is why the story's first ten years matter so much.</p></div><div class="md"><p><strong>The value.</strong> Operations $322.35 a share, minus debt, plus cash: $320.53 a share.</p></div><div class="md"><p><strong>If the moat lasts.</strong> The company earns 46% on its capital today. Letting it keep that return on new investment forever (the Buffett view of a durable moat) raises the value to $531.66 a share. Damodaran's default assumes competition eventually brings returns down to the cost of capital; how long an edge lasts is the heart of the disagreement.</p></div><div class="md"><p><strong>The decision.</strong> In 1,000 simulations that vary growth, margins, reinvestment, and risk, values run from $200.23 (10th percentile) to $480.28 (90th), with a median of $311.67. At $204.73, 89% of the outcomes are worth more than the price: <strong>undervalued: buy</strong>.</p></div><div class="md"><p><strong>Range of values from the simulation</strong></p></div><div class="cap"><p>Each bar is the share of simulated values in that range. Blue ranges are above today's price (the stock would be cheap), orange below it, gold holds the price.</p></div><iframe loading="lazy" style="height:342px" srcdoc="&lt;!DOCTYPE html&gt;
+"></iframe></section><section class="pane"><h3>Benjamin Graham&#x27;s view: is it safe, and is it cheap?</h3><div class="cap"><p>Benjamin Graham, Buffett's teacher, judged a stock by tests anyone can check and bought only at a price well below value. From <em>The Intelligent Investor</em> (1973): seven tests for the defensive investor, five looser ones for the enterprising investor, and his value formula, revised in 1974.</p></div><div class="cols"><div class="col"><div class="metric" title="EPS x (8.5 + 2 x growth) x 4.4 / today&#x27;s Aaa bond yield."><div class="ml">Graham&#x27;s value</div><div class="mv">$561.31</div><div class="delta pos">+174% vs. price</div></div></div><div class="col"><div class="metric"><div class="ml">Buy below</div><div class="mv">$376.07</div><div class="delta pos">33% margin of safety</div></div></div><div class="col"><div class="metric" title="The most a defensive investor should pay: square root of 22.5 x EPS x book value per share."><div class="ml">Graham number</div><div class="mv">$101.13</div></div></div><div class="col"><div class="metric"><div class="ml">Defensive tests</div><div class="mv">3 of 7</div><div class="delta pos">Enterprising 2 of 4</div></div></div><div class="col"><div class="metric"><div class="ml">Price / 3-year earnings</div><div class="mv">15.0</div><div class="delta pos">P/B 7.52</div></div></div></div><span class="badge orange">Pass: fails Graham&#x27;s tests and his price limits</span><div class="md"><p>Passes 3 of 7 of Graham's defensive tests and 2 of 4 of his enterprising tests. His formula puts the value at $561.31, 174% above the $204.73 price; with his one-third margin of safety he would buy below $376.07.</p></div><div class="cols"><div class="col"><div class="md"><p><strong>Defensive investor (chapter 14)</strong></p></div><div class="tbl"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Test</th>
+      <th>Rule</th>
+      <th>Result</th>
+      <th>Pass</th>
+      <th>Note</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1. Adequate size</td>
+      <td>Annual sales of $1.0B or more</td>
+      <td>$23.8B</td>
+      <td>✓ Pass</td>
+      <td>Graham asked for $100 million of sales in 1972 dollars, about $800 million today.</td>
+    </tr>
+    <tr>
+      <td>2. Strong financial condition</td>
+      <td>Current ratio 2 or more; long-term debt no more than working capital</td>
+      <td>Current ratio 1.00; long-term debt $6.2B vs. working capital -$37.0M</td>
+      <td>✗ Fail</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>3. Earnings stability</td>
+      <td>Positive earnings in each of the past 10 years</td>
+      <td>10 of 10 years profitable</td>
+      <td>✓ Pass</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>4. Dividend record</td>
+      <td>Dividends for 20 years</td>
+      <td>No dividends reported</td>
+      <td>✗ Fail</td>
+      <td>The company reports no dividend payments in its 10-K cash flow statements.</td>
+    </tr>
+    <tr>
+      <td>5. Earnings growth</td>
+      <td>3-year average EPS up at least one-third over 10 years</td>
+      <td>$2.31 to $13.63 (+489%)</td>
+      <td>✓ Pass</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>6. Moderate price to earnings</td>
+      <td>Price at most 15 x average earnings of the past 3 years</td>
+      <td>15.0 x $13.63</td>
+      <td>✗ Fail</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>7. Moderate price to assets</td>
+      <td>Price to book at most 1.5, or P/E x P/B at most 22.5</td>
+      <td>P/B 7.52; P/E x P/B 113.0</td>
+      <td>✗ Fail</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table></div></div><div class="col"><div class="md"><p><strong>Enterprising investor (chapter 15)</strong></p></div><div class="tbl"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Test</th>
+      <th>Rule</th>
+      <th>Result</th>
+      <th>Pass</th>
+      <th>Note</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Financial condition</td>
+      <td>Current ratio 1.5 or more; debt at most 110% of working capital</td>
+      <td>Current ratio 1.00; debt $6.2B vs. working capital -$37.0M</td>
+      <td>✗ Fail</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Earnings stability</td>
+      <td>No loss in the past 5 years</td>
+      <td>5 of 5 years profitable</td>
+      <td>✓ Pass</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Dividend record</td>
+      <td>Some current dividend</td>
+      <td>None reported</td>
+      <td>✗ Fail</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Earnings growth</td>
+      <td>Last year's EPS above that of 5 years earlier</td>
+      <td>$16.70 vs. $10.83</td>
+      <td>✓ Pass</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Price</td>
+      <td>Under 120% of net tangible assets per share</td>
+      <td>n/a</td>
+      <td>Not applicable</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table></div></div></div><div class="md"><p><strong>Graham's measures of value per share</strong></p></div><iframe loading="lazy" style="height:218px" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;style&gt;
+  html, body { margin: 0; padding: 0; background: #161616; color: #F4F4F4;
+    font-family: &quot;Source Sans Pro&quot;, &quot;Source Sans 3&quot;, -apple-system, &quot;Segoe UI&quot;, sans-serif; overflow: hidden; }
+  #chart { width: 100%; }
+  #tip { position: absolute; pointer-events: none; display: none; z-index: 10;
+    background: #262626; border: 1px solid #525252; border-radius: 6px; padding: 6px 9px;
+    font-size: 12px; line-height: 1.45; color: #F4F4F4; white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(0,0,0,.5); }
+  #tip .k { color: #A8A8A8; }
+  #tip .sw { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; }
+  svg text { font-family: inherit; }
+  .err { color: #A8A8A8; font-size: 13px; padding: 12px; }
+&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;&lt;div id=&quot;chart&quot;&gt;&lt;/div&gt;&lt;div id=&quot;tip&quot;&gt;&lt;/div&gt;
+&lt;script&gt;&lt;/script&gt;
+&lt;script&gt;
+const THEME = {&quot;bg&quot;: &quot;#161616&quot;, &quot;text&quot;: &quot;#F4F4F4&quot;, &quot;muted&quot;: &quot;#A8A8A8&quot;, &quot;grid&quot;: &quot;#333333&quot;, &quot;axis&quot;: &quot;#6F6F6F&quot;, &quot;neutral&quot;: &quot;#3D3D3D&quot;, &quot;positive&quot;: &quot;#648FFF&quot;, &quot;negative&quot;: &quot;#FE6100&quot;};
+const SPEC = {&quot;labels&quot;: [&quot;Graham&#x27;s formula value&quot;, &quot;Buy below (formula)&quot;, &quot;Graham number&quot;, &quot;Net current asset value&quot;, &quot;Share price today&quot;], &quot;values&quot;: [561.3056, 376.0747, 101.1333, -18.0562, 204.73], &quot;xLabel&quot;: &quot;Dollars per share&quot;, &quot;fmt&quot;: &quot;,.2f&quot;, &quot;suffix&quot;: &quot;&quot;, &quot;signed&quot;: true, &quot;prefix&quot;: &quot;$&quot;, &quot;highlight&quot;: [&quot;Share price today&quot;], &quot;colors&quot;: null, &quot;height&quot;: 210};
+const KIND = &quot;hbar&quot;;
+
+function loadD3(urls, done) {
+  if (window.d3) { done(); return; }
+  if (!urls.length) { document.getElementById(&quot;chart&quot;).innerHTML = &#x27;&lt;div class=&quot;err&quot;&gt;Chart library could not load.&lt;/div&gt;&#x27;; return; }
+  const s = document.createElement(&quot;script&quot;);
+  s.src = urls[0]; s.onload = done; s.onerror = () =&gt; loadD3(urls.slice(1), done);
+  document.head.appendChild(s);
+}
+
+// ---------- shared helpers ----------
+const tip = document.getElementById(&quot;tip&quot;);
+function showTip(html, ev) {
+  tip.innerHTML = html; tip.style.display = &quot;block&quot;;
+  const pad = 12, w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = ev.clientX + pad, y = ev.clientY + pad;
+  if (x + w &gt; window.innerWidth - 4) x = ev.clientX - w - pad;
+  if (y + h &gt; window.innerHeight - 4) y = ev.clientY - h - pad;
+  tip.style.left = Math.max(4, x) + &quot;px&quot;; tip.style.top = Math.max(4, y) + &quot;px&quot;;
+}
+function hideTip() { tip.style.display = &quot;none&quot;; }
+
+function makeFmt(spec) {
+  const f = d3.format(spec.fmt || &quot;.1f&quot;);
+  return v =&gt; (v == null ? &quot;n/a&quot; : f(v).replace(&quot;-&quot;, &quot;−&quot;) + (spec.suffix || &quot;&quot;));
+}
+function signedFmt(spec) {
+  const f = d3.format(&quot;+&quot; + (spec.fmt || &quot;.1f&quot;).replace(/^[+]/, &quot;&quot;));
+  return v =&gt; (v == null ? &quot;n/a&quot; : f(v).replace(&quot;-&quot;, &quot;−&quot;) + (spec.suffix || &quot;&quot;));
+}
+// Set once D3 has loaded (it arrives from the CDN after this script runs).
+let parseDate, monthFmt;
+
+// Places annotation labels without overlap: tries a few vertical offsets, drops the label if none fit.
+class Placer {
+  constructor(bounds) { this.boxes = []; this.bounds = bounds; }
+  overlaps(b) {
+    return this.boxes.some(o =&gt; !(b.x + b.width &lt; o.x || o.x + o.width &lt; b.x ||
+                                  b.y + b.height &lt; o.y || o.y + o.height &lt; b.y));
+  }
+  inside(b) {
+    const B = this.bounds;
+    return b.x &gt;= B.x0 &amp;&amp; b.x + b.width &lt;= B.x1 &amp;&amp; b.y &gt;= B.y0 &amp;&amp; b.y + b.height &lt;= B.y1;
+  }
+  reserve(b) { this.boxes.push({x: b.x - 2, y: b.y - 1, width: b.width + 4, height: b.height + 2}); }
+  place(sel, offsets) {
+    const y0 = +sel.attr(&quot;y&quot;);
+    for (const dy of offsets) {
+      sel.attr(&quot;y&quot;, y0 + dy);
+      let b = sel.node().getBBox();
+      // keep horizontally inside by shifting anchor
+      if (b.x &lt; this.bounds.x0) { sel.attr(&quot;text-anchor&quot;, &quot;start&quot;).attr(&quot;x&quot;, this.bounds.x0 + 2); b = sel.node().getBBox(); }
+      if (b.x + b.width &gt; this.bounds.x1) { sel.attr(&quot;text-anchor&quot;, &quot;end&quot;).attr(&quot;x&quot;, this.bounds.x1 - 2); b = sel.node().getBBox(); }
+      if (this.inside(b) &amp;&amp; !this.overlaps(b)) { this.reserve(b); return true; }
+    }
+    sel.remove(); return false;
+  }
+}
+
+// Dark outline behind label text so it stays readable where it crosses a line or bar.
+function halo(sel) {
+  return sel.attr(&quot;paint-order&quot;, &quot;stroke&quot;).attr(&quot;stroke&quot;, THEME.bg).attr(&quot;stroke-width&quot;, 4)
+    .attr(&quot;stroke-linejoin&quot;, &quot;round&quot;);
+}
+
+function annotate(g, placer, x, y, title, value, dir) {
+  // dir: -1 above the point, +1 below
+  const t = halo(g.append(&quot;text&quot;).attr(&quot;x&quot;, x).attr(&quot;y&quot;, y + (dir &lt; 0 ? -10 : 18))
+    .attr(&quot;text-anchor&quot;, &quot;middle&quot;).attr(&quot;font-size&quot;, 11.5).attr(&quot;fill&quot;, THEME.muted));
+  t.append(&quot;tspan&quot;).text(title + &quot; &quot;);
+  t.append(&quot;tspan&quot;).attr(&quot;fill&quot;, THEME.text).attr(&quot;font-weight&quot;, 600).text(value);
+  const step = dir &lt; 0 ? -13 : 13;
+  return placer.place(t, [0, step, 2 * step, -step]);
+}
+
+function dot(g, x, y, color) {
+  g.append(&quot;circle&quot;).attr(&quot;cx&quot;, x).attr(&quot;cy&quot;, y).attr(&quot;r&quot;, 4.5)
+    .attr(&quot;fill&quot;, color).attr(&quot;stroke&quot;, THEME.bg).attr(&quot;stroke-width&quot;, 2);
+}
+
+// Axis ticks: thousands separators for counts (&quot;2,500&quot;), plain decimals otherwise.
+function tickFmt(spec) {
+  return d3.format(spec.fmt &amp;&amp; spec.fmt.includes(&quot;,&quot;) ? &quot;,~f&quot; : &quot;~g&quot;);
+}
+
+function yAxis(g, y, width, label, fmtTick) {
+  const ax = g.append(&quot;g&quot;).call(d3.axisLeft(y).ticks(5).tickSize(-width).tickFormat(fmtTick));
+  ax.select(&quot;.domain&quot;).remove();
+  ax.selectAll(&quot;.tick line&quot;).attr(&quot;stroke&quot;, THEME.grid);
+  ax.selectAll(&quot;.tick text&quot;).attr(&quot;fill&quot;, THEME.muted).attr(&quot;font-size&quot;, 11.5).attr(&quot;x&quot;, -6);
+  if (label) g.append(&quot;text&quot;).attr(&quot;x&quot;, -40).attr(&quot;y&quot;, -14).attr(&quot;fill&quot;, THEME.muted)
+    .attr(&quot;font-size&quot;, 11.5).text(label);
+}
+
+function styleXAxis(ax) {
+  ax.select(&quot;.domain&quot;).attr(&quot;stroke&quot;, THEME.axis);
+  ax.selectAll(&quot;.tick line&quot;).attr(&quot;stroke&quot;, THEME.axis);
+  ax.selectAll(&quot;.tick text&quot;).attr(&quot;fill&quot;, THEME.muted).attr(&quot;font-size&quot;, 11.5);
+}
+
+function legend(svg, items, x, y) {
+  let cx = x;
+  items.forEach(it =&gt; {
+    const g = svg.append(&quot;g&quot;).attr(&quot;transform&quot;, `translate(${cx},${y})`);
+    if (it.area) g.append(&quot;rect&quot;).attr(&quot;width&quot;, 14).attr(&quot;height&quot;, 9).attr(&quot;y&quot;, -7).attr(&quot;rx&quot;, 2).attr(&quot;fill&quot;, it.color).attr(&quot;fill-opacity&quot;, 0.45);
+    else g.append(&quot;rect&quot;).attr(&quot;width&quot;, 14).attr(&quot;height&quot;, 3).attr(&quot;y&quot;, -4).attr(&quot;rx&quot;, 1.5).attr(&quot;fill&quot;, it.color);
+    const t = g.append(&quot;text&quot;).attr(&quot;x&quot;, 19).attr(&quot;y&quot;, 0).attr(&quot;fill&quot;, THEME.muted)
+      .attr(&quot;font-size&quot;, 12).attr(&quot;dominant-baseline&quot;, &quot;middle&quot;).text(it.label);
+    cx += 19 + t.node().getComputedTextLength() + 18;
+  });
+}
+
+// ---------- line chart ----------
+function drawLine(spec, W, H) {
+  const fmt = makeFmt(spec);
+  const isPoint = spec.xType === &quot;point&quot;;          // categories (e.g. maturities) instead of dates
+  const dFmt = d3.utcFormat(spec.dateFmt || &quot;%b %Y&quot;), tFmt = d3.utcFormat(spec.tipDateFmt || spec.dateFmt || &quot;%b %Y&quot;);
+  const band = spec.band;
+  const legendItems = (band ? [{label: band.label, color: band.color, area: true}] : []).concat(spec.series);
+  const multi = legendItems.length &gt; 1;
+  const m = {top: multi ? 48 : 28, right: 18, bottom: 30, left: 48};
+  const w = W - m.left - m.right, h = H - m.top - m.bottom;
+  const svg = d3.select(&quot;#chart&quot;).append(&quot;svg&quot;).attr(&quot;width&quot;, W).attr(&quot;height&quot;, H);
+  const g = svg.append(&quot;g&quot;).attr(&quot;transform&quot;, `translate(${m.left},${m.top})`);
+  const xs = isPoint ? spec.x : spec.x.map(parseDate);
+  const label = i =&gt; (isPoint ? spec.x[i] : dFmt(xs[i]));
+  const tipLabel = i =&gt; (isPoint ? spec.x[i] : tFmt(xs[i]));
+  const all = spec.series.flatMap(s =&gt; s.values)
+    .concat(band ? band.lower.concat(band.upper) : []).filter(v =&gt; v != null);
+  if (!all.length) { g.append(&quot;text&quot;).attr(&quot;fill&quot;, THEME.muted).text(&quot;No data in this range&quot;); return; }
+  let [lo, hi] = d3.extent(all);
+  if (spec.refLine) { lo = Math.min(lo, spec.refLine.value); hi = Math.max(hi, spec.refLine.value); }
+  const pad = (hi - lo) * 0.22 || Math.abs(hi) * 0.1 || 1;
+  const x = isPoint ? d3.scalePoint().domain(spec.x).range([0, w]).padding(0.35)
+                    : d3.scaleUtc().domain(d3.extent(xs)).range([0, w]);
+  const X = i =&gt; (isPoint ? x(spec.x[i]) : x(xs[i]));
+  // Values that never go below zero keep zero as the floor instead of padding into negatives.
+  const y = d3.scaleLinear().domain([lo &gt;= 0 &amp;&amp; lo - pad &lt; 0 ? 0 : lo - pad, hi + pad]).nice().range([h, 0]);
+
+  yAxis(g, y, w, spec.yLabel, tickFmt(spec));
+  const xa = g.append(&quot;g&quot;).attr(&quot;transform&quot;, `translate(0,${h})`)
+    .call(isPoint ? d3.axisBottom(x).tickSizeOuter(0)
+                  : d3.axisBottom(x).ticks(Math.max(2, Math.floor(w / 95))).tickSizeOuter(0));
+  styleXAxis(xa);
+  if (y.domain()[0] &lt; 0 &amp;&amp; y.domain()[1] &gt; 0)
+    g.append(&quot;line&quot;).attr(&quot;x1&quot;, 0).attr(&quot;x2&quot;, w).attr(&quot;y1&quot;, y(0)).attr(&quot;y2&quot;, y(0)).attr(&quot;stroke&quot;, THEME.axis);
+  if (spec.refLine) {
+    g.append(&quot;line&quot;).attr(&quot;x1&quot;, 0).attr(&quot;x2&quot;, w).attr(&quot;y1&quot;, y(spec.refLine.value)).attr(&quot;y2&quot;, y(spec.refLine.value))
+      .attr(&quot;stroke&quot;, THEME.muted).attr(&quot;stroke-dasharray&quot;, &quot;4 4&quot;);
+    g.append(&quot;text&quot;).attr(&quot;x&quot;, 4).attr(&quot;y&quot;, y(spec.refLine.value) - 5).attr(&quot;fill&quot;, THEME.muted)
+      .attr(&quot;font-size&quot;, 11).text(spec.refLine.label);
+  }
+  if (multi) legend(svg, legendItems, m.left, 12);
+
+  // Shaded band (e.g. the Fed&#x27;s target range) drawn under the lines.
+  if (band) {
+    const area = d3.area().defined((d, i) =&gt; band.lower[i] != null &amp;&amp; band.upper[i] != null)
+      .x((d, i) =&gt; X(i)).y0((d, i) =&gt; y(band.lower[i])).y1((d, i) =&gt; y(band.upper[i])).curve(d3.curveStepAfter);
+    g.append(&quot;path&quot;).datum(spec.x).attr(&quot;fill&quot;, band.color).attr(&quot;fill-opacity&quot;, 0.28).attr(&quot;d&quot;, area);
+  }
+
+  const idxs = d3.range(spec.x.length);
+  spec.series.forEach(s =&gt; {
+    const line = d3.line().defined(i =&gt; s.values[i] != null).x(i =&gt; X(i)).y(i =&gt; y(s.values[i]))
+      .curve(isPoint ? d3.curveMonotoneX : (spec.step ? d3.curveStepAfter : d3.curveMonotoneX));
+    g.append(&quot;path&quot;).datum(idxs).attr(&quot;fill&quot;, &quot;none&quot;).attr(&quot;stroke&quot;, s.color).attr(&quot;stroke-width&quot;, 2)
+      .attr(&quot;stroke-dasharray&quot;, s.dashed ? &quot;6 4&quot; : null).attr(&quot;stroke-linejoin&quot;, &quot;round&quot;).attr(&quot;d&quot;, line);
+    if (isPoint) idxs.filter(i =&gt; s.values[i] != null).forEach(i =&gt;
+      g.append(&quot;circle&quot;).attr(&quot;cx&quot;, X(i)).attr(&quot;cy&quot;, y(s.values[i])).attr(&quot;r&quot;, 3).attr(&quot;fill&quot;, s.color));
+  });
+
+  // Annotations: latest value first (always kept), then peak and low.
+  const placer = new Placer({x0: -m.left + 4, x1: w + m.right - 2, y0: -m.top + (multi ? 24 : 2), y1: h - 2});
+  const ann = g.append(&quot;g&quot;);
+  spec.series.forEach(s =&gt; {
+    if (s.annotate === false) return;
+    const idx = s.values.map((v, i) =&gt; [v, i]).filter(p =&gt; p[0] != null);
+    if (!idx.length) return;
+    const last = idx[idx.length - 1];
+    const lx = X(last[1]), ly = y(last[0]);
+    dot(ann, lx, ly, s.color);
+    const t = halo(ann.append(&quot;text&quot;).attr(&quot;x&quot;, lx - 6).attr(&quot;y&quot;, ly - 9).attr(&quot;text-anchor&quot;, &quot;end&quot;)
+      .attr(&quot;font-size&quot;, 11.5).attr(&quot;fill&quot;, THEME.muted));
+    t.append(&quot;tspan&quot;).text(multi ? s.label + &quot; &quot; : (isPoint ? label(last[1]) + &quot; &quot; : &quot;Latest &quot;));
+    t.append(&quot;tspan&quot;).attr(&quot;fill&quot;, THEME.text).attr(&quot;font-weight&quot;, 600).text(fmt(last[0]));
+    placer.place(t, [0, -13, 22, 35, -26]);
+  });
+  spec.series.forEach(s =&gt; {
+    if (s.annotate === false) return;
+    const idx = s.values.map((v, i) =&gt; [v, i]).filter(p =&gt; p[0] != null);
+    if (idx.length &lt; 3) return;
+    const last = idx[idx.length - 1][1];
+    const peak = idx.reduce((a, b) =&gt; (b[0] &gt; a[0] ? b : a));
+    const low = idx.reduce((a, b) =&gt; (b[0] &lt; a[0] ? b : a));
+    [[peak, &quot;Peak&quot;, -1], [low, &quot;Low&quot;, 1]].forEach(([p, name, dir]) =&gt; {
+      if (p[1] === last || (name === &quot;Low&quot; &amp;&amp; p[1] === peak[1])) return;
+      const px = X(p[1]), py = y(p[0]);
+      const title = multi ? `${s.label} ${name.toLowerCase()} ${label(p[1])}` : `${name} ${label(p[1])}`;
+      if (annotate(ann, placer, px, py, title, fmt(p[0]), dir))
+        dot(ann, px, py, s.color);
+    });
+  });
+
+  // Crosshair + tooltip
+  const cross = g.append(&quot;line&quot;).attr(&quot;y1&quot;, 0).attr(&quot;y2&quot;, h).attr(&quot;stroke&quot;, THEME.muted)
+    .attr(&quot;stroke-dasharray&quot;, &quot;3 3&quot;).style(&quot;display&quot;, &quot;none&quot;);
+  const hov = spec.series.map(s =&gt; g.append(&quot;circle&quot;).attr(&quot;r&quot;, 4).attr(&quot;fill&quot;, s.color)
+    .attr(&quot;stroke&quot;, THEME.bg).attr(&quot;stroke-width&quot;, 2).style(&quot;display&quot;, &quot;none&quot;));
+  const bis = d3.bisector(d =&gt; d).center;
+  const nearest = px =&gt; (isPoint ? d3.minIndex(idxs, i =&gt; Math.abs(X(i) - px)) : bis(xs, x.invert(px)));
+  g.append(&quot;rect&quot;).attr(&quot;width&quot;, w).attr(&quot;height&quot;, h).attr(&quot;fill&quot;, &quot;transparent&quot;)
+    .on(&quot;mousemove&quot;, ev =&gt; {
+      const i = nearest(d3.pointer(ev)[0]);
+      const cx = X(i);
+      cross.attr(&quot;x1&quot;, cx).attr(&quot;x2&quot;, cx).style(&quot;display&quot;, null);
+      let html = `&lt;b&gt;${tipLabel(i)}&lt;/b&gt;`;
+      if (band &amp;&amp; band.lower[i] != null)
+        html += `&lt;br&gt;&lt;span class=&quot;sw&quot; style=&quot;background:${band.color};opacity:.6&quot;&gt;&lt;/span&gt;${band.label}: &lt;b&gt;${fmt(band.lower[i]).replace(spec.suffix || &quot;&quot;, &quot;&quot;)}–${fmt(band.upper[i])}&lt;/b&gt;`;
+      spec.series.forEach((s, k) =&gt; {
+        const v = s.values[i];
+        hov[k].style(&quot;display&quot;, v == null ? &quot;none&quot; : null).attr(&quot;cx&quot;, cx).attr(&quot;cy&quot;, v == null ? 0 : y(v));
+        html += `&lt;br&gt;&lt;span class=&quot;sw&quot; style=&quot;background:${s.color}&quot;&gt;&lt;/span&gt;${s.label}: &lt;b&gt;${fmt(v)}&lt;/b&gt;`;
+      });
+      showTip(html, ev);
+    })
+    .on(&quot;mouseleave&quot;, () =&gt; { cross.style(&quot;display&quot;, &quot;none&quot;); hov.forEach(c =&gt; c.style(&quot;display&quot;, &quot;none&quot;)); hideTip(); });
+}
+
+// ---------- vertical signed bars ----------
+function barPath(x0, w, yBase, yVal, r) {
+  const up = yVal &lt; yBase, hgt = Math.abs(yBase - yVal), rr = Math.min(r, hgt, w / 2);
+  if (hgt &lt; 0.5) return `M${x0},${yBase}h${w}`;
+  if (up) return `M${x0},${yBase}V${yVal + rr}Q${x0},${yVal} ${x0 + rr},${yVal}H${x0 + w - rr}Q${x0 + w},${yVal} ${x0 + w},${yVal + rr}V${yBase}Z`;
+  return `M${x0},${yBase}V${yVal - rr}Q${x0},${yVal} ${x0 + rr},${yVal}H${x0 + w - rr}Q${x0 + w},${yVal} ${x0 + w},${yVal - rr}V${yBase}Z`;
+}
+
+function drawBar(spec, W, H) {
+  const fmt = signedFmt(spec);
+  const hasOv = !!spec.overlay;
+  const m = {top: hasOv ? 48 : 28, right: 34, bottom: 30, left: 52};
+  const w = W - m.left - m.right, h = H - m.top - m.bottom;
+  const svg = d3.select(&quot;#chart&quot;).append(&quot;svg&quot;).attr(&quot;width&quot;, W).attr(&quot;height&quot;, H);
+  const g = svg.append(&quot;g&quot;).attr(&quot;transform&quot;, `translate(${m.left},${m.top})`);
+  const cats = spec.x, vals = spec.values;
+  const upC = spec.upColor || THEME.positive, downC = spec.downColor || THEME.negative;
+  const label = spec.isDate ? (c =&gt; monthFmt(parseDate(c))) : (c =&gt; c);
+  const all = vals.concat(hasOv ? spec.overlay.values : []).filter(v =&gt; v != null).concat([0]);
+  const [lo, hi] = d3.extent(all);
+  const pad = (hi - lo) * 0.18 || 1;
+  const x = d3.scaleBand().domain(cats).range([0, w]).paddingInner(cats.length &gt; 40 ? 0.12 : 0.22);
+  const y = d3.scaleLinear().domain([Math.min(0, lo - (lo &lt; 0 ? pad : 0)), hi + pad]).nice().range([h, 0]);
+  yAxis(g, y, w, spec.yLabel, tickFmt(spec));
+  const every = Math.ceil(cats.length / Math.max(2, Math.floor(w / 80)));
+  const xa = g.append(&quot;g&quot;).attr(&quot;transform&quot;, `translate(0,${h})`)
+    .call(d3.axisBottom(x).tickValues(cats.filter((c, i) =&gt; (cats.length - 1 - i) % every === 0)).tickFormat(label).tickSizeOuter(0));
+  styleXAxis(xa);
+  g.append(&quot;line&quot;).attr(&quot;x1&quot;, 0).attr(&quot;x2&quot;, w).attr(&quot;y1&quot;, y(0)).attr(&quot;y2&quot;, y(0)).attr(&quot;stroke&quot;, THEME.axis);
+
+  g.append(&quot;g&quot;).selectAll(&quot;path&quot;).data(cats.map((c, i) =&gt; [c, vals[i]]).filter(d =&gt; d[1] != null)).join(&quot;path&quot;)
+    .attr(&quot;d&quot;, d =&gt; barPath(x(d[0]), x.bandwidth(), y(0), y(d[1]), 3))
+    .attr(&quot;fill&quot;, d =&gt; d[1] &gt;= 0 ? upC : downC)
+    .on(&quot;mousemove&quot;, (ev, d) =&gt; {
+      let html = `&lt;b&gt;${label(d[0])}&lt;/b&gt;&lt;br&gt;${spec.valueLabel}: &lt;b&gt;${fmt(d[1])}&lt;/b&gt;`;
+      if (hasOv) { const v = spec.overlay.values[cats.indexOf(d[0])]; html += `&lt;br&gt;${spec.overlay.label}: &lt;b&gt;${fmt(v)}&lt;/b&gt;`; }
+      showTip(html, ev);
+    })
+    .on(&quot;mouseleave&quot;, hideTip);
+
+  if (hasOv) {
+    const line = d3.line().defined(d =&gt; d[1] != null).x(d =&gt; x(d[0]) + x.bandwidth() / 2).y(d =&gt; y(d[1])).curve(d3.curveMonotoneX);
+    g.append(&quot;path&quot;).datum(cats.map((c, i) =&gt; [c, spec.overlay.values[i]])).attr(&quot;fill&quot;, &quot;none&quot;)
+      .attr(&quot;stroke&quot;, spec.overlay.color).attr(&quot;stroke-width&quot;, 2).attr(&quot;d&quot;, line).style(&quot;pointer-events&quot;, &quot;none&quot;);
+    legend(svg, [{label: spec.valueLabel + &quot; (bars)&quot;, color: upC}, spec.overlay], m.left, 12);
+  }
+
+  const placer = new Placer({x0: -m.left + 4, x1: w + m.right - 2, y0: -m.top + (hasOv ? 24 : 2), y1: h + 2});
+  const ann = g.append(&quot;g&quot;);
+  const pts = vals.map((v, i) =&gt; [v, i]).filter(p =&gt; p[0] != null);
+  if (!pts.length) return;
+  const last = pts[pts.length - 1];
+  const peak = pts.reduce((a, b) =&gt; (b[0] &gt; a[0] ? b : a));
+  const low = pts.reduce((a, b) =&gt; (b[0] &lt; a[0] ? b : a));
+  const cx = i =&gt; x(cats[i]) + x.bandwidth() / 2;
+  const mark = (p, title) =&gt; {
+    const dir = p[0] &gt;= 0 ? -1 : 1;
+    annotate(ann, placer, cx(p[1]), y(p[0]), title, fmt(p[0]), dir);
+  };
+  mark(last, &quot;Latest &quot; + label(cats[last[1]]));
+  if (peak[1] !== last[1]) mark(peak, &quot;Peak &quot; + label(cats[peak[1]]));
+  if (low[1] !== last[1] &amp;&amp; low[1] !== peak[1]) mark(low, &quot;Low &quot; + label(cats[low[1]]));
+}
+
+// ---------- horizontal ranked bars ----------
+function drawHBar(spec, W, H) {
+  const base = spec.signed === false ? makeFmt(spec) : signedFmt(spec);
+  const fmt = v =&gt; {
+    const txt = base(spec.signed === false ? Math.abs(v) : v);
+    const sign = /^[-+\u2212]/.test(txt) ? txt[0] : (v &lt; 0 ? &quot;-&quot; : &quot;&quot;);
+    return sign + (spec.prefix || &quot;&quot;) + txt.replace(/^[-+\u2212]/, &quot;&quot;);
+  };
+  const labels = spec.labels, vals = spec.values;
+  const tmp = d3.select(&quot;#chart&quot;).append(&quot;svg&quot;).attr(&quot;width&quot;, 10).attr(&quot;height&quot;, 10);
+  const lw = d3.max(labels, l =&gt; { const t = tmp.append(&quot;text&quot;).attr(&quot;font-size&quot;, 12.5).text(l); const n = t.node().getComputedTextLength(); t.remove(); return n; }) || 80;
+  tmp.remove();
+  const m = {top: 10, right: 60, bottom: 34, left: lw + 16};
+  const w = W - m.left - m.right, h = H - m.top - m.bottom;
+  const svg = d3.select(&quot;#chart&quot;).append(&quot;svg&quot;).attr(&quot;width&quot;, W).attr(&quot;height&quot;, H);
+  const g = svg.append(&quot;g&quot;).attr(&quot;transform&quot;, `translate(${m.left},${m.top})`);
+  const ext = d3.extent(vals.filter(v =&gt; v != null).concat([0]));
+  const padX = (ext[1] - ext[0]) * 0.08 || 1;
+  const x = d3.scaleLinear().domain([ext[0] &lt; 0 ? ext[0] - padX : 0, ext[1] + padX]).nice().range([0, w]);
+  const y = d3.scaleBand().domain(labels).range([0, h]).paddingInner(0.28);
+  const xa = g.append(&quot;g&quot;).attr(&quot;transform&quot;, `translate(0,${h})`).call(d3.axisBottom(x).ticks(5).tickSize(-h).tickFormat(d3.format(&quot;~g&quot;)));
+  xa.select(&quot;.domain&quot;).remove(); xa.selectAll(&quot;.tick line&quot;).attr(&quot;stroke&quot;, THEME.grid);
+  xa.selectAll(&quot;.tick text&quot;).attr(&quot;fill&quot;, THEME.muted).attr(&quot;font-size&quot;, 11.5);
+  if (spec.xLabel) g.append(&quot;text&quot;).attr(&quot;x&quot;, w).attr(&quot;y&quot;, h + 30).attr(&quot;text-anchor&quot;, &quot;end&quot;).attr(&quot;fill&quot;, THEME.muted).attr(&quot;font-size&quot;, 11.5).text(spec.xLabel);
+  g.append(&quot;line&quot;).attr(&quot;x1&quot;, x(0)).attr(&quot;x2&quot;, x(0)).attr(&quot;y1&quot;, 0).attr(&quot;y2&quot;, h).attr(&quot;stroke&quot;, THEME.axis);
+  const rows = labels.map((l, i) =&gt; [l, vals[i]]);
+  g.selectAll(&quot;.lab&quot;).data(rows).join(&quot;text&quot;).attr(&quot;x&quot;, -10).attr(&quot;y&quot;, d =&gt; y(d[0]) + y.bandwidth() / 2)
+    .attr(&quot;text-anchor&quot;, &quot;end&quot;).attr(&quot;dominant-baseline&quot;, &quot;middle&quot;).attr(&quot;fill&quot;, THEME.text).attr(&quot;font-size&quot;, 12.5).text(d =&gt; d[0]);
+  g.selectAll(&quot;.bar&quot;).data(rows.filter(d =&gt; d[1] != null)).join(&quot;rect&quot;)
+    .attr(&quot;x&quot;, d =&gt; Math.min(x(0), x(d[1]))).attr(&quot;width&quot;, d =&gt; Math.abs(x(d[1]) - x(0)))
+    .attr(&quot;y&quot;, d =&gt; y(d[0])).attr(&quot;height&quot;, y.bandwidth()).attr(&quot;rx&quot;, 3)
+    .attr(&quot;fill&quot;, d =&gt; spec.colors ? spec.colors[labels.indexOf(d[0])] : (spec.highlight || []).includes(d[0]) ? &quot;#C98A00&quot; : d[1] &gt;= 0 ? THEME.positive : THEME.negative)
+    .on(&quot;mousemove&quot;, (ev, d) =&gt; showTip(`&lt;b&gt;${d[0]}&lt;/b&gt;&lt;br&gt;${fmt(d[1])}`, ev)).on(&quot;mouseleave&quot;, hideTip);
+  g.selectAll(&quot;.val&quot;).data(rows.filter(d =&gt; d[1] != null)).join(&quot;text&quot;)
+    .attr(&quot;x&quot;, d =&gt; d[1] &gt;= 0 ? x(d[1]) + 6 : x(d[1]) - 6).attr(&quot;y&quot;, d =&gt; y(d[0]) + y.bandwidth() / 2)
+    .attr(&quot;text-anchor&quot;, d =&gt; d[1] &gt;= 0 ? &quot;start&quot; : &quot;end&quot;).attr(&quot;dominant-baseline&quot;, &quot;middle&quot;)
+    .attr(&quot;fill&quot;, THEME.text).attr(&quot;font-size&quot;, 12).attr(&quot;font-weight&quot;, 600).text(d =&gt; fmt(d[1]));
+}
+
+// ---------- heatmap ----------
+function drawHeatmap(spec, W, H) {
+  const fmt = spec.signed ? signedFmt(spec) : makeFmt(spec);
+  const rows = spec.rows, cols = spec.cols, V = spec.values;
+  const colLabel = spec.colsAreDates ? (c =&gt; monthFmt(parseDate(c))) : (c =&gt; c);
+  const tmp = d3.select(&quot;#chart&quot;).append(&quot;svg&quot;).attr(&quot;width&quot;, 10).attr(&quot;height&quot;, 10);
+  const lw = d3.max(rows, l =&gt; { const t = tmp.append(&quot;text&quot;).attr(&quot;font-size&quot;, 12).text(l); const n = t.node().getComputedTextLength(); t.remove(); return n; }) || 40;
+  tmp.remove();
+  const m = {top: 50, right: 12, bottom: 48, left: lw + 14};
+  const w = W - m.left - m.right, h = H - m.top - m.bottom;
+  const svg = d3.select(&quot;#chart&quot;).append(&quot;svg&quot;).attr(&quot;width&quot;, W).attr(&quot;height&quot;, H);
+  const g = svg.append(&quot;g&quot;).attr(&quot;transform&quot;, `translate(${m.left},${m.top})`);
+
+  const flat = [];
+  V.forEach((r, i) =&gt; r.forEach((v, j) =&gt; { if (v != null) flat.push({v, i, j}); }));
+  if (!flat.length) { g.append(&quot;text&quot;).attr(&quot;fill&quot;, THEME.muted).text(&quot;No data in this range&quot;); return; }
+  const c = spec.center || 0;
+  const span = d3.quantile(flat.map(d =&gt; Math.abs(d.v - c)).sort(d3.ascending), spec.clampQuantile || 0.95) || 1;
+  const interp = d3.piecewise(d3.interpolateLab, [spec.lowColor, THEME.neutral, spec.highColor]);
+  // Square-root mapping lifts small differences off the neutral midpoint.
+  const color = v =&gt; { const d = (v - c) / span; return interp(0.5 + 0.5 * Math.sign(d) * Math.sqrt(Math.min(1, Math.abs(d)))); };
+
+  const x = d3.scaleBand().domain(d3.range(cols.length)).range([0, w]).paddingInner(cols.length &gt; 30 ? 0.06 : 0.08);
+  const y = d3.scaleBand().domain(d3.range(rows.length)).range([0, h]).paddingInner(0.1);
+
+  // hatch pattern for cells the agency did not publish
+  const defs = svg.append(&quot;defs&quot;);
+  defs.append(&quot;pattern&quot;).attr(&quot;id&quot;, &quot;hatch&quot;).attr(&quot;width&quot;, 6).attr(&quot;height&quot;, 6).attr(&quot;patternUnits&quot;, &quot;userSpaceOnUse&quot;)
+    .attr(&quot;patternTransform&quot;, &quot;rotate(45)&quot;).append(&quot;line&quot;).attr(&quot;x1&quot;, 0).attr(&quot;y1&quot;, 0).attr(&quot;x2&quot;, 0).attr(&quot;y2&quot;, 6)
+    .attr(&quot;stroke&quot;, &quot;#5A5A5A&quot;).attr(&quot;stroke-width&quot;, 1.5);
+
+  g.selectAll(&quot;.rl&quot;).data(rows).join(&quot;text&quot;).attr(&quot;x&quot;, -8).attr(&quot;y&quot;, (d, i) =&gt; y(i) + y.bandwidth() / 2)
+    .attr(&quot;text-anchor&quot;, &quot;end&quot;).attr(&quot;dominant-baseline&quot;, &quot;middle&quot;).attr(&quot;fill&quot;, THEME.text).attr(&quot;font-size&quot;, 12).text(d =&gt; d);
+
+  const cells = [];
+  V.forEach((r, i) =&gt; r.forEach((v, j) =&gt; { if (!spec.hide[i][j]) cells.push({v, i, j}); }));
+  const hasMissing = cells.some(d =&gt; d.v == null);
+  g.selectAll(&quot;.cell&quot;).data(cells).join(&quot;rect&quot;)
+    .attr(&quot;x&quot;, d =&gt; x(d.j)).attr(&quot;y&quot;, d =&gt; y(d.i)).attr(&quot;width&quot;, x.bandwidth()).attr(&quot;height&quot;, y.bandwidth()).attr(&quot;rx&quot;, 2)
+    .attr(&quot;fill&quot;, d =&gt; d.v == null ? &quot;url(#hatch)&quot; : color(d.v))
+    .on(&quot;mousemove&quot;, (ev, d) =&gt; showTip(`&lt;b&gt;${rows[d.i]}&lt;/b&gt;&lt;br&gt;&lt;span class=&quot;k&quot;&gt;${colLabel(cols[d.j])}&lt;/span&gt;&lt;br&gt;${
+        spec.tips &amp;&amp; spec.tips[d.i][d.j] ? spec.tips[d.i][d.j] : d.v == null ? spec.missingLabel : &quot;&lt;b&gt;&quot; + (spec.text ? spec.text[d.i][d.j] : fmt(d.v)) + &quot;&lt;/b&gt;&quot;}`, ev))
+    .on(&quot;mouseleave&quot;, hideTip);
+
+  const textColor = v =&gt; (d3.lab(color(v)).l &gt; 62 ? &quot;#161616&quot; : &quot;#F4F4F4&quot;);
+  const fitsAll = spec.showValues === &quot;all&quot; || (spec.showValues === &quot;auto&quot; &amp;&amp; x.bandwidth() &gt;= 40 &amp;&amp; y.bandwidth() &gt;= 16);
+  if (fitsAll) {
+    g.selectAll(&quot;.cv&quot;).data(cells.filter(d =&gt; d.v != null)).join(&quot;text&quot;)
+      .attr(&quot;x&quot;, d =&gt; x(d.j) + x.bandwidth() / 2).attr(&quot;y&quot;, d =&gt; y(d.i) + y.bandwidth() / 2)
+      .attr(&quot;text-anchor&quot;, &quot;middle&quot;).attr(&quot;dominant-baseline&quot;, &quot;central&quot;).attr(&quot;font-size&quot;, 11)
+      .attr(&quot;fill&quot;, d =&gt; textColor(d.v)).style(&quot;pointer-events&quot;, &quot;none&quot;).text(d =&gt; spec.text ? spec.text[d.i][d.j] : fmt(d.v));
+  }
+
+  // x axis labels
+  const every = spec.colsAreDates ? null : Math.ceil(cols.length / Math.max(2, Math.floor(w / 70)));
+  const ticks = d3.range(cols.length).filter(j =&gt; spec.colsAreDates
+      ? (parseDate(cols[j]).getUTCMonth() === 0 || (cols.length &lt;= 14 &amp;&amp; j % 2 === 0))
+      : (cols.length - 1 - j) % every === 0);
+  const tf = spec.colsAreDates ? (j =&gt; { const d = parseDate(cols[j]); return d.getUTCMonth() === 0 &amp;&amp; cols.length &gt; 14 ? d3.utcFormat(&quot;%Y&quot;)(d) : monthFmt(d); }) : (j =&gt; cols[j]);
+  g.selectAll(&quot;.xl&quot;).data(ticks).join(&quot;text&quot;).attr(&quot;x&quot;, j =&gt; x(j) + (spec.colsAreDates &amp;&amp; cols.length &gt; 14 ? 0 : x.bandwidth() / 2))
+    .attr(&quot;y&quot;, h + 16).attr(&quot;text-anchor&quot;, spec.colsAreDates &amp;&amp; cols.length &gt; 14 ? &quot;start&quot; : &quot;middle&quot;)
+    .attr(&quot;fill&quot;, THEME.muted).attr(&quot;font-size&quot;, 11.5).text(tf);
+
+  // extremes: outline the highest and lowest cells, describe them under the grid
+  if (spec.extremes !== false) {
+  const hiC = flat.reduce((a, b) =&gt; (b.v &gt; a.v ? b : a)), loC = flat.reduce((a, b) =&gt; (b.v &lt; a.v ? b : a));
+  [[hiC, &quot;▲&quot;], [loC, &quot;▼&quot;]].forEach(([d, sym]) =&gt; {
+    g.append(&quot;rect&quot;).attr(&quot;x&quot;, x(d.j) - 1.5).attr(&quot;y&quot;, y(d.i) - 1.5).attr(&quot;width&quot;, x.bandwidth() + 3).attr(&quot;height&quot;, y.bandwidth() + 3)
+      .attr(&quot;rx&quot;, 3).attr(&quot;fill&quot;, &quot;none&quot;).attr(&quot;stroke&quot;, THEME.text).attr(&quot;stroke-width&quot;, 2).style(&quot;pointer-events&quot;, &quot;none&quot;);
+    if (!fitsAll &amp;&amp; x.bandwidth() &gt;= 11) g.append(&quot;text&quot;).attr(&quot;x&quot;, x(d.j) + x.bandwidth() / 2).attr(&quot;y&quot;, y(d.i) + y.bandwidth() / 2)
+      .attr(&quot;text-anchor&quot;, &quot;middle&quot;).attr(&quot;dominant-baseline&quot;, &quot;central&quot;).attr(&quot;font-size&quot;, Math.min(11, x.bandwidth() - 2))
+      .attr(&quot;fill&quot;, textColor(d.v)).style(&quot;pointer-events&quot;, &quot;none&quot;).text(sym);
+  });
+  const note = g.append(&quot;text&quot;).attr(&quot;x&quot;, 0).attr(&quot;y&quot;, h + 38).attr(&quot;font-size&quot;, 12).attr(&quot;fill&quot;, THEME.muted);
+  const part = (sym, label, d) =&gt; {
+    note.append(&quot;tspan&quot;).text(`${sym} ${label} `);
+    note.append(&quot;tspan&quot;).attr(&quot;fill&quot;, THEME.text).attr(&quot;font-weight&quot;, 600).text(fmt(d.v));
+    note.append(&quot;tspan&quot;).text(spec.calendar ? ` ${cols[d.j]} ${rows[d.i]}     ` : ` ${rows[d.i]}, ${colLabel(cols[d.j])}     `);
+  };
+  part(&quot;▲&quot;, &quot;Highest&quot;, hiC); part(&quot;▼&quot;, &quot;Lowest&quot;, loC);
+  }
+
+  // color legend
+  const lgW = Math.min(220, w * 0.4), lgX = w - lgW, lgY = -34;
+  const gid = &quot;lg&quot; + Math.random().toString(36).slice(2);
+  const lg = defs.append(&quot;linearGradient&quot;).attr(&quot;id&quot;, gid);
+  d3.range(0, 1.0001, 0.1).forEach(t =&gt; lg.append(&quot;stop&quot;).attr(&quot;offset&quot;, t).attr(&quot;stop-color&quot;, interp(t)));
+  g.append(&quot;rect&quot;).attr(&quot;x&quot;, lgX).attr(&quot;y&quot;, lgY).attr(&quot;width&quot;, lgW).attr(&quot;height&quot;, 9).attr(&quot;rx&quot;, 2).attr(&quot;fill&quot;, `url(#${gid})`);
+  const lf = makeFmt(spec);
+  [[0, c - span, &quot;start&quot;], [0.5, c, &quot;middle&quot;], [1, c + span, &quot;end&quot;]].forEach(([t, v, a], k) =&gt;
+    g.append(&quot;text&quot;).attr(&quot;x&quot;, lgX + t * lgW).attr(&quot;y&quot;, lgY + 22).attr(&quot;text-anchor&quot;, a).attr(&quot;fill&quot;, THEME.muted)
+      .attr(&quot;font-size&quot;, 11).text(spec.legendTicks ? spec.legendTicks[k] : (t === 0 ? &quot;≤ &quot; : t === 1 ? &quot;≥ &quot; : &quot;&quot;) + lf(v)));
+  if (spec.legendLabel) g.append(&quot;text&quot;).attr(&quot;x&quot;, lgX - 10).attr(&quot;y&quot;, lgY + 8).attr(&quot;text-anchor&quot;, &quot;end&quot;)
+    .attr(&quot;fill&quot;, THEME.muted).attr(&quot;font-size&quot;, 11.5).text(spec.legendLabel);
+  if (hasMissing) {
+    g.append(&quot;rect&quot;).attr(&quot;x&quot;, 0).attr(&quot;y&quot;, lgY).attr(&quot;width&quot;, 12).attr(&quot;height&quot;, 9).attr(&quot;fill&quot;, &quot;url(#hatch)&quot;).attr(&quot;stroke&quot;, &quot;#5A5A5A&quot;);
+    g.append(&quot;text&quot;).attr(&quot;x&quot;, 17).attr(&quot;y&quot;, lgY + 8).attr(&quot;fill&quot;, THEME.muted).attr(&quot;font-size&quot;, 11.5).text(spec.missingLabel);
+  }
+}
+
+// ---------- boot ----------
+const DRAW = {line: drawLine, bar: drawBar, hbar: drawHBar, heatmap: drawHeatmap};
+let lastW = 0;
+function render() {
+  const el = document.getElementById(&quot;chart&quot;);
+  const W = el.clientWidth;
+  if (W &lt; 60 || Math.abs(W - lastW) &lt; 2) return;   // hidden tab or no change
+  lastW = W; el.innerHTML = &quot;&quot;; hideTip();
+  try { DRAW[KIND](SPEC, W, SPEC.height); }
+  catch (e) { el.innerHTML = &#x27;&lt;div class=&quot;err&quot;&gt;Chart error: &#x27; + e.message + &#x27;&lt;/div&gt;&#x27;; console.error(e); }
+}
+loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;https://unpkg.com/d3@7.9.0/dist/d3.min.js&quot;], () =&gt; {
+  parseDate = d3.utcParse(&quot;%Y-%m-%d&quot;);
+  monthFmt = d3.utcFormat(&quot;%b %Y&quot;);
+  render();
+  // Charts on a hidden tab have zero width until the tab opens. Some browsers never
+  // send a resize event to those frames, so also check the width twice a second;
+  // render() returns at once when the width has not changed.
+  new ResizeObserver(render).observe(document.documentElement);
+  window.addEventListener(&quot;resize&quot;, render);
+  setInterval(render, 500);
+});
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+"></iframe><div class="cap"><p>Inputs: EPS $16.70 (latest fiscal year); growth 15.0% a year (3-year average EPS growth over the record, held between 0% and 15%); bond yield 5.04% (10-year Treasury (the Aaa yield was not available)). Net current asset value is current assets minus all liabilities, per share: a stock below two-thirds of it is a Graham "net-net".</p></div><details><summary>How Graham decides, and how it differs from Buffett</summary><div class="md"><ul>
+<li><strong>Defensive investor:</strong> buy only companies that pass all seven tests: size (sales of
+  $1.0B or more), a current ratio of 2 with long-term
+  debt no more than working capital, ten years of profits, a long dividend record, EPS up a third over ten years,
+  a price no more than 15 times three-year average earnings, and a price no more than
+  1.5 times book value (or P/E x P/B no more than 22.5).</li>
+<li><strong>Enterprising investor:</strong> looser tests (current ratio 1.5, debt at most 110% of
+  working capital, no loss in five years, some dividend, higher earnings than five years ago) and a price under
+  120% of net tangible assets. Deepest bargains, "net-nets", sell below two-thirds of current assets minus all liabilities.</li>
+<li><strong>Value formula (1974):</strong> EPS x (8.5 + 2g) x 4.4 / Y, where 8.5 is the P/E of a company with no growth, g the
+  expected growth rate, 4.4% the Aaa bond yield of 1962 and Y today's. Buy with a margin of safety of about a third.</li>
+<li><strong>Recommendation here:</strong> all defensive tests passed is a buy for the defensive investor; otherwise a net-net or a
+  company passing every enterprising test is a bargain for the enterprising investor; a company that passes the
+  quality tests but not the two price tests is "sound, too expensive"; one that passes only the price tests is
+  "cheap, but fails the safety tests"; the rest are a pass.</li>
+<li><strong>Where it differs from Buffett.</strong> Graham paid little for assets and diversified widely; Buffett, with Munger,
+  pays a fair price for a wonderful business and holds it. That is why most of Buffett's favorites fail Graham's
+  price tests: they earn high returns on little book value.</li>
+</ul>
+<p>The 10-K data covers about ten years, so the dividend test checks every year on file rather than Graham's 20.
+A rule-based reading for learning, not investment advice.</p></div></details></section><section class="pane"><h3>Damodaran&#x27;s view: what is the story worth?</h3><div class="cap"><p>A Damodaran-style intrinsic valuation, following the approach Aswath Damodaran (NYU Stern) teaches: tell a story about the business, turn it into revenue growth, margins, reinvestment, and risk, value the cash flows, and act on the gap between price and value. Inputs he publishes: his implied equity risk premium (4.62% on 2026-12-01) and his industry data (betas, margins, sales-to-capital), with the 10-year Treasury rate as the risk-free rate.</p></div><details><summary>Change the story</summary><div class="cols"><div class="col"></div><div class="col"></div><div class="col"></div><div class="col"></div></div></details><div class="cols"><div class="col"><div class="metric"><div class="ml">Value per share</div><div class="mv">$320.53</div><div class="delta pos">+57% vs. price</div></div></div><div class="col"><div class="metric"><div class="ml">Share price</div><div class="mv">$204.73</div></div></div><div class="col"><div class="metric" title="Share of 1,000 simulations of the story&#x27;s uncertain inputs in which the value per share exceeds today&#x27;s price."><div class="ml">Outcomes worth more than the price</div><div class="mv">89%</div></div></div><div class="col"><div class="metric"><div class="ml">Cost of capital</div><div class="mv">10.65%</div><div class="delta pos">Risk premium 4.62%</div></div></div></div><span class="badge blue">Undervalued: buy</span><div class="md"><p><strong>The story.</strong> Revenue grows 13.1% a year for five years (its pace over the last five), slowing to 5.04% (the risk-free rate) by year 10. The operating margin goes from 36.6% to 34.6% (its five-year median; his "Software (System &amp; Application)" industry averages 33.0%). Growth is not free: each $1 of new revenue needs $0.52 of new capital (sales-to-capital of 1.92, its own last three years).</p></div><div class="md"><p><strong>The risk.</strong> Cost of capital 10.65%: cost of equity 11.11% (Treasury 5.04% + beta 1.31 x implied risk premium 4.62% as of 2026-12-01), cost of debt 5.44% (a synthetic AAA rating from its interest coverage), 7% debt. It drifts to 8.63%, a mature company's, by year 10.</p></div><div class="md"><p><strong>The end game.</strong> After year 10 the company earns its cost of capital on new investment, so growth adds no value from then on. The terminal value is 58% of the value of operations, which is why the story's first ten years matter so much.</p></div><div class="md"><p><strong>The value.</strong> Operations $322.35 a share, minus debt, plus cash: $320.53 a share.</p></div><div class="md"><p><strong>If the moat lasts.</strong> The company earns 46% on its capital today. Letting it keep that return on new investment forever (the Buffett view of a durable moat) raises the value to $531.66 a share. Damodaran's default assumes competition eventually brings returns down to the cost of capital; how long an edge lasts is the heart of the disagreement.</p></div><div class="md"><p><strong>The decision.</strong> In 1,000 simulations that vary growth, margins, reinvestment, and risk, values run from $200.23 (10th percentile) to $480.28 (90th), with a median of $311.67. At $204.73, 89% of the outcomes are worth more than the price: <strong>undervalued: buy</strong>.</p></div><div class="md"><p><strong>Range of values from the simulation</strong></p></div><div class="cap"><p>Each bar is the share of simulated values in that range. Blue ranges are above today's price (the stock would be cheap), orange below it, gold holds the price.</p></div><iframe loading="lazy" style="height:342px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: #161616; color: #F4F4F4;
@@ -8527,6 +9137,8 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <th>P/B</th>
       <th>Damodaran value</th>
       <th>Damodaran verdict</th>
+      <th>Graham verdict</th>
+      <th>Berkshire</th>
     </tr>
   </thead>
   <tbody>
@@ -8543,6 +9155,8 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>2.40</td>
       <td>170.92</td>
       <td>Overvalued: pass</td>
+      <td>None</td>
+      <td>Sold out</td>
     </tr>
     <tr>
       <td>MSFT</td>
@@ -8557,6 +9171,8 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>7.80</td>
       <td>322.19</td>
       <td>Overvalued: pass</td>
+      <td>None</td>
+      <td>Not held</td>
     </tr>
     <tr>
       <td>GOOGL</td>
@@ -8571,6 +9187,8 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>8.40</td>
       <td>195.47</td>
       <td>Overvalued: pass</td>
+      <td>None</td>
+      <td>Held, adding</td>
     </tr>
     <tr>
       <td>NVDA</td>
@@ -8585,6 +9203,8 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>21.80</td>
       <td>137.95</td>
       <td>Fairly valued: no edge</td>
+      <td>None</td>
+      <td>Not held</td>
     </tr>
     <tr>
       <td>MA</td>
@@ -8599,6 +9219,8 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>80.10</td>
       <td>511.57</td>
       <td>Overvalued: pass</td>
+      <td>None</td>
+      <td>Sold out</td>
     </tr>
     <tr>
       <td>AXP</td>
@@ -8613,6 +9235,8 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>6.40</td>
       <td>112.22</td>
       <td>Overvalued: pass</td>
+      <td>None</td>
+      <td>Held, unchanged</td>
     </tr>
     <tr>
       <td>JNJ</td>
@@ -8627,6 +9251,8 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>7.70</td>
       <td>94.46</td>
       <td>Overvalued: pass</td>
+      <td>None</td>
+      <td>Sold out</td>
     </tr>
     <tr>
       <td>META</td>
@@ -8641,6 +9267,8 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>8.60</td>
       <td>645.32</td>
       <td>Fairly valued: no edge</td>
+      <td>None</td>
+      <td>Not held</td>
     </tr>
     <tr>
       <td>KO</td>
@@ -8655,6 +9283,8 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>12.70</td>
       <td>29.19</td>
       <td>Overvalued: pass</td>
+      <td>None</td>
+      <td>Held, unchanged</td>
     </tr>
     <tr>
       <td>MCO</td>
@@ -8669,6 +9299,8 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>21.40</td>
       <td>235.68</td>
       <td>Overvalued: pass</td>
+      <td>None</td>
+      <td>Held, unchanged</td>
     </tr>
     <tr>
       <td>AAPL</td>
@@ -8683,6 +9315,8 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>45.10</td>
       <td>115.14</td>
       <td>Overvalued: pass</td>
+      <td>None</td>
+      <td>Held, trimming</td>
     </tr>
     <tr>
       <td>V</td>
@@ -8697,6 +9331,8 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>21.00</td>
       <td>368.09</td>
       <td>Fairly valued: no edge</td>
+      <td>None</td>
+      <td>Sold out</td>
     </tr>
     <tr>
       <td>COST</td>
@@ -8711,6 +9347,8 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>13.10</td>
       <td>290.30</td>
       <td>Overvalued: pass</td>
+      <td>None</td>
+      <td>Sold out</td>
     </tr>
     <tr>
       <td>ADBE</td>
@@ -8725,6 +9363,8 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>7.50</td>
       <td>320.19</td>
       <td>Undervalued: buy</td>
+      <td>None</td>
+      <td>Not held</td>
     </tr>
     <tr>
       <td>PG</td>
@@ -8739,6 +9379,8 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>7.80</td>
       <td>75.49</td>
       <td>Overvalued: pass</td>
+      <td>None</td>
+      <td>Sold out</td>
     </tr>
     <tr>
       <td>AMZN</td>
@@ -8753,6 +9395,8 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>7.20</td>
       <td>63.40</td>
       <td>Overvalued: pass</td>
+      <td>None</td>
+      <td>Sold out</td>
     </tr>
     <tr>
       <td>TXN</td>
@@ -8767,6 +9411,8 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>16.30</td>
       <td>65.80</td>
       <td>Overvalued: pass</td>
+      <td>None</td>
+      <td>Not held</td>
     </tr>
     <tr>
       <td>NKE</td>
@@ -8781,6 +9427,8 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>3.30</td>
       <td>35.34</td>
       <td>Modestly undervalued: lean buy</td>
+      <td>None</td>
+      <td>Not held</td>
     </tr>
     <tr>
       <td>HSY</td>
@@ -8795,6 +9443,8 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>7.20</td>
       <td>170.40</td>
       <td>Fairly valued: no edge</td>
+      <td>None</td>
+      <td>Not held</td>
     </tr>
     <tr>
       <td>CB</td>
@@ -8809,6 +9459,8 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>2.00</td>
       <td>240.07</td>
       <td>Overvalued: pass</td>
+      <td>None</td>
+      <td>Held, adding</td>
     </tr>
     <tr>
       <td>CVX</td>
@@ -8823,6 +9475,8 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>2.10</td>
       <td>191.26</td>
       <td>Fairly valued: no edge</td>
+      <td>None</td>
+      <td>Held, buying and selling</td>
     </tr>
     <tr>
       <td>HD</td>
@@ -8837,6 +9491,8 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>25.60</td>
       <td>186.46</td>
       <td>Overvalued: pass</td>
+      <td>None</td>
+      <td>Not held</td>
     </tr>
     <tr>
       <td>CL</td>
@@ -8851,6 +9507,8 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>1,434.00</td>
       <td>45.70</td>
       <td>Overvalued: pass</td>
+      <td>None</td>
+      <td>Not held</td>
     </tr>
     <tr>
       <td>ORCL</td>
@@ -8865,6 +9523,8 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>7.90</td>
       <td>42.04</td>
       <td>Overvalued: pass</td>
+      <td>None</td>
+      <td>Sold out</td>
     </tr>
     <tr>
       <td>MCD</td>
@@ -8879,6 +9539,8 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td></td>
       <td>166.08</td>
       <td>Overvalued: pass</td>
+      <td>None</td>
+      <td>Not held</td>
     </tr>
     <tr>
       <td>PEP</td>
@@ -8893,6 +9555,8 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>9.50</td>
       <td>87.52</td>
       <td>Overvalued: pass</td>
+      <td>None</td>
+      <td>Not held</td>
     </tr>
     <tr>
       <td>WMT</td>
@@ -8907,6 +9571,8 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>10.00</td>
       <td>37.14</td>
       <td>Overvalued: pass</td>
+      <td>None</td>
+      <td>Sold out</td>
     </tr>
     <tr>
       <td>LOW</td>
@@ -8921,6 +9587,8 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td></td>
       <td>90.76</td>
       <td>Overvalued: pass</td>
+      <td>None</td>
+      <td>Not held</td>
     </tr>
     <tr>
       <td>INTC</td>
@@ -8935,6 +9603,8 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>2.30</td>
       <td>-2.98</td>
       <td>Equity worth nothing on this story</td>
+      <td>None</td>
+      <td>Not held</td>
     </tr>
     <tr>
       <td>BAC</td>
@@ -8949,6 +9619,8 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>1.20</td>
       <td>41.96</td>
       <td>Overvalued: pass</td>
+      <td>None</td>
+      <td>Held, trimming</td>
     </tr>
     <tr>
       <td>UNP</td>
@@ -8963,6 +9635,8 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>9.50</td>
       <td>128.50</td>
       <td>Overvalued: pass</td>
+      <td>None</td>
+      <td>Not held</td>
     </tr>
     <tr>
       <td>KHC</td>
@@ -8977,6 +9651,8 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>0.70</td>
       <td>-3.27</td>
       <td>Equity worth nothing on this story</td>
+      <td>None</td>
+      <td>Held, unchanged</td>
     </tr>
     <tr>
       <td>F</td>
@@ -8991,6 +9667,8 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>1.40</td>
       <td>-5.69</td>
       <td>Equity worth nothing on this story</td>
+      <td>None</td>
+      <td>Not held</td>
     </tr>
     <tr>
       <td>OXY</td>
@@ -9005,6 +9683,8 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>1.50</td>
       <td>28.08</td>
       <td>Overvalued: pass</td>
+      <td>None</td>
+      <td>Held, unchanged</td>
     </tr>
   </tbody>
 </table></div></section><section class="pane"><h3>What Buffett&#x27;s company owns</h3><div class="cap"><p>From Berkshire Hathaway's 13F filings with the SEC, 2013Q2 to 2026Q3 (holdings on September 30, 2026). A 13F lists U.S.-listed stocks at quarter end and is filed up to 45 days later, so it shows what Berkshire owned then, not today. It leaves out cash, Treasury bills, wholly owned businesses, and stocks listed abroad (such as its Japanese trading houses). Values are at quarter-end prices.</p></div><div class="cols"><div class="col"><div class="metric"><div class="ml">Portfolio value, 2026Q3</div><div class="mv">$304.2B</div></div></div><div class="col"><div class="metric"><div class="ml">Stocks held</div><div class="mv">30</div><div class="delta pos">Top 5 are 68% of the portfolio</div></div></div><div class="col"><div class="metric"><div class="ml">Stocks sold / bought in 2026Q3</div><div class="mv">6 / 5</div><div class="delta pos">1 new, 0 sold out</div></div></div><div class="col"><div class="metric"><div class="ml">Never trimmed (3+ years held)</div><div class="mv">8</div><div class="delta pos">American Express, Coca-Cola, Occidental Petroleum</div></div></div></div><div class="md"><p><strong>Holdings at the end of 2026Q3</strong></p></div><iframe loading="lazy" style="height:558px" srcdoc="&lt;!DOCTYPE html&gt;
@@ -15476,6 +16156,9 @@ year or more), and drop the margin, capital-spending, and debt tests.</p>
   and up by half (at least two points).</li>
 <li><strong>Banks and insurers:</strong> justified price-to-book, (ROE - 3%) / (10% -
   3%), times book value per share.</li>
+<li><strong>Price ratios</strong> (P/E, P/B, earnings yield, Graham number) use the trailing twelve months' earnings and the
+  latest balance sheet from the 10-Q reports filed since the 10-K, as quote services do; intrinsic value and the
+  tests use the 10-K figures.</li>
 <li><strong>Cross-checks:</strong> earnings yield against the 10-year Treasury, the Graham number
   (square root of 22.5 x EPS x book value per share), price-to-book against the level
   return on equity justifies, and the equity-bond method from <em>Buffettology</em> (book value grows at ROE x
@@ -15496,6 +16179,28 @@ year or more), and drop the margin, capital-spending, and debt tests.</p>
 | Strong | Wonderful company at a good price | Wonderful company at a fair price | Wonderful company, wait for a better price |
 | Mixed | Cheap, but is the moat real? | No clear edge | Pass: mixed quality, full price |
 | Weak | Value trap risk | Pass: fails most tests | Pass: fails most tests |</p>
+<h3>Benjamin Graham's tests (Graham view tab)</h3>
+<p>| Investor | Test | Passes when |
+| --- | --- | --- |
+| Defensive | Size | Annual sales of $1.0B or more |
+| Defensive | Financial condition | Current ratio 2 or more and long-term debt no more than working capital (not for banks and insurers) |
+| Defensive | Earnings stability | Profit in each of the last 10 years |
+| Defensive | Dividend record | Dividends paid in every year on file (Graham: 20 years) |
+| Defensive | Earnings growth | 3-year average EPS up 33% or more over 10 years |
+| Defensive | Price to earnings | Price at most 15 x average EPS of the last 3 years |
+| Defensive | Price to assets | P/B at most 1.5, or P/E x P/B at most 22.5 |
+| Enterprising | Financial condition | Current ratio 1.5 or more, debt at most 110% of working capital |
+| Enterprising | Earnings stability | No loss in 5 years |
+| Enterprising | Dividend | Some current dividend |
+| Enterprising | Earnings growth | EPS above 5 years earlier |
+| Enterprising | Price | Under 120% of net tangible assets per share |</p>
+<p><strong>Value:</strong> EPS x (8.5 + 2g) x 4.4 / Aaa bond yield, buy below it less a
+33% margin of safety. <strong>Net-net:</strong> price at most two-thirds of current assets minus all liabilities.</p>
+<h3>Berkshire Hathaway's position</h3>
+<p>The Verdict tab shows, for any company searched, what Berkshire's latest 13F filing reports: the shares, value
+and percent of its portfolio if it holds the stock, whether it trimmed or added in the last
+4 quarters, or when it sold out. It updates when a new 13F is filed (mid-February,
+mid-May, mid-August, mid-November).</p>
 <h3>Limits</h3>
 <p>Figures come from XBRL tags in 10-K filings; companies tag the same line differently, so a test may show
 "not reported". One-time charges and buyback-driven negative equity can distort single years, which is

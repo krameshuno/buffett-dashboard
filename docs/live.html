@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Buffett Stock Dashboard: live search</title>
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#0e1117;color:#e6e6e6;font:15px/1.5 "Source Sans Pro","IBM Plex Sans",system-ui,sans-serif}
+main{max-width:1280px;margin:0 auto;padding:24px 28px 60px}
+h1{font-size:30px;margin:6px 0 4px}h2{font-size:22px}h3{font-size:19px;margin:26px 0 6px}
+a{color:#78a9ff}.cap{color:#a8a8a8;font-size:13.5px}.cap p,.md p,.info p{margin:4px 0}
+.info{background:#1c2b44;border-radius:8px;padding:10px 14px;margin:8px 0}
+hr{border:0;border-top:1px solid #333;margin:18px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid #333;margin:18px 0 10px;position:sticky;top:0;background:#0e1117;z-index:5}
+.tb{background:none;border:0;color:#c6c6c6;font:inherit;padding:10px 14px;cursor:pointer;border-bottom:2px solid transparent}
+.tb.on{color:#fff;border-bottom-color:#ff4b4b}.pane{display:none}.pane.on{display:block}
+.cols{display:flex;gap:18px;flex-wrap:wrap}.col{flex:1 1 300px;min-width:0}
+.metric{padding:8px 2px}.ml{color:#a8a8a8;font-size:14px}.mv{font-size:30px}
+.delta{font-size:14px}.delta.pos{color:#24a148}.delta.neg{color:#ff8389}.delta.off{color:#a8a8a8}
+.card{border:1px solid #333;border-radius:10px;padding:12px 16px;margin:10px 0}
+.badge{display:inline-block;padding:2px 10px;border-radius:12px;font-size:13px;background:#1c2b44;color:#a6c8ff}
+.badge.green{background:#0e3b20;color:#6fdc8c}.badge.red{background:#4a1418;color:#ffb3b8}
+.badge.orange{background:#4a2a0c;color:#ffb784}.badge.gray{background:#2a2a2a;color:#c6c6c6}
+iframe{width:100%;border:0;display:block}
+details{border:1px solid #333;border-radius:8px;padding:6px 12px;margin:10px 0}summary{cursor:pointer}
+.tbl{overflow:auto;max-height:420px}table{border-collapse:collapse;font-size:13px;width:100%}
+th,td{padding:4px 8px;border-bottom:1px solid #262730;text-align:right;white-space:nowrap}
+th{position:sticky;top:0;background:#1a1c24}
+.side{color:#a8a8a8;font-size:13px;border-top:1px solid #333;margin-top:30px;padding-top:10px}
+.side h2,.side h3{font-size:15px;color:#e6e6e6}
+ .wait{margin:30px 0;color:#c6c6c6} .bar{height:4px;background:#262730;border-radius:2px;overflow:hidden;max-width:520px}
+.bar i{display:block;height:100%;width:30%;background:#4589ff;animation:mv 1.6s ease-in-out infinite}
+@keyframes mv{0%{margin-left:-30%}100%{margin-left:100%}} .err{background:#4a1418;color:#ffb3b8;border-radius:8px;padding:10px 14px;white-space:pre-wrap}</style>
+</head><body><main><h1>Buffett Stock Dashboard</h1>
+<div class="wait"><p id="msg">Starting…</p><div class="bar"><i></i></div>
+<p class="cap" id="sub">The company is analyzed right here from its SEC filings with the same Buffett, Graham and Damodaran tests as the watchlist. Nothing is installed.</p></div>
+<p><a href="index.html">Back to the watchlist</a></p></main>
+<script>
+const W = new Set(["KO", "AAPL", "AXP", "MCO", "OXY", "CVX", "KHC", "PEP", "PG", "CL", "HSY", "JNJ", "COST", "WMT", "HD", "LOW", "MCD", "NKE", "V", "MA", "MSFT", "GOOGL", "AMZN", "META", "NVDA", "ORCL", "ADBE", "TXN", "UNP", "INTC", "F", "JPM", "BAC", "CB"]);
+const T = (new URLSearchParams(location.search).get("t") || "").toUpperCase().replace(/[^A-Z0-9.\-]/g, "").slice(0, 12);
+const msg = document.getElementById("msg");
+if (!T) { location.replace("index.html"); }
+else if (W.has(T)) { location.replace("c/" + T + ".html" + location.hash); }
+else {
+  document.title = "Buffett Stock Dashboard: " + T;
+  msg.textContent = "Analyzing " + T + "…";
+  const base = new URL("live/", location.href).href;
+  const w = new Worker("live/runner.js");
+  w.onmessage = e => {
+    if (e.data.status) msg.textContent = e.data.status;
+    if (e.data.html) { const h = location.hash; document.open(); document.write(e.data.html); document.close();
+                       if (h) { history.replaceState(null, "", h); } w.terminate(); }
+    if (e.data.error) { document.querySelector(".bar").remove();
+      msg.innerHTML = '<div class="err"></div><p>You can also open <a href="https://buffett-value-check.streamlit.app/?ticker=' + encodeURIComponent(T) +
+                      '">' + T + ' in the Streamlit version</a>.</p>';
+      msg.querySelector(".err").textContent = "Could not analyze " + T + ": " + e.data.error; }
+  };
+  w.postMessage({ ticker: T, worker: "https://buffett-live.sriram882004.workers.dev", base });
+}
+</script></body></html>

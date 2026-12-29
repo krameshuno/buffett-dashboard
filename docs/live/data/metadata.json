@@ -1,0 +1,38 @@
+{
+  "berkshire": {
+    "latest_period": "2026-09-30",
+    "updated_at": "2026-12-06 20:26 UTC"
+  },
+  "damodaran_erp": {
+    "latest_period": "2026-12-01",
+    "updated_at": "2026-12-06 22:04 UTC"
+  },
+  "damodaran_industries": {
+    "latest_period": "2026-12-06",
+    "updated_at": "2026-12-06 22:04 UTC"
+  },
+  "damodaran_ratings": {
+    "latest_period": "2026-12-06",
+    "updated_at": "2026-12-06 22:22 UTC"
+  },
+  "damodaran_tickers": {
+    "latest_period": "2026-12-06",
+    "updated_at": "2026-12-06 22:04 UTC"
+  },
+  "fundamentals": {
+    "latest_period": "2026-12-06",
+    "updated_at": "2026-12-06 16:46 UTC"
+  },
+  "fundamentals_tags": {
+    "latest_period": "e16fc6d816f0",
+    "updated_at": "2026-12-29 19:50 UTC"
+  },
+  "market": {
+    "latest_period": "2026-12-28",
+    "updated_at": "2026-12-29 16:52 UTC"
+  },
+  "prices": {
+    "latest_period": "2026-12-29",
+    "updated_at": "2026-12-29 19:52 UTC"
+  }
+}
