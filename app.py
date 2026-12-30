@@ -602,6 +602,53 @@ with T_MGMT:
                                     {"label": "Dividends", "color": GOLD, "values": d["dividends_paid"] / 1e9}],
                       y_label="Billions of dollars", fmt=",.1f", suffix="B", height=300, date_format="FY%Y",
                       tip_date_format="Fiscal year ending %b %-d, %Y")
+    # Dividends: next/latest ex-div & pay date + historical payout chart/table
+    st.markdown("**Dividends**")
+    _div_sum_path = config.RAW_DIR / "dividends_summary.csv"
+    _div_hist_path = config.RAW_DIR / "dividends.csv"
+    _div_sum = pd.read_csv(_div_sum_path) if _div_sum_path.exists() else pd.DataFrame()
+    _div_hist = pd.read_csv(_div_hist_path) if _div_hist_path.exists() else pd.DataFrame()
+    _ds = _div_sum[_div_sum["ticker"] == ticker] if not _div_sum.empty and "ticker" in _div_sum else pd.DataFrame()
+    _dh = _div_hist[_div_hist["ticker"] == ticker].sort_values("ex_date", ascending=False) if not _div_hist.empty and "ticker" in _div_hist else pd.DataFrame()
+    _sec_div = d[["fiscal_year", "dividends_paid", "shares"]].copy()
+    _sec_div["dps"] = (_sec_div["dividends_paid"].fillna(0) / _sec_div["shares"].replace(0, float("nan")))
+    _has_sec_div = bool((_sec_div["dividends_paid"].fillna(0) > 0).any())
+    if not _ds.empty:
+        _r = _ds.iloc[0]
+        _pays = bool(_r.get("pays_dividend"))
+        if _pays:
+            _dk = st.columns(4)
+            _ann = _r.get("annualized_dividend")
+            _yld = _r.get("yield_pct")
+            _dk[0].metric("Annual dividend / share", f"${float(_ann):,.2f}" if pd.notna(_ann) else "—")
+            _dk[1].metric("Dividend yield", f"{float(_yld):.2f}%" if pd.notna(_yld) else "—")
+            _dk[2].metric("Next / latest ex-div date", str(_r.get("ex_date") or "—"))
+            _dk[3].metric("Next / latest pay date", str(_r.get("pay_date") or "—"))
+        else:
+            st.caption("This company does not currently pay a dividend.")
+    elif _has_sec_div:
+        _last_dps = float(_sec_div["dps"].dropna().iloc[-1]) if _sec_div["dps"].notna().any() else 0.0
+        _dk = st.columns(4)
+        _dk[0].metric("Latest FY dividend / share (SEC)", f"${_last_dps:,.2f}" if _last_dps > 0 else "—")
+        _dk[1].metric("Latest FY total paid (SEC)", f"${float(_sec_div['dividends_paid'].iloc[-1]) / 1e9:,.2f}B" if pd.notna(_sec_div["dividends_paid"].iloc[-1]) else "—")
+        _dk[2].metric("Next ex-div date", "Pending feed")
+        _dk[3].metric("Next pay date", "Pending feed")
+        st.caption("Exact ex-dividend date, payment date, and quarterly payout history populate automatically on the next data update run (Nasdaq, with Yahoo Finance fallback).")
+    else:
+        st.caption("No dividend paid in the 10-K history on file.")
+    if not _dh.empty:
+        _dh_yr = _dh.assign(year=pd.to_datetime(_dh["ex_date"]).dt.year).groupby("year", as_index=False)["amount"].sum().sort_values("year")
+        d3.bar_chart(_dh_yr["year"].astype(str).tolist(), _dh_yr["amount"].tolist(), dates=False, fmt=",.2f", prefix="$",
+                     y_label="Annual dividend per share ($)", height=260, value_label="Dividends / share")
+        _show = _dh.head(12)[["ex_date", "pay_date", "amount", "type"]].rename(
+            columns={"ex_date": "Ex-div date", "pay_date": "Pay date", "amount": "Amount / share ($)", "type": "Type"})
+        st.dataframe(_show, hide_index=True, width="stretch")
+    elif _has_sec_div:
+        _sd = _sec_div.dropna(subset=["dps"])
+        if not _sd.empty:
+            d3.bar_chart([f"FY{int(y)}" for y in _sd["fiscal_year"]], _sd["dps"].round(2).tolist(), dates=False,
+                         fmt=",.2f", prefix="$", y_label="Annual dividend per share ($ · SEC 10-K)", height=260,
+                         value_label="Dividends / share")
     checks_table("Management")
 
 # ---------------------------------------------------------------------------

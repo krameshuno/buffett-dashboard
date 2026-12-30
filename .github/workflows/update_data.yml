@@ -110,6 +110,11 @@ jobs:
           PUBLIC_API_SECRET_KEY: ${{ secrets.PUBLIC_API_SECRET_KEY }}
         run: python collect_prices.py
 
+      - name: Collect dividends (Nasdaq, then Yahoo Finance)
+        id: dividends
+        continue-on-error: true
+        run: python collect_dividends.py
+
       - name: Collect market data (FRED)
         id: market
         continue-on-error: true
