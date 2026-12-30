@@ -1,11 +1,14 @@
-"""Collect dividend schedules (next/latest ex-div & pay dates) and payout history
-for the watchlist from Nasdaq's free dividend API (Yahoo Finance chart API as fallback).
+"""Collect dividend schedules (ex-div & pay dates) and payout history for the watchlist.
+
+Primary source:  Nasdaq free dividend API (gives exact pay date, ex-div date, yield, history).
+Fallback source: Yahoo Finance chart API events=div (gives full payout history & ex-div dates).
+
+Uses fast timeouts (10s) and a circuit breaker (switches to Yahoo after 2 consecutive Nasdaq
+failures) so the whole watchlist finishes quickly and never hangs a workflow.
 
 Writes:
   data/raw/dividends.csv          historical dividend payouts per share
-  data/raw/dividends_summary.csv  latest annualized dividend, yield, ex-date & pay date
-
-If a ticker fails, its previous rows stay on file.
+  data/raw/dividends_summary.csv  annualized dividend, yield, ex-date, pay date, last paid date
 
 Run:  python collect_dividends.py
 """
@@ -21,10 +24,12 @@ import pandas as pd
 import requests
 
 import config
-from pipeline_utils import read_csv_or_none, request_with_retry, update_metadata, write_csv_if_changed
+from pipeline_utils import read_csv_or_none, update_metadata, write_csv_if_changed
 
 NASDAQ_DIV_URL = "https://api.nasdaq.com/api/quote/{symbol}/dividends"
-YAHOO_CHART_URL = "https://query2.finance.yahoo.com/v8/finance/chart/{symbol}"
+YAHOO_CHART_URL = "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}"
+NASDAQ_DOWN_AFTER = 2
+REQ_TIMEOUT = 10
 
 
 def _clean_money(text) -> float | None:
@@ -43,15 +48,31 @@ def _clean_date(text) -> str:
         return ""
 
 
-def fetch_nasdaq(ticker: str) -> tuple[dict, pd.DataFrame]:
-    r = request_with_retry(
-        "GET",
+def _nasdaq_headers() -> dict:
+    return {
+        **config.BROWSER_HEADERS,
+        "Accept": "application/json, text/plain, */*",
+        "Referer": "https://www.nasdaq.com/",
+        "Origin": "https://www.nasdaq.com",
+    }
+
+
+def _yahoo_headers() -> dict:
+    return {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+        "Accept": "application/json",
+    }
+
+
+def fetch_nasdaq(session: requests.Session, ticker: str) -> tuple[dict, pd.DataFrame]:
+    r = session.get(
         NASDAQ_DIV_URL.format(symbol=ticker),
-        attempts=2,
         params={"assetclass": "stocks"},
-        headers=config.BROWSER_HEADERS,
-    ).json()
-    d = (r or {}).get("data") or {}
+        headers=_nasdaq_headers(),
+        timeout=REQ_TIMEOUT,
+    )
+    r.raise_for_status()
+    d = (r.json() or {}).get("data") or {}
     ann = _clean_money(d.get("annualizedDividend"))
     yld = _clean_money(d.get("yield"))
     ex_d = _clean_date(d.get("exDividendDate"))
@@ -74,6 +95,12 @@ def fetch_nasdaq(ticker: str) -> tuple[dict, pd.DataFrame]:
     hist = pd.DataFrame(records)
     if not hist.empty:
         hist = hist[hist["ex_date"] != ""].drop_duplicates(["ticker", "ex_date"], keep="first").sort_values("ex_date", ascending=False)
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    last_paid = ""
+    if not hist.empty:
+        paid = hist[(hist["pay_date"] != "") & (hist["pay_date"] <= today)]
+        if not paid.empty:
+            last_paid = str(paid.sort_values("pay_date", ascending=False)["pay_date"].iloc[0])
     pays = bool((ann and ann > 0) or (not hist.empty))
     summary = {
         "ticker": ticker,
@@ -82,18 +109,19 @@ def fetch_nasdaq(ticker: str) -> tuple[dict, pd.DataFrame]:
         "yield_pct": round(yld, 2) if yld is not None else None,
         "ex_date": ex_d or (hist["ex_date"].iloc[0] if not hist.empty else ""),
         "pay_date": pay_d or (hist["pay_date"].iloc[0] if not hist.empty else ""),
+        "last_paid_date": last_paid,
         "source": "nasdaq",
         "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
     }
     return summary, hist
 
 
-def fetch_yahoo(ticker: str) -> tuple[dict, pd.DataFrame]:
-    r = requests.get(
+def fetch_yahoo(session: requests.Session, ticker: str) -> tuple[dict, pd.DataFrame]:
+    r = session.get(
         YAHOO_CHART_URL.format(symbol=ticker),
         params={"range": "10y", "interval": "1d", "events": "div"},
-        headers=config.BROWSER_HEADERS,
-        timeout=30,
+        headers=_yahoo_headers(),
+        timeout=REQ_TIMEOUT,
     )
     r.raise_for_status()
     res = r.json()["chart"]["result"][0]
@@ -117,7 +145,9 @@ def fetch_yahoo(ticker: str) -> tuple[dict, pd.DataFrame]:
     if not hist.empty:
         hist = hist.drop_duplicates(["ticker", "ex_date"], keep="first").sort_values("ex_date", ascending=False)
     last_year_amt = None
+    last_ex = ""
     if not hist.empty:
+        last_ex = str(hist["ex_date"].iloc[0])
         cutoff = (pd.Timestamp.utcnow() - pd.Timedelta(days=370)).strftime("%Y-%m-%d")
         recent = hist[hist["ex_date"] >= cutoff]
         if not recent.empty:
@@ -127,8 +157,9 @@ def fetch_yahoo(ticker: str) -> tuple[dict, pd.DataFrame]:
         "pays_dividend": bool(not hist.empty),
         "annualized_dividend": last_year_amt,
         "yield_pct": None,
-        "ex_date": hist["ex_date"].iloc[0] if not hist.empty else "",
+        "ex_date": last_ex,
         "pay_date": "",
+        "last_paid_date": last_ex,
         "source": "yahoo",
         "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
     }
@@ -142,18 +173,26 @@ def main() -> int:
     summaries = []
     histories = []
     ok = 0
+    nasdaq_fails = 0
+    session = requests.Session()
 
     for t in tickers:
-        time.sleep(0.35)
-        try:
-            s, h = fetch_nasdaq(t)
-            ok += 1
-        except Exception as err:
+        time.sleep(0.15)
+        got = None
+        if nasdaq_fails < NASDAQ_DOWN_AFTER:
             try:
-                s, h = fetch_yahoo(t)
-                ok += 1
+                got = fetch_nasdaq(session, t)
+                nasdaq_fails = 0
+            except Exception as err:
+                nasdaq_fails += 1
+                print(f"  {t}: Nasdaq failed ({type(err).__name__}); trying Yahoo.", flush=True)
+                if nasdaq_fails >= NASDAQ_DOWN_AFTER:
+                    print(f"  Nasdaq failed {nasdaq_fails}x in a row; using Yahoo for remaining tickers.", flush=True)
+        if got is None:
+            try:
+                got = fetch_yahoo(session, t)
             except Exception as err2:
-                print(f"  {t}: Nasdaq ({err}) & Yahoo ({err2}) failed; keeping prior rows.")
+                print(f"  {t}: Yahoo failed ({type(err2).__name__}); keeping prior rows.", flush=True)
                 if old_sum is not None and not old_sum.empty:
                     prev_s = old_sum[old_sum["ticker"] == t]
                     if not prev_s.empty:
@@ -163,6 +202,8 @@ def main() -> int:
                     if not prev_h.empty:
                         histories.append(prev_h)
                 continue
+        s, h = got
+        ok += 1
         summaries.append(s)
         if not h.empty:
             histories.append(h)
@@ -175,7 +216,7 @@ def main() -> int:
         hist_df = hist_df.sort_values(["ticker", "ex_date"], ascending=[True, False])
         write_csv_if_changed(hist_df, config.RAW_DIR / "dividends.csv")
 
-    print(f"Dividends collected: {ok}/{len(tickers)} tickers updated.")
+    print(f"Dividends collected: {ok}/{len(tickers)} tickers updated.", flush=True)
     if ok:
         update_metadata("dividends", latest_period=datetime.now(timezone.utc).strftime("%Y-%m-%d"))
     return 0
