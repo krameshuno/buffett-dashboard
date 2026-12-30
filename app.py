@@ -638,8 +638,8 @@ with T_MGMT:
         st.caption("No dividend paid in the 10-K history on file.")
     if not _dh.empty:
         _dh_yr = _dh.assign(year=pd.to_datetime(_dh["ex_date"]).dt.year).groupby("year", as_index=False)["amount"].sum().sort_values("year")
-        d3.bar_chart(_dh_yr["year"].astype(str).tolist(), _dh_yr["amount"].tolist(), dates=False, fmt=",.2f", prefix="$",
-                     y_label="Annual dividend per share ($)", height=260, value_label="Dividends / share")
+        d3.bar_chart(_dh_yr["year"].astype(str).tolist(), _dh_yr["amount"].tolist(), dates=False, fmt=",.2f",
+                     y_label="Annual dividend per share ($)", height=260, value_label="Dividends / share ($)")
         _show = _dh.head(12)[["ex_date", "pay_date", "amount", "type"]].rename(
             columns={"ex_date": "Ex-div date", "pay_date": "Pay date", "amount": "Amount / share ($)", "type": "Type"})
         st.dataframe(_show, hide_index=True, width="stretch")
@@ -647,8 +647,8 @@ with T_MGMT:
         _sd = _sec_div.dropna(subset=["dps"])
         if not _sd.empty:
             d3.bar_chart([f"FY{int(y)}" for y in _sd["fiscal_year"]], _sd["dps"].round(2).tolist(), dates=False,
-                         fmt=",.2f", prefix="$", y_label="Annual dividend per share ($ · SEC 10-K)", height=260,
-                         value_label="Dividends / share")
+                         fmt=",.2f", y_label="Annual dividend per share ($ · SEC 10-K)", height=260,
+                         value_label="Dividends / share ($)")
     checks_table("Management")
 
 # ---------------------------------------------------------------------------
