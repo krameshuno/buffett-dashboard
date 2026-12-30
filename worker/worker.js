@@ -16,7 +16,10 @@ const ALLOWED = [
   "https://buffett-value-check.firebaseapp.com",
   "https://krameshuno.github.io",
   "http://localhost:8765",
+  "http://127.0.0.1:8767",
 ];
+const DEV_PREVIEW_RE = /^https:\/\/buffett-value-check--dev-[a-z0-9-]+\.web\.app$/;
+const isAllowedOrigin = o => ALLOWED.includes(o) || DEV_PREVIEW_RE.test(o || "");
 const BROWSER = {
   "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36",
   "Accept": "application/json, text/plain, */*",
@@ -27,7 +30,7 @@ const PUBLIC_API = "https://api.public.com";
 
 function cors(origin) {
   return {
-    "Access-Control-Allow-Origin": ALLOWED.includes(origin) ? origin : ALLOWED[0],
+    "Access-Control-Allow-Origin": isAllowedOrigin(origin) ? origin : ALLOWED[0],
     "Access-Control-Allow-Methods": "GET, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
     "Access-Control-Max-Age": "86400",
