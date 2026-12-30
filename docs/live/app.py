@@ -620,10 +620,14 @@ with T_MGMT:
             _dk = st.columns(4)
             _ann = _r.get("annualized_dividend")
             _yld = _r.get("yield_pct")
+            _lp = _r.get("last_paid_date") if "last_paid_date" in _r else ""
+            _pay = _r.get("pay_date")
+            _pay_shown = str(_pay) if pd.notna(_pay) and str(_pay).strip() else (str(_lp) if pd.notna(_lp) and str(_lp).strip() else "—")
+            _pay_lbl = "Pay date (last / next)" if str(_r.get("source") or "") == "nasdaq" else "Last dividend date (ex-div)"
             _dk[0].metric("Annual dividend / share", f"${float(_ann):,.2f}" if pd.notna(_ann) else "—")
             _dk[1].metric("Dividend yield", f"{float(_yld):.2f}%" if pd.notna(_yld) else "—")
             _dk[2].metric("Next / latest ex-div date", str(_r.get("ex_date") or "—"))
-            _dk[3].metric("Next / latest pay date", str(_r.get("pay_date") or "—"))
+            _dk[3].metric(_pay_lbl, _pay_shown)
         else:
             st.caption("This company does not currently pay a dividend.")
     elif _has_sec_div:
