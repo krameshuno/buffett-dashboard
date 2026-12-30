@@ -605,7 +605,7 @@ const nx=new Date();nx.setSeconds(0,0);if(nx.getMinutes()>=50)nx.setHours(nx.get
 el.textContent=`Checked ${ny(run.updated_at)} · next ~${nx.toLocaleTimeString("en-US",{timeZone:"America/New_York",hour:"numeric",minute:"2-digit"})}`;el.className="live "+(ok?"on":"off");
 el.title=ok?"Checked within the last two hours":"No successful check in the last two hours";}
 catch(e){el.textContent="Prices and data: checked for new data every hour";el.className="live off";}
-setTimeout(live,5*60*1000);})();</script><div class="cap"><p>Does the company pass Warren Buffett&#x27;s tests for a wonderful business, what is it worth, and does today&#x27;s price leave a margin of safety? Figures come from each company&#x27;s 10-K filings with the SEC, daily prices, and the Federal Reserve. Blue marks a pass or a favorable reading, orange a fail. This is a rule-based reading of Buffett&#x27;s published principles for learning, not investment advice.</p></div><label class="pick">Watchlist <select onchange="location.href='../c/'+this.value+'.html'+location.hash"><option value="KO">KO · Coca-Cola</option><option value="AAPL">AAPL · Apple</option><option value="AXP">AXP · American Express</option><option value="MCO">MCO · Moody&#x27;s</option><option value="OXY">OXY · Occidental Petroleum</option><option value="CVX">CVX · Chevron</option><option value="KHC">KHC · Kraft Heinz</option><option value="PEP">PEP · PepsiCo</option><option value="PG">PG · Procter &amp; Gamble</option><option value="CL">CL · Colgate-Palmolive</option><option value="HSY">HSY · Hershey</option><option value="JNJ">JNJ · Johnson &amp; Johnson</option><option value="COST">COST · Costco</option><option value="WMT" selected>WMT · Walmart</option><option value="HD">HD · Home Depot</option><option value="LOW">LOW · Lowe&#x27;s</option><option value="MCD">MCD · McDonald&#x27;s</option><option value="NKE">NKE · Nike</option><option value="V">V · Visa</option><option value="MA">MA · Mastercard</option><option value="MSFT">MSFT · Microsoft</option><option value="GOOGL">GOOGL · Alphabet</option><option value="AMZN">AMZN · Amazon</option><option value="META">META · Meta Platforms</option><option value="NVDA">NVDA · NVIDIA</option><option value="ORCL">ORCL · Oracle</option><option value="ADBE">ADBE · Adobe</option><option value="TXN">TXN · Texas Instruments</option><option value="UNP">UNP · Union Pacific</option><option value="INTC">INTC · Intel</option><option value="F">F · Ford Motor</option><option value="JPM">JPM · JPMorgan Chase</option><option value="BAC">BAC · Bank of America</option><option value="CB">CB · Chubb</option></select></label> <span class="pick srch">or search any company <input id="q" placeholder="Ticker or company name, e.g. UPS" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="qlist" aria-expanded="false"><span id="qlist" role="listbox"></span></span><div class="cap">The 34 watchlist companies open instantly here. Any other company (about 10,000 file with the SEC) is analyzed on this page from its SEC filings, with the same tests (about 10 to 30 seconds).</div><script>(()=>{
+setTimeout(live,5*60*1000);})();</script><div class="cap"><p>Does the company pass Warren Buffett's tests for a wonderful business, what is it worth, and does today's price leave a margin of safety? Figures come from each company's 10-K filings with the SEC, daily prices, and the Federal Reserve. Blue marks a pass or a favorable reading, orange a fail. This is a rule-based reading of Buffett's published principles for learning, not investment advice.</p></div><label class="pick">Watchlist <select onchange="location.href='../c/'+this.value+'.html'+location.hash"><option value="KO">KO · Coca-Cola</option><option value="AAPL">AAPL · Apple</option><option value="AXP">AXP · American Express</option><option value="MCO">MCO · Moody&#x27;s</option><option value="OXY">OXY · Occidental Petroleum</option><option value="CVX">CVX · Chevron</option><option value="KHC">KHC · Kraft Heinz</option><option value="PEP">PEP · PepsiCo</option><option value="PG">PG · Procter &amp; Gamble</option><option value="CL">CL · Colgate-Palmolive</option><option value="HSY">HSY · Hershey</option><option value="JNJ">JNJ · Johnson &amp; Johnson</option><option value="COST">COST · Costco</option><option value="WMT" selected>WMT · Walmart</option><option value="HD">HD · Home Depot</option><option value="LOW">LOW · Lowe&#x27;s</option><option value="MCD">MCD · McDonald&#x27;s</option><option value="NKE">NKE · Nike</option><option value="V">V · Visa</option><option value="MA">MA · Mastercard</option><option value="MSFT">MSFT · Microsoft</option><option value="GOOGL">GOOGL · Alphabet</option><option value="AMZN">AMZN · Amazon</option><option value="META">META · Meta Platforms</option><option value="NVDA">NVDA · NVIDIA</option><option value="ORCL">ORCL · Oracle</option><option value="ADBE">ADBE · Adobe</option><option value="TXN">TXN · Texas Instruments</option><option value="UNP">UNP · Union Pacific</option><option value="INTC">INTC · Intel</option><option value="F">F · Ford Motor</option><option value="JPM">JPM · JPMorgan Chase</option><option value="BAC">BAC · Bank of America</option><option value="CB">CB · Chubb</option></select></label> <span class="pick srch">or search any company <input id="q" placeholder="Ticker or company name, e.g. UPS" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="qlist" aria-expanded="false"><span id="qlist" role="listbox"></span></span><div class="cap">The 34 watchlist companies open instantly here. Any other company (about 10,000 file with the SEC) is analyzed on this page from its SEC filings, with the same tests (about 10 to 30 seconds).</div><script>(()=>{
 const W = new Set(["KO", "AAPL", "AXP", "MCO", "OXY", "CVX", "KHC", "PEP", "PG", "CL", "HSY", "JNJ", "COST", "WMT", "HD", "LOW", "MCD", "NKE", "V", "MA", "MSFT", "GOOGL", "AMZN", "META", "NVDA", "ORCL", "ADBE", "TXN", "UNP", "INTC", "F", "JPM", "BAC", "CB"]), P = "../", q = document.getElementById("q"), box = document.getElementById("qlist");
 let all = null, hits = [], pick = 0;
 const load = () => all || (all = fetch(P + "tickers.json").then(r => r.json()).then(a =>
@@ -651,7 +651,7 @@ q.addEventListener("keydown", async e => {
 });
 box.addEventListener("mousedown", e => { const d = e.target.closest("div[data-i]"); if (d) { e.preventDefault(); go(hits[+d.dataset.i]); } });
 q.addEventListener("blur", () => setTimeout(() => box.classList.remove("on"), 150));
-})()</script><div class="cap"><p>Type a ticker or company name: 34 watchlist companies first, then 10,270 more that file with the SEC. Add a company to the daily watchlist (and its email alerts) in `config.py`.</p></div><nav class="tabs"><button class="tb on" data-i="0">Verdict</button><button class="tb" data-i="1">Moat</button><button class="tb" data-i="2">Financial strength</button><button class="tb" data-i="3">Management</button><button class="tb" data-i="4">Valuation</button><button class="tb" data-i="5">Graham view</button><button class="tb" data-i="6">Damodaran view</button><button class="tb" data-i="7">Market</button><button class="tb" data-i="8">Watchlist</button><button class="tb" data-i="9">Berkshire portfolio</button><button class="tb" data-i="10">How we decide</button></nav><section class="pane on"><h3>Walmart (WMT)</h3><div class="cap"><p>Retail-Variety Stores · latest annual report: fiscal 2026 · price as of 2026-12-30 3:51 PM ET</p></div><span class="badge orange">Pass: mixed quality, full price</span><div class="md"><p>Walmart passes 7 of 13 Buffett tests (mixed business). At $123.57 it trades 65% above our base-case intrinsic value of $42.96. With the market significantly overvalued, we ask for a 35% margin of safety, so the buy-below price is $27.92.</p></div><div class="card"><div class="md"><p><b>Berkshire Hathaway&#x27;s position</b></p></div><span class="badge orange">Sold out by Berkshire</span><div class="md"><p>Berkshire held it from 2013Q2 to 2018Q2 (peak 4.7% of its stock portfolio, in 2014Q4) and sold its last shares in 2018Q3. Its last report showed 1.39M shares worth $119.4M at the end of 2018Q2. It trimmed the position 5 times before selling out. It does not hold the stock now (Berkshire&#x27;s 13F for 2026Q3, filed with the SEC on Nov 16, 2026).</p></div></div><div class="md"><p><b>Today&#x27;s price vs. the 10-K&#x27;s fiscal year-end price</b></p></div><div class="tbl"><table class="dataframe">
+})()</script><div class="cap"><p>Type a ticker or company name: 34 watchlist companies first, then 10,270 more that file with the SEC. Add a company to the daily watchlist (and its email alerts) in <code>config.py</code>.</p></div><nav class="tabs"><button class="tb on" data-i="0">Verdict</button><button class="tb" data-i="1">Moat</button><button class="tb" data-i="2">Financial strength</button><button class="tb" data-i="3">Management</button><button class="tb" data-i="4">Valuation</button><button class="tb" data-i="5">Graham view</button><button class="tb" data-i="6">Damodaran view</button><button class="tb" data-i="7">Market</button><button class="tb" data-i="8">Watchlist</button><button class="tb" data-i="9">Berkshire portfolio</button><button class="tb" data-i="10">How we decide</button></nav><section class="pane on"><h3>Walmart (WMT)</h3><div class="cap"><p>Retail-Variety Stores · latest annual report: fiscal 2026 · price as of 2026-12-30 3:51 PM ET</p></div><span class="badge orange">Pass: mixed quality, full price</span><div class="md"><p>Walmart passes 7 of 13 Buffett tests (mixed business). At $123.57 it trades 65% above our base-case intrinsic value of $42.96. With the market significantly overvalued, we ask for a 35% margin of safety, so the buy-below price is $27.92.</p></div><div class="card"><div class="md"><p><strong>Berkshire Hathaway's position</strong></p></div><span class="badge orange">Sold out by Berkshire</span><div class="md"><p>Berkshire held it from 2013Q2 to 2018Q2 (peak 4.7% of its stock portfolio, in 2014Q4) and sold its last shares in 2018Q3. Its last report showed 1.39M shares worth $119.4M at the end of 2018Q2. It trimmed the position 5 times before selling out. It does not hold the stock now (Berkshire's 13F for 2026Q3, filed with the SEC on Nov 16, 2026).</p></div></div><div class="md"><p><strong>Today's price vs. the 10-K's fiscal year-end price</strong></p></div><div class="tbl"><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
       <th>Measure</th>
@@ -706,7 +706,7 @@ q.addEventListener("blur", () => setTimeout(() => box.classList.remove("on"), 15
       <td>Pass: mixed quality, full price</td>
     </tr>
   </tbody>
-</table></div><div class="cap"><p>Intrinsic value and the buy-below price come from the 10-K in both columns, so they match. Today&#x27;s price ratios use the latest figures (trailing 12 months to 2026-10-31 earnings, balance sheet of 2026-10-31 book value); the year-end column uses the 10-K&#x27;s. A negative &quot;intrinsic value vs. price&quot; means the price is above value.</p></div><div class="cols"><div class="col"><div class="metric" title="Price as of 2026-12-30 3:51 PM ET (Eastern). During trading hours this is the last trade, delayed about 15 minutes; otherwise the closing price."><div class="ml">Share price</div><div class="mv">$123.57</div></div></div><div class="col"><div class="metric" title="Method: Owner earnings (discounted). See the Valuation tab."><div class="ml">Intrinsic value (base case)</div><div class="mv">$42.96</div><div class="delta neg">-65% vs. price</div></div></div><div class="col"><div class="metric" title="Intrinsic value minus the margin of safety. The margin grows when the whole market is expensive (see the Market tab)."><div class="ml">Buy-below price</div><div class="mv">$27.92</div><div class="delta pos">35% margin of safety</div></div></div></div><div class="cols"><div class="col"><div class="metric"><div class="ml">Buffett tests passed</div><div class="mv">7 of 13</div><div class="delta pos">Mixed business</div></div></div><div class="col"><div class="metric" title="Price over earnings per share for the trailing 12 months to 2026-10-31 ($2.62)."><div class="ml">Price / earnings</div><div class="mv">47.2</div><div class="delta pos">10-year median 31.3</div></div></div><div class="col"><div class="metric" title="Book value from the balance sheet of 2026-10-31. Justified: the price-to-book a company&#x27;s 5-year average return on equity supports, (ROE - 3%) / (10% - 3%)."><div class="ml">Price / book</div><div class="mv">9.8</div><div class="delta pos">Justified by ROE: 2.3</div></div></div></div><h3>Price against value</h3><div class="cap"><p>Weekly closing price over 10 years, with today&#x27;s base-case intrinsic value and buy-below price.</p></div><iframe loading="lazy" allowtransparency="true" style="height:368px" srcdoc="&lt;!DOCTYPE html&gt;
+</table></div><div class="cap"><p>Intrinsic value and the buy-below price come from the 10-K in both columns, so they match. Today's price ratios use the latest figures (trailing 12 months to 2026-10-31 earnings, balance sheet of 2026-10-31 book value); the year-end column uses the 10-K's. A negative "intrinsic value vs. price" means the price is above value.</p></div><div class="cols"><div class="col"><div class="metric" title="Price as of 2026-12-30 3:51 PM ET (Eastern). During trading hours this is the last trade, delayed about 15 minutes; otherwise the closing price."><div class="ml">Share price</div><div class="mv">$123.57</div></div></div><div class="col"><div class="metric" title="Method: Owner earnings (discounted). See the Valuation tab."><div class="ml">Intrinsic value (base case)</div><div class="mv">$42.96</div><div class="delta neg">-65% vs. price</div></div></div><div class="col"><div class="metric" title="Intrinsic value minus the margin of safety. The margin grows when the whole market is expensive (see the Market tab)."><div class="ml">Buy-below price</div><div class="mv">$27.92</div><div class="delta pos">35% margin of safety</div></div></div></div><div class="cols"><div class="col"><div class="metric"><div class="ml">Buffett tests passed</div><div class="mv">7 of 13</div><div class="delta pos">Mixed business</div></div></div><div class="col"><div class="metric" title="Price over earnings per share for the trailing 12 months to 2026-10-31 ($2.62)."><div class="ml">Price / earnings</div><div class="mv">47.2</div><div class="delta pos">10-year median 31.3</div></div></div><div class="col"><div class="metric" title="Book value from the balance sheet of 2026-10-31. Justified: the price-to-book a company&#x27;s 5-year average return on equity supports, (ROE - 3%) / (10% - 3%)."><div class="ml">Price / book</div><div class="mv">9.8</div><div class="delta pos">Justified by ROE: 2.3</div></div></div></div><h3>Price against value</h3><div class="cap"><p>Weekly closing price over 10 years, with today's base-case intrinsic value and buy-below price.</p></div><iframe loading="lazy" allowtransparency="true" style="height:368px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html style=&quot;color-scheme:dark&quot;&gt;&lt;head&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: dark; color: #F4F4F4;
@@ -1180,20 +1180,20 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
   setInterval(render, 500);
 });
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
-"></iframe><div class="cols"><div class="col"><div class="card"><div class="md"><p><b>Moat</b></p></div><span class="badge orange">1 of 6 tests passed</span><div class="md"><p>✗ Return on equity: <b>7 of 10 years (latest 23%)</b>  
-✓ Return on invested capital: <b>10 of 10 years (latest 18%)</b>  
-✗ Gross margin: <b>25%</b>  
-✗ Net profit margin: <b>2%</b>  
-✗ Capital spending / net income: <b>112%</b>  
-✗ Earnings consistency: <b>Up over 10 years; fell in 5</b></p></div></div><div class="card"><div class="md"><p><b>Management</b></p></div><span class="badge blue">3 of 3 tests passed</span><div class="md"><p>✓ Share count: <b>-17% over 10 years</b>  
-✓ The $1 test (5 years): <b>$11.21 of market value per $1 retained</b>  
-✓ Return on retained earnings: <b>19%</b></p></div></div></div><div class="col"><div class="card"><div class="md"><p><b>Financial strength</b></p></div><span class="badge gray">3 of 4 tests passed</span><div class="md"><p>✓ Years of earnings to repay debt: <b>2.0 years</b>  
-✓ Debt / equity: <b>0.45</b>  
-✓ Interest coverage: <b>12.9x</b>  
-✗ Current ratio: <b>0.79</b></p></div></div><div class="card"><div class="md"><p><b>Valuation</b></p></div><span class="badge orange">Expensive</span><div class="md"><p>Base-case intrinsic value <b>$42.96</b> (bear $35.46, bull $51.95)  
-Earnings yield <b>2.1%</b> vs. 10-year Treasury <b>5.04%</b> (below the bond by 2.9 pts)  
-Expected return from the equity-bond method: <b>4.4% a year</b>  
-Graham number (Graham&#x27;s maximum fair price): <b>$27.26</b></p></div></div></div></div><div class="card"><div class="md"><p><b>Three schools of value</b></p></div><div class="cols"><div class="col"><div class="cap"><p>Buffett (quality first, margin of safety)</p></div><span class="badge orange">Pass: mixed quality, full price</span><div class="md"><p>Intrinsic value <b>$42.96</b>, buy below <b>$27.92</b></p></div></div><div class="col"><div class="cap"><p>Graham (safety tests, a cheap price)</p></div><span class="badge orange">Pass: fails Graham&#x27;s tests and his price limits</span><div class="md"><p>Passes <b>4 of 7</b> defensive tests; value <b>$42.50</b>, buy below <b>$28.48</b></p></div></div><div class="col"><div class="cap"><p>Damodaran (story, cash flows, price vs. value)</p></div><span class="badge orange">Overvalued: pass</span><div class="md"><p>Value <b>$37.14</b> (range $16.44 to $58.23)</p></div></div></div><div class="md"><p>Both approaches say the price is too high today, for different reasons: Buffett&#x27;s asks for a margin of safety below intrinsic value; Damodaran&#x27;s finds the market already paying for more than the next decade&#x27;s cash flows deliver. See the Graham view and Damodaran view tabs for their reasoning.</p></div></div></section><section class="pane"><h3>Does it have a durable competitive advantage?</h3><div class="cap"><p>Buffett looks for businesses that earn high returns year after year without needing much new capital. Each cell is one fiscal year: blue clears the test&#x27;s bar, orange falls short.</p></div><iframe loading="lazy" allowtransparency="true" style="height:284px" srcdoc="&lt;!DOCTYPE html&gt;
+"></iframe><div class="cols"><div class="col"><div class="card"><div class="md"><p><strong>Moat</strong></p></div><span class="badge orange">1 of 6 tests passed</span><div class="md"><p>✗ Return on equity: <strong>7 of 10 years (latest 23%)</strong><br />
+✓ Return on invested capital: <strong>10 of 10 years (latest 18%)</strong><br />
+✗ Gross margin: <strong>25%</strong><br />
+✗ Net profit margin: <strong>2%</strong><br />
+✗ Capital spending / net income: <strong>112%</strong><br />
+✗ Earnings consistency: <strong>Up over 10 years; fell in 5</strong></p></div></div><div class="card"><div class="md"><p><strong>Management</strong></p></div><span class="badge blue">3 of 3 tests passed</span><div class="md"><p>✓ Share count: <strong>-17% over 10 years</strong><br />
+✓ The $1 test (5 years): <strong>$11.21 of market value per $1 retained</strong><br />
+✓ Return on retained earnings: <strong>19%</strong></p></div></div></div><div class="col"><div class="card"><div class="md"><p><strong>Financial strength</strong></p></div><span class="badge gray">3 of 4 tests passed</span><div class="md"><p>✓ Years of earnings to repay debt: <strong>2.0 years</strong><br />
+✓ Debt / equity: <strong>0.45</strong><br />
+✓ Interest coverage: <strong>12.9x</strong><br />
+✗ Current ratio: <strong>0.79</strong></p></div></div><div class="card"><div class="md"><p><strong>Valuation</strong></p></div><span class="badge orange">Expensive</span><div class="md"><p>Base-case intrinsic value <strong>$42.96</strong> (bear $35.46, bull $51.95)<br />
+Earnings yield <strong>2.1%</strong> vs. 10-year Treasury <strong>5.04%</strong> (below the bond by 2.9 pts)<br />
+Expected return from the equity-bond method: <strong>4.4% a year</strong><br />
+Graham number (Graham's maximum fair price): <strong>$27.26</strong></p></div></div></div></div><div class="card"><div class="md"><p><strong>Three schools of value</strong></p></div><div class="cols"><div class="col"><div class="cap"><p>Buffett (quality first, margin of safety)</p></div><span class="badge orange">Pass: mixed quality, full price</span><div class="md"><p>Intrinsic value <strong>$42.96</strong>, buy below <strong>$27.92</strong></p></div></div><div class="col"><div class="cap"><p>Graham (safety tests, a cheap price)</p></div><span class="badge orange">Pass: fails Graham&#x27;s tests and his price limits</span><div class="md"><p>Passes <strong>4 of 7</strong> defensive tests; value <strong>$42.50</strong>, buy below <strong>$28.48</strong></p></div></div><div class="col"><div class="cap"><p>Damodaran (story, cash flows, price vs. value)</p></div><span class="badge orange">Overvalued: pass</span><div class="md"><p>Value <strong>$37.14</strong> (range $16.44 to $58.23)</p></div></div></div><div class="md"><p>Both approaches say the price is too high today, for different reasons: Buffett's asks for a margin of safety below intrinsic value; Damodaran's finds the market already paying for more than the next decade's cash flows deliver. See the Graham view and Damodaran view tabs for their reasoning.</p></div></div></section><section class="pane"><h3>Does it have a durable competitive advantage?</h3><div class="cap"><p>Buffett looks for businesses that earn high returns year after year without needing much new capital. Each cell is one fiscal year: blue clears the test's bar, orange falls short.</p></div><iframe loading="lazy" allowtransparency="true" style="height:284px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html style=&quot;color-scheme:dark&quot;&gt;&lt;head&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: dark; color: #F4F4F4;
@@ -1667,7 +1667,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
   setInterval(render, 500);
 });
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
-"></iframe><div class="cols"><div class="col"><div class="md"><p><b>Returns on capital</b></p></div><iframe loading="lazy" allowtransparency="true" style="height:308px" srcdoc="&lt;!DOCTYPE html&gt;
+"></iframe><div class="cols"><div class="col"><div class="md"><p><strong>Returns on capital</strong></p></div><iframe loading="lazy" allowtransparency="true" style="height:308px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html style=&quot;color-scheme:dark&quot;&gt;&lt;head&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: dark; color: #F4F4F4;
@@ -2141,7 +2141,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
   setInterval(render, 500);
 });
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
-"></iframe></div><div class="col"><div class="md"><p><b>Earnings per share</b></p></div><iframe loading="lazy" allowtransparency="true" style="height:308px" srcdoc="&lt;!DOCTYPE html&gt;
+"></iframe></div><div class="col"><div class="md"><p><strong>Earnings per share</strong></p></div><iframe loading="lazy" allowtransparency="true" style="height:308px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html style=&quot;color-scheme:dark&quot;&gt;&lt;head&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: dark; color: #F4F4F4;
@@ -2615,7 +2615,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
   setInterval(render, 500);
 });
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
-"></iframe></div></div><div class="md"><p><b>Margins</b></p></div><iframe loading="lazy" allowtransparency="true" style="height:308px" srcdoc="&lt;!DOCTYPE html&gt;
+"></iframe></div></div><div class="md"><p><strong>Margins</strong></p></div><iframe loading="lazy" allowtransparency="true" style="height:308px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html style=&quot;color-scheme:dark&quot;&gt;&lt;head&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: dark; color: #F4F4F4;
@@ -3617,7 +3617,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
   setInterval(render, 500);
 });
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
-"></iframe><div class="md"><p><b>Debt and earnings</b></p></div><iframe loading="lazy" allowtransparency="true" style="height:308px" srcdoc="&lt;!DOCTYPE html&gt;
+"></iframe><div class="md"><p><strong>Debt and earnings</strong></p></div><iframe loading="lazy" allowtransparency="true" style="height:308px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html style=&quot;color-scheme:dark&quot;&gt;&lt;head&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: dark; color: #F4F4F4;
@@ -4131,7 +4131,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td></td>
     </tr>
   </tbody>
-</table></div></section><section class="pane"><h3>Is management treating owners well?</h3><div class="cap"><p>Good managers shrink the share count when the stock is cheap, pay out what they cannot reinvest well, and turn every dollar they keep into at least a dollar of market value.</p></div><div class="cols"><div class="col"><div class="md"><p><b>Diluted shares outstanding</b></p></div><iframe loading="lazy" allowtransparency="true" style="height:308px" srcdoc="&lt;!DOCTYPE html&gt;
+</table></div></section><section class="pane"><h3>Is management treating owners well?</h3><div class="cap"><p>Good managers shrink the share count when the stock is cheap, pay out what they cannot reinvest well, and turn every dollar they keep into at least a dollar of market value.</p></div><div class="cols"><div class="col"><div class="md"><p><strong>Diluted shares outstanding</strong></p></div><iframe loading="lazy" allowtransparency="true" style="height:308px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html style=&quot;color-scheme:dark&quot;&gt;&lt;head&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: dark; color: #F4F4F4;
@@ -4605,7 +4605,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
   setInterval(render, 500);
 });
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
-"></iframe></div><div class="col"><div class="md"><p><b>Cash returned to owners</b></p></div><iframe loading="lazy" allowtransparency="true" style="height:308px" srcdoc="&lt;!DOCTYPE html&gt;
+"></iframe></div><div class="col"><div class="md"><p><strong>Cash returned to owners</strong></p></div><iframe loading="lazy" allowtransparency="true" style="height:308px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html style=&quot;color-scheme:dark&quot;&gt;&lt;head&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: dark; color: #F4F4F4;
@@ -5079,7 +5079,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
   setInterval(render, 500);
 });
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
-"></iframe></div></div><div class="md"><p><b>Dividends</b></p></div><div class="cols"><div class="col"><div class="metric"><div class="ml">Latest FY dividend / share (SEC)</div><div class="mv">$0.94</div></div></div><div class="col"><div class="metric"><div class="ml">Latest FY total paid (SEC)</div><div class="mv">$7.51B</div></div></div><div class="col"><div class="metric"><div class="ml">Next ex-div date</div><div class="mv">Pending feed</div></div></div><div class="col"><div class="metric"><div class="ml">Next pay date</div><div class="mv">Pending feed</div></div></div></div><div class="cap"><p>Exact ex-dividend date, payment date, and quarterly payout history populate automatically on the next data update run (Nasdaq, with Yahoo Finance fallback).</p></div><iframe loading="lazy" allowtransparency="true" style="height:268px" srcdoc="&lt;!DOCTYPE html&gt;
+"></iframe></div></div><div class="md"><p><strong>Dividends</strong></p></div><div class="cols"><div class="col"><div class="metric"><div class="ml">Latest FY dividend / share (SEC)</div><div class="mv">$0.94</div></div></div><div class="col"><div class="metric"><div class="ml">Latest FY total paid (SEC)</div><div class="mv">$7.51B</div></div></div><div class="col"><div class="metric"><div class="ml">Next ex-div date</div><div class="mv">Pending feed</div></div></div><div class="col"><div class="metric"><div class="ml">Next pay date</div><div class="mv">Pending feed</div></div></div></div><div class="cap"><p>Exact ex-dividend date, payment date, and quarterly payout history populate automatically on the next data update run (Nasdaq, with Yahoo Finance fallback).</p></div><iframe loading="lazy" allowtransparency="true" style="height:268px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html style=&quot;color-scheme:dark&quot;&gt;&lt;head&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: dark; color: #F4F4F4;
@@ -5586,7 +5586,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Growth in earnings per share per dollar of earnings kept.</td>
     </tr>
   </tbody>
-</table></div></section><section class="pane"><h3>What is it worth?</h3><div class="cap"><p>Intrinsic value is the present value of future owner earnings per share: net income plus depreciation, minus the capital spending needed to maintain the business. Change the assumptions below to see how much the answer depends on them.</p></div><div class="cols"><div class="col"></div><div class="col"></div><div class="col"></div><div class="col"></div></div><div class="cols"><div class="col"><div class="metric"><div class="ml">Share price</div><div class="mv">$123.57</div></div></div><div class="col"><div class="metric"><div class="ml">Intrinsic value (base)</div><div class="mv">$42.93</div><div class="delta neg">-65% vs. price</div></div></div><div class="col"><div class="metric"><div class="ml">Buy-below price</div><div class="mv">$27.91</div><div class="delta pos">35% margin of safety</div></div></div><div class="col"><div class="metric"><div class="ml">Reading</div><div class="mv">Expensive</div></div></div></div><div class="md"><p><b>Value per share by method</b></p></div><iframe loading="lazy" allowtransparency="true" style="height:288px" srcdoc="&lt;!DOCTYPE html&gt;
+</table></div></section><section class="pane"><h3>What is it worth?</h3><div class="cap"><p>Intrinsic value is the present value of future owner earnings per share: net income plus depreciation, minus the capital spending needed to maintain the business. Change the assumptions below to see how much the answer depends on them.</p></div><div class="cols"><div class="col"></div><div class="col"></div><div class="col"></div><div class="col"></div></div><div class="cols"><div class="col"><div class="metric"><div class="ml">Share price</div><div class="mv">$123.57</div></div></div><div class="col"><div class="metric"><div class="ml">Intrinsic value (base)</div><div class="mv">$42.93</div><div class="delta neg">-65% vs. price</div></div></div><div class="col"><div class="metric"><div class="ml">Buy-below price</div><div class="mv">$27.91</div><div class="delta pos">35% margin of safety</div></div></div><div class="col"><div class="metric"><div class="ml">Reading</div><div class="mv">Expensive</div></div></div></div><div class="md"><p><strong>Value per share by method</strong></p></div><iframe loading="lazy" allowtransparency="true" style="height:288px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html style=&quot;color-scheme:dark&quot;&gt;&lt;head&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: dark; color: #F4F4F4;
@@ -6113,7 +6113,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>9.8 (2.3)</td>
     </tr>
   </tbody>
-</table></div><div class="cols"><div class="col"><div class="md"><p><b>Price / earnings at each fiscal year end</b></p></div><iframe loading="lazy" allowtransparency="true" style="height:288px" srcdoc="&lt;!DOCTYPE html&gt;
+</table></div><div class="cols"><div class="col"><div class="md"><p><strong>Price / earnings at each fiscal year end</strong></p></div><iframe loading="lazy" allowtransparency="true" style="height:288px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html style=&quot;color-scheme:dark&quot;&gt;&lt;head&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: dark; color: #F4F4F4;
@@ -6587,7 +6587,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
   setInterval(render, 500);
 });
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
-"></iframe></div><div class="col"><div class="md"><p><b>Price / book at each fiscal year end</b></p></div><iframe loading="lazy" allowtransparency="true" style="height:288px" srcdoc="&lt;!DOCTYPE html&gt;
+"></iframe></div><div class="col"><div class="md"><p><strong>Price / book at each fiscal year end</strong></p></div><iframe loading="lazy" allowtransparency="true" style="height:288px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html style=&quot;color-scheme:dark&quot;&gt;&lt;head&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: dark; color: #F4F4F4;
@@ -7061,7 +7061,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
   setInterval(render, 500);
 });
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
-"></iframe></div></div><div class="md"><p><b>Owner earnings and reported earnings per share</b></p></div><iframe loading="lazy" allowtransparency="true" style="height:288px" srcdoc="&lt;!DOCTYPE html&gt;
+"></iframe></div></div><div class="md"><p><strong>Owner earnings and reported earnings per share</strong></p></div><iframe loading="lazy" allowtransparency="true" style="height:288px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html style=&quot;color-scheme:dark&quot;&gt;&lt;head&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: dark; color: #F4F4F4;
@@ -7535,7 +7535,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
   setInterval(render, 500);
 });
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
-"></iframe></section><section class="pane"><h3>Benjamin Graham&#x27;s view of Walmart (WMT): is it safe, and is it cheap?</h3><div class="cap"><p>Benjamin Graham, Buffett&#x27;s teacher, judged a stock by tests anyone can check and bought only at a price well below value. From *The Intelligent Investor* (1973): seven tests for the defensive investor, five looser ones for the enterprising investor, and his value formula, revised in 1974.</p></div><div class="cap"><p>Walmart (WMT) at $123.57, price as of 2026-12-30 3:51 PM ET; latest annual report fiscal 2026.</p></div><div class="cols"><div class="col"><div class="metric" title="EPS x (8.5 + 2 x growth) x 4.4 / today&#x27;s Aaa bond yield."><div class="ml">Graham&#x27;s value</div><div class="mv">$42.50</div><div class="delta neg">-66% vs. price</div></div></div><div class="col"><div class="metric"><div class="ml">Buy below</div><div class="mv">$28.48</div><div class="delta off">33% margin of safety</div></div></div><div class="col"><div class="metric" title="The most a defensive investor should pay: square root of 22.5 x EPS x book value per share."><div class="ml">Graham number</div><div class="mv">$27.26</div></div></div><div class="col"><div class="metric"><div class="ml">Defensive tests</div><div class="mv">4 of 7</div><div class="delta off">Enterprising 3 of 5</div></div></div></div><span class="badge orange">Pass: fails Graham&#x27;s tests and his price limits</span><div class="md"><p>Passes 4 of 7 of Graham&#x27;s defensive tests and 3 of 5 of his enterprising tests. His formula puts the value at $42.50, 66% below the $123.57 price; with his one-third margin of safety he would buy below $28.48.</p></div><div class="cols"><div class="col"><div class="md"><p><b>Defensive investor (chapter 14)</b></p></div><div class="tbl"><table class="dataframe">
+"></iframe></section><section class="pane"><h3>Benjamin Graham&#x27;s view of Walmart (WMT): is it safe, and is it cheap?</h3><div class="cap"><p>Benjamin Graham, Buffett's teacher, judged a stock by tests anyone can check and bought only at a price well below value. From <em>The Intelligent Investor</em> (1973): seven tests for the defensive investor, five looser ones for the enterprising investor, and his value formula, revised in 1974.</p></div><div class="cap"><p>Walmart (WMT) at $123.57, price as of 2026-12-30 3:51 PM ET; latest annual report fiscal 2026.</p></div><div class="cols"><div class="col"><div class="metric" title="EPS x (8.5 + 2 x growth) x 4.4 / today&#x27;s Aaa bond yield."><div class="ml">Graham&#x27;s value</div><div class="mv">$42.50</div><div class="delta neg">-66% vs. price</div></div></div><div class="col"><div class="metric"><div class="ml">Buy below</div><div class="mv">$28.48</div><div class="delta off">33% margin of safety</div></div></div><div class="col"><div class="metric" title="The most a defensive investor should pay: square root of 22.5 x EPS x book value per share."><div class="ml">Graham number</div><div class="mv">$27.26</div></div></div><div class="col"><div class="metric"><div class="ml">Defensive tests</div><div class="mv">4 of 7</div><div class="delta off">Enterprising 3 of 5</div></div></div></div><span class="badge orange">Pass: fails Graham&#x27;s tests and his price limits</span><div class="md"><p>Passes 4 of 7 of Graham's defensive tests and 3 of 5 of his enterprising tests. His formula puts the value at $42.50, 66% below the $123.57 price; with his one-third margin of safety he would buy below $28.48.</p></div><div class="cols"><div class="col"><div class="md"><p><strong>Defensive investor (chapter 14)</strong></p></div><div class="tbl"><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
       <th>Test</th>
@@ -7596,7 +7596,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td></td>
     </tr>
   </tbody>
-</table></div></div><div class="col"><div class="md"><p><b>Enterprising investor (chapter 15)</b></p></div><div class="tbl"><table class="dataframe">
+</table></div></div><div class="col"><div class="md"><p><strong>Enterprising investor (chapter 15)</strong></p></div><div class="tbl"><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
       <th>Test</th>
@@ -7643,7 +7643,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td></td>
     </tr>
   </tbody>
-</table></div></div></div><div class="md"><p><b>Graham&#x27;s measures of value per share</b></p></div><iframe loading="lazy" allowtransparency="true" style="height:218px" srcdoc="&lt;!DOCTYPE html&gt;
+</table></div></div></div><div class="md"><p><strong>Graham's measures of value per share</strong></p></div><iframe loading="lazy" allowtransparency="true" style="height:218px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html style=&quot;color-scheme:dark&quot;&gt;&lt;head&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: dark; color: #F4F4F4;
@@ -8117,28 +8117,27 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
   setInterval(render, 500);
 });
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
-"></iframe><div class="cap"><p>Inputs: EPS $2.62 (trailing 12 months to 2026-10-31); growth 7.1% a year (3-year average EPS growth over the record, held between 0% and 15%); bond yield 6.15% (Moody&#x27;s Aaa corporate bond yield). Net current asset value is current assets minus all liabilities, per share: a stock below two-thirds of it is a Graham &quot;net-net&quot;.</p></div><details><summary>How Graham decides, and how it differs from Buffett</summary><div class="md"><p>
-- <b>Defensive investor:</b> buy only companies that pass all seven tests: size (sales of
+"></iframe><div class="cap"><p>Inputs: EPS $2.62 (trailing 12 months to 2026-10-31); growth 7.1% a year (3-year average EPS growth over the record, held between 0% and 15%); bond yield 6.15% (Moody's Aaa corporate bond yield). Net current asset value is current assets minus all liabilities, per share: a stock below two-thirds of it is a Graham "net-net".</p></div><details><summary>How Graham decides, and how it differs from Buffett</summary><div class="md"><ul>
+<li><strong>Defensive investor:</strong> buy only companies that pass all seven tests: size (sales of
   $1.0B or more), a current ratio of 2 with long-term
   debt no more than working capital, ten years of profits, a long dividend record, EPS up a third over ten years,
   a price no more than 15 times three-year average earnings, and a price no more than
-  1.5 times book value (or P/E x P/B no more than 22.5).
-- <b>Enterprising investor:</b> looser tests (current ratio 1.5, debt at most 110% of
+  1.5 times book value (or P/E x P/B no more than 22.5).</li>
+<li><strong>Enterprising investor:</strong> looser tests (current ratio 1.5, debt at most 110% of
   working capital, no loss in five years, some dividend, higher earnings than five years ago) and a price under
-  120% of net tangible assets. Deepest bargains, &quot;net-nets&quot;, sell below two-thirds of current assets minus all liabilities.
-- <b>Value formula (1974):</b> EPS x (8.5 + 2g) x 4.4 / Y, where 8.5 is the P/E of a company with no growth, g the
-  expected growth rate, 4.4% the Aaa bond yield of 1962 and Y today&#x27;s. Buy with a margin of safety of about a third.
-- <b>Recommendation here:</b> all defensive tests passed is a buy for the defensive investor; otherwise a net-net or a
+  120% of net tangible assets. Deepest bargains, "net-nets", sell below two-thirds of current assets minus all liabilities.</li>
+<li><strong>Value formula (1974):</strong> EPS x (8.5 + 2g) x 4.4 / Y, where 8.5 is the P/E of a company with no growth, g the
+  expected growth rate, 4.4% the Aaa bond yield of 1962 and Y today's. Buy with a margin of safety of about a third.</li>
+<li><strong>Recommendation here:</strong> all defensive tests passed is a buy for the defensive investor; otherwise a net-net or a
   company passing every enterprising test is a bargain for the enterprising investor; a company that passes the
-  quality tests but not the two price tests is &quot;sound, too expensive&quot;; one that passes only the price tests is
-  &quot;cheap, but fails the safety tests&quot;; the rest are a pass.
-- <b>Where it differs from Buffett.</b> Graham paid little for assets and diversified widely; Buffett, with Munger,
-  pays a fair price for a wonderful business and holds it. That is why most of Buffett&#x27;s favorites fail Graham&#x27;s
-  price tests: they earn high returns on little book value.
-
-The 10-K data covers about ten years, so the dividend test checks every year on file rather than Graham&#x27;s 20.
-A rule-based reading for learning, not investment advice.
-</p></div></details></section><section class="pane"><h3>Damodaran&#x27;s view: what is the story worth?</h3><div class="cap"><p>A Damodaran-style intrinsic valuation, following the approach Aswath Damodaran (NYU Stern) teaches: tell a story about the business, turn it into revenue growth, margins, reinvestment, and risk, value the cash flows, and act on the gap between price and value. Inputs he publishes: his implied equity risk premium (4.62% on 2026-12-01) and his industry data (betas, margins, sales-to-capital), with the 10-year Treasury rate as the risk-free rate.</p></div><details><summary>Change the story</summary><div class="cols"><div class="col"></div><div class="col"></div><div class="col"></div><div class="col"></div></div></details><div class="cols"><div class="col"><div class="metric"><div class="ml">Value per share</div><div class="mv">$37.34</div><div class="delta neg">-70% vs. price</div></div></div><div class="col"><div class="metric"><div class="ml">Share price</div><div class="mv">$123.57</div></div></div><div class="col"><div class="metric" title="Share of 1,000 simulations of the story&#x27;s uncertain inputs in which the value per share exceeds today&#x27;s price."><div class="ml">Outcomes worth more than the price</div><div class="mv">0%</div></div></div><div class="col"><div class="metric"><div class="ml">Cost of capital</div><div class="mv">8.57%</div><div class="delta pos">Risk premium 4.62%</div></div></div></div><span class="badge orange">Overvalued: pass</span><div class="md"><p><b>The story.</b> Revenue grows 5.0% a year for five years (its pace over the last five), slowing to 5.04% (the risk-free rate) by year 10. The operating margin goes from 4.2% to 4.2% (its five-year median; his &quot;Retail (General)&quot; industry averages 6.8%). Growth is not free: each $1 of new revenue needs $0.18 of new capital (sales-to-capital of 5.63, its own last three years).</p></div><div class="md"><p><b>The risk.</b> Cost of capital 8.57%: cost of equity 8.77% (Treasury 5.04% + beta 0.81 x implied risk premium 4.62% as of 2026-12-01), cost of debt 5.44% (a synthetic AAA rating from its interest coverage), 4% debt. It drifts to 8.63%, a mature company&#x27;s, by year 10.</p></div><div class="md"><p><b>The end game.</b> After year 10 the company earns its cost of capital on new investment, so growth adds no value from then on. The terminal value is 59% of the value of operations, which is why the story&#x27;s first ten years matter so much.</p></div><div class="md"><p><b>The value.</b> Operations $41.58 a share, minus debt, plus cash: $37.34 a share.</p></div><div class="md"><p><b>If the moat lasts.</b> The company earns 18% on its capital today. Letting it keep that return on new investment forever (the Buffett view of a durable moat) raises the value to $55.25 a share. Damodaran&#x27;s default assumes competition eventually brings returns down to the cost of capital; how long an edge lasts is the heart of the disagreement.</p></div><div class="md"><p><b>The decision.</b> In 1,000 simulations that vary growth, margins, reinvestment, and risk, values run from $16.50 (10th percentile) to $57.34 (90th), with a median of $35.93. At $123.57, 0% of the outcomes are worth more than the price: <b>overvalued: pass</b>.</p></div><div class="md"><p><b>Range of values from the simulation</b></p></div><div class="cap"><p>Each bar is the share of simulated values in that range. Blue ranges are above today&#x27;s price (the stock would be cheap), orange below it, gold holds the price.</p></div><iframe loading="lazy" allowtransparency="true" style="height:342px" srcdoc="&lt;!DOCTYPE html&gt;
+  quality tests but not the two price tests is "sound, too expensive"; one that passes only the price tests is
+  "cheap, but fails the safety tests"; the rest are a pass.</li>
+<li><strong>Where it differs from Buffett.</strong> Graham paid little for assets and diversified widely; Buffett, with Munger,
+  pays a fair price for a wonderful business and holds it. That is why most of Buffett's favorites fail Graham's
+  price tests: they earn high returns on little book value.</li>
+</ul>
+<p>The 10-K data covers about ten years, so the dividend test checks every year on file rather than Graham's 20.
+A rule-based reading for learning, not investment advice.</p></div></details></section><section class="pane"><h3>Damodaran&#x27;s view: what is the story worth?</h3><div class="cap"><p>A Damodaran-style intrinsic valuation, following the approach Aswath Damodaran (NYU Stern) teaches: tell a story about the business, turn it into revenue growth, margins, reinvestment, and risk, value the cash flows, and act on the gap between price and value. Inputs he publishes: his implied equity risk premium (4.62% on 2026-12-01) and his industry data (betas, margins, sales-to-capital), with the 10-year Treasury rate as the risk-free rate.</p></div><details><summary>Change the story</summary><div class="cols"><div class="col"></div><div class="col"></div><div class="col"></div><div class="col"></div></div></details><div class="cols"><div class="col"><div class="metric"><div class="ml">Value per share</div><div class="mv">$37.34</div><div class="delta neg">-70% vs. price</div></div></div><div class="col"><div class="metric"><div class="ml">Share price</div><div class="mv">$123.57</div></div></div><div class="col"><div class="metric" title="Share of 1,000 simulations of the story&#x27;s uncertain inputs in which the value per share exceeds today&#x27;s price."><div class="ml">Outcomes worth more than the price</div><div class="mv">0%</div></div></div><div class="col"><div class="metric"><div class="ml">Cost of capital</div><div class="mv">8.57%</div><div class="delta pos">Risk premium 4.62%</div></div></div></div><span class="badge orange">Overvalued: pass</span><div class="md"><p><strong>The story.</strong> Revenue grows 5.0% a year for five years (its pace over the last five), slowing to 5.04% (the risk-free rate) by year 10. The operating margin goes from 4.2% to 4.2% (its five-year median; his "Retail (General)" industry averages 6.8%). Growth is not free: each $1 of new revenue needs $0.18 of new capital (sales-to-capital of 5.63, its own last three years).</p></div><div class="md"><p><strong>The risk.</strong> Cost of capital 8.57%: cost of equity 8.77% (Treasury 5.04% + beta 0.81 x implied risk premium 4.62% as of 2026-12-01), cost of debt 5.44% (a synthetic AAA rating from its interest coverage), 4% debt. It drifts to 8.63%, a mature company's, by year 10.</p></div><div class="md"><p><strong>The end game.</strong> After year 10 the company earns its cost of capital on new investment, so growth adds no value from then on. The terminal value is 59% of the value of operations, which is why the story's first ten years matter so much.</p></div><div class="md"><p><strong>The value.</strong> Operations $41.58 a share, minus debt, plus cash: $37.34 a share.</p></div><div class="md"><p><strong>If the moat lasts.</strong> The company earns 18% on its capital today. Letting it keep that return on new investment forever (the Buffett view of a durable moat) raises the value to $55.25 a share. Damodaran's default assumes competition eventually brings returns down to the cost of capital; how long an edge lasts is the heart of the disagreement.</p></div><div class="md"><p><strong>The decision.</strong> In 1,000 simulations that vary growth, margins, reinvestment, and risk, values run from $16.50 (10th percentile) to $57.34 (90th), with a median of $35.93. At $123.57, 0% of the outcomes are worth more than the price: <strong>overvalued: pass</strong>.</p></div><div class="md"><p><strong>Range of values from the simulation</strong></p></div><div class="cap"><p>Each bar is the share of simulated values in that range. Blue ranges are above today's price (the stock would be cheap), orange below it, gold holds the price.</p></div><iframe loading="lazy" allowtransparency="true" style="height:342px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html style=&quot;color-scheme:dark&quot;&gt;&lt;head&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: dark; color: #F4F4F4;
@@ -8612,7 +8611,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
   setInterval(render, 500);
 });
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
-"></iframe><div class="md"><p><b>Year by year</b></p></div><div class="tbl"><table class="dataframe">
+"></iframe><div class="md"><p><strong>Year by year</strong></p></div><div class="tbl"><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
       <th>Year</th>
@@ -8738,7 +8737,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>11.72</td>
     </tr>
   </tbody>
-</table></div><div class="md"><p><b>From cash flows to the value of the shares</b> (billions of dollars, present value)</p></div><iframe loading="lazy" allowtransparency="true" style="height:218px" srcdoc="&lt;!DOCTYPE html&gt;
+</table></div><div class="md"><p><strong>From cash flows to the value of the shares</strong> (billions of dollars, present value)</p></div><iframe loading="lazy" allowtransparency="true" style="height:218px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html style=&quot;color-scheme:dark&quot;&gt;&lt;head&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: dark; color: #F4F4F4;
@@ -9212,28 +9211,27 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
   setInterval(render, 500);
 });
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
-"></iframe><details><summary>How Damodaran thinks about buying, and how it differs from Buffett</summary><div class="md"><p>
-- <b>Every valuation starts with a story.</b> The numbers (growth, margins, reinvestment, risk) have to fit a
-  coherent story about the business, and each should be checked against the company&#x27;s history and its industry.
-- <b>Growth is not free.</b> A company grows by reinvesting; the sales-to-capital ratio sets the price of growth,
-  and growth adds value only when the return on that capital beats the cost of capital.
-- <b>Risk is priced by the market.</b> Instead of a fixed discount rate, he uses the equity risk premium implied by
-  current stock prices (4.62% now), updated every month, with bottom-up industry betas.
-- <b>Nothing grows faster than the economy forever.</b> Growth falls to the risk-free rate, and excess returns fade:
-  his default assumes a company earns its cost of capital on new investment after year 10.
-- <b>Act on the gap between price and value.</b> There is no fixed margin of safety; uncertainty is shown as a range
+"></iframe><details><summary>How Damodaran thinks about buying, and how it differs from Buffett</summary><div class="md"><ul>
+<li><strong>Every valuation starts with a story.</strong> The numbers (growth, margins, reinvestment, risk) have to fit a
+  coherent story about the business, and each should be checked against the company's history and its industry.</li>
+<li><strong>Growth is not free.</strong> A company grows by reinvesting; the sales-to-capital ratio sets the price of growth,
+  and growth adds value only when the return on that capital beats the cost of capital.</li>
+<li><strong>Risk is priced by the market.</strong> Instead of a fixed discount rate, he uses the equity risk premium implied by
+  current stock prices (4.62% now), updated every month, with bottom-up industry betas.</li>
+<li><strong>Nothing grows faster than the economy forever.</strong> Growth falls to the risk-free rate, and excess returns fade:
+  his default assumes a company earns its cost of capital on new investment after year 10.</li>
+<li><strong>Act on the gap between price and value.</strong> There is no fixed margin of safety; uncertainty is shown as a range
   of values, and he buys when the price is well below value (here, below the 25th percentile of the simulations,
-  or below the median for a lean buy).
-- <b>Where it differs from this dashboard&#x27;s Buffett approach.</b> Buffett screens for business quality first and
+  or below the median for a lean buy).</li>
+<li><strong>Where it differs from this dashboard's Buffett approach.</strong> Buffett screens for business quality first and
   asks for a margin of safety that grows when the whole market is expensive (the Buffett Indicator). Damodaran
   values any business, good or bad; a mediocre company can be a buy if the price is low enough, and a great one
-  a pass if the price assumes too much. The market&#x27;s mood enters only through the implied risk premium.
-- <b>Be ready to be wrong.</b> He revisits a valuation when the story changes, not when the price moves.
-
-This is a simplified, rule-based version of his method for learning: it leaves out employee options, minority
-interests, cross-holdings, and a probability of failure, and the default story follows the company&#x27;s own record.
-It is not investment advice.
-</p></div></details></section><section class="pane"><h3>How expensive is the whole market?</h3><div class="cap"><p>The Buffett Indicator divides the market value of U.S. corporate equities by GDP. When it is high, bargains are rare, so the dashboard asks for a larger margin of safety.</p></div><div class="cols"><div class="col"><div class="metric" title="Official 2026Q3: 255%. Today&#x27;s figure carries the latest official quarter forward with the S&amp;P 500."><div class="ml">Buffett Indicator</div><div class="mv">246%</div><div class="delta pos">Significantly overvalued</div></div></div><div class="col"><div class="metric" title="Applied to every company&#x27;s intrinsic value to set its buy-below price."><div class="ml">Margin of safety required</div><div class="mv">35%</div></div></div><div class="col"><div class="metric" title="The return a buyer can lock in with no risk. Buffett compares a stock&#x27;s earnings yield with it."><div class="ml">10-year Treasury yield</div><div class="mv">5.04%</div></div></div></div><div class="tbl"><table class="dataframe">
+  a pass if the price assumes too much. The market's mood enters only through the implied risk premium.</li>
+<li><strong>Be ready to be wrong.</strong> He revisits a valuation when the story changes, not when the price moves.</li>
+</ul>
+<p>This is a simplified, rule-based version of his method for learning: it leaves out employee options, minority
+interests, cross-holdings, and a probability of failure, and the default story follows the company's own record.
+It is not investment advice.</p></div></details></section><section class="pane"><h3>How expensive is the whole market?</h3><div class="cap"><p>The Buffett Indicator divides the market value of U.S. corporate equities by GDP. When it is high, bargains are rare, so the dashboard asks for a larger margin of safety.</p></div><div class="cols"><div class="col"><div class="metric" title="Official 2026Q3: 255%. Today&#x27;s figure carries the latest official quarter forward with the S&amp;P 500."><div class="ml">Buffett Indicator</div><div class="mv">246%</div><div class="delta pos">Significantly overvalued</div></div></div><div class="col"><div class="metric" title="Applied to every company&#x27;s intrinsic value to set its buy-below price."><div class="ml">Margin of safety required</div><div class="mv">35%</div></div></div><div class="col"><div class="metric" title="The return a buyer can lock in with no risk. Buffett compares a stock&#x27;s earnings yield with it."><div class="ml">10-year Treasury yield</div><div class="mv">5.04%</div></div></div></div><div class="tbl"><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
       <th>Reading</th>
@@ -10781,7 +10779,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Held, unchanged</td>
     </tr>
   </tbody>
-</table></div></section><section class="pane"><h3>What Buffett&#x27;s company owns</h3><div class="cap"><p>From Berkshire Hathaway&#x27;s 13F filings with the SEC, 2013Q2 to 2026Q3 (holdings on September 30, 2026). A 13F lists U.S.-listed stocks at quarter end and is filed up to 45 days later, so it shows what Berkshire owned then, not today. It leaves out cash, Treasury bills, wholly owned businesses, and stocks listed abroad (such as its Japanese trading houses). Values are at quarter-end prices.</p></div><div class="cols"><div class="col"><div class="metric"><div class="ml">Portfolio value, 2026Q3</div><div class="mv">$304.2B</div></div></div><div class="col"><div class="metric"><div class="ml">Stocks held</div><div class="mv">30</div><div class="delta pos">Top 5 are 68% of the portfolio</div></div></div><div class="col"><div class="metric"><div class="ml">Stocks sold / bought in 2026Q3</div><div class="mv">6 / 5</div><div class="delta pos">1 new, 0 sold out</div></div></div><div class="col"><div class="metric"><div class="ml">Never trimmed (3+ years held)</div><div class="mv">8</div><div class="delta pos">American Express, Coca-Cola, Occidental Petroleum</div></div></div></div><div class="md"><p><b>Holdings at the end of 2026Q3</b></p></div><iframe loading="lazy" allowtransparency="true" style="height:558px" srcdoc="&lt;!DOCTYPE html&gt;
+</table></div></section><section class="pane"><h3>What Buffett&#x27;s company owns</h3><div class="cap"><p>From Berkshire Hathaway's 13F filings with the SEC, 2013Q2 to 2026Q3 (holdings on September 30, 2026). A 13F lists U.S.-listed stocks at quarter end and is filed up to 45 days later, so it shows what Berkshire owned then, not today. It leaves out cash, Treasury bills, wholly owned businesses, and stocks listed abroad (such as its Japanese trading houses). Values are at quarter-end prices.</p></div><div class="cols"><div class="col"><div class="metric"><div class="ml">Portfolio value, 2026Q3</div><div class="mv">$304.2B</div></div></div><div class="col"><div class="metric"><div class="ml">Stocks held</div><div class="mv">30</div><div class="delta pos">Top 5 are 68% of the portfolio</div></div></div><div class="col"><div class="metric"><div class="ml">Stocks sold / bought in 2026Q3</div><div class="mv">6 / 5</div><div class="delta pos">1 new, 0 sold out</div></div></div><div class="col"><div class="metric"><div class="ml">Never trimmed (3+ years held)</div><div class="mv">8</div><div class="delta pos">American Express, Coca-Cola, Occidental Petroleum</div></div></div></div><div class="md"><p><strong>Holdings at the end of 2026Q3</strong></p></div><iframe loading="lazy" allowtransparency="true" style="height:558px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html style=&quot;color-scheme:dark&quot;&gt;&lt;head&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: dark; color: #F4F4F4;
@@ -11632,7 +11630,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Search it above</td>
     </tr>
   </tbody>
-</table></div><div class="md"><p><b>Every stock held and sold (30 held now, 60 sold)</b></p></div><div class="cap"><p>One row for every stock Berkshire held in this period, however small. Blue cells are quarters it was held, with its percent of the portfolio inside; an orange &quot;Sold&quot; cell is the quarter it was sold completely; empty cells are quarters it was not held. Stocks held now come first, by size, then sold stocks, most recent sale first. Positions bought before the 13F data begins show the year Berkshire first bought them (Coca-Cola 1988, American Express 1991, Moody&#x27;s 2000). For example, Domino&#x27;s Pizza never reached 1% of the portfolio, so it appears here but not in the heat maps below.</p></div><iframe loading="lazy" allowtransparency="true" style="height:2094px" srcdoc="&lt;!DOCTYPE html&gt;
+</table></div><div class="md"><p><strong>Every stock held and sold (30 held now, 60 sold)</strong></p></div><div class="cap"><p>One row for every stock Berkshire held in this period, however small. Blue cells are quarters it was held, with its percent of the portfolio inside; an orange "Sold" cell is the quarter it was sold completely; empty cells are quarters it was not held. Stocks held now come first, by size, then sold stocks, most recent sale first. Positions bought before the 13F data begins show the year Berkshire first bought them (Coca-Cola 1988, American Express 1991, Moody's 2000). For example, Domino's Pizza never reached 1% of the portfolio, so it appears here but not in the heat maps below.</p></div><iframe loading="lazy" allowtransparency="true" style="height:2094px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html style=&quot;color-scheme:dark&quot;&gt;&lt;head&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: dark; color: #F4F4F4;
@@ -12106,7 +12104,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
   setInterval(render, 500);
 });
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
-"></iframe><div class="md"><p><b>Share of the portfolio, quarter by quarter</b></p></div><div class="cap"><p>Each cell is the stock&#x27;s percent of Berkshire&#x27;s 13F portfolio at quarter end. Darker blue is a bigger position; empty cells are quarters it was not held. Shares can stay the same while the percent moves with the stock price.</p></div><iframe loading="lazy" allowtransparency="true" style="height:972px" srcdoc="&lt;!DOCTYPE html&gt;
+"></iframe><div class="md"><p><strong>Share of the portfolio, quarter by quarter</strong></p></div><div class="cap"><p>Each cell is the stock's percent of Berkshire's 13F portfolio at quarter end. Darker blue is a bigger position; empty cells are quarters it was not held. Shares can stay the same while the percent moves with the stock price.</p></div><iframe loading="lazy" allowtransparency="true" style="height:972px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html style=&quot;color-scheme:dark&quot;&gt;&lt;head&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: dark; color: #F4F4F4;
@@ -12580,7 +12578,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
   setInterval(render, 500);
 });
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
-"></iframe><div class="md"><p><b>Buying and selling, quarter by quarter</b></p></div><div class="cap"><p>Change in the number of shares held from the quarter before, in percent (stock splits are not counted as purchases). Blue cells are purchases, orange cells are sales; &quot;New&quot; is a new position and &quot;Out&quot; a stock sold completely.</p></div><iframe loading="lazy" allowtransparency="true" style="height:972px" srcdoc="&lt;!DOCTYPE html&gt;
+"></iframe><div class="md"><p><strong>Buying and selling, quarter by quarter</strong></p></div><div class="cap"><p>Change in the number of shares held from the quarter before, in percent (stock splits are not counted as purchases). Blue cells are purchases, orange cells are sales; "New" is a new position and "Out" a stock sold completely.</p></div><iframe loading="lazy" allowtransparency="true" style="height:972px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html style=&quot;color-scheme:dark&quot;&gt;&lt;head&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: dark; color: #F4F4F4;
@@ -13054,7 +13052,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
   setInterval(render, 500);
 });
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
-"></iframe><div class="md"><p><b>Held steadily</b></p></div><div class="cap"><p>Current holdings by how long the share count has gone without a sale. Coca-Cola and American Express shares have not changed since before 2013Q2, the first 13F in this data.</p></div><div class="tbl"><table class="dataframe">
+"></iframe><div class="md"><p><strong>Held steadily</strong></p></div><div class="cap"><p>Current holdings by how long the share count has gone without a sale. Coca-Cola and American Express shares have not changed since before 2013Q2, the first 13F in this data.</p></div><div class="tbl"><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
       <th>Company</th>
@@ -13338,7 +13336,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>78%</td>
     </tr>
   </tbody>
-</table></div><div class="md"><p><b>Every trim and sale</b></p></div><div class="tbl"><table class="dataframe">
+</table></div><div class="md"><p><strong>Every trim and sale</strong></p></div><div class="tbl"><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
       <th>Quarter</th>
@@ -17213,16 +17211,12 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>0.01</td>
     </tr>
   </tbody>
-</table></div><div class="cap"><p>Approximate value sold uses the quarter-end price; the actual sale prices are not reported.</p></div></section><section class="pane"><div class="md"><p>
-### The four questions
-
-Buffett asks whether a business is <b>good</b> (a durable competitive advantage), <b>soundly financed</b>,
-<b>run for its owners</b>, and <b>sensibly priced</b>. The first three become yes-or-no tests on ten years of
-10-K figures; the fourth becomes an intrinsic value estimate with a margin of safety.
-
-### Tests for operating companies
-
-| Group | Test | Passes when |
+</table></div><div class="cap"><p>Approximate value sold uses the quarter-end price; the actual sale prices are not reported.</p></div></section><section class="pane"><div class="md"><h3>The four questions</h3>
+<p>Buffett asks whether a business is <strong>good</strong> (a durable competitive advantage), <strong>soundly financed</strong>,
+<strong>run for its owners</strong>, and <strong>sensibly priced</strong>. The first three become yes-or-no tests on ten years of
+10-K figures; the fourth becomes an intrinsic value estimate with a margin of safety.</p>
+<h3>Tests for operating companies</h3>
+<p>| Group | Test | Passes when |
 | --- | --- | --- |
 | Moat | Return on equity | 15% or more in 8 of 10 years |
 | Moat | Return on invested capital | 12% or more in 8 of 10 years (after-tax operating profit / debt plus equity minus cash) |
@@ -17236,58 +17230,49 @@ Buffett asks whether a business is <b>good</b> (a durable competitive advantage)
 | Financial strength | Current ratio | 1.0 or more |
 | Management | Share count | Flat or falling over 10 years (up to 2% allowed) |
 | Management | The $1 test | Market value rose at least $1 for each $1 of earnings kept over 5 years (1984 letter) |
-| Management | Return on retained earnings | EPS growth / retained EPS over 5 years at least 12% |
-
-<b>Banks and insurers</b> keep return on equity (10% or more), add return on assets
+| Management | Return on retained earnings | EPS growth / retained EPS over 5 years at least 12% |</p>
+<p><strong>Banks and insurers</strong> keep return on equity (10% or more), add return on assets
 for banks (1% or more) and book value per share growth (6% a
-year or more), and drop the margin, capital-spending, and debt tests.
-
-<b>Quality grade.</b> Strong: 75% or more of the applicable tests pass. Mixed:
-50% to 75%. Weak: below 50%.
-
-### Intrinsic value
-
-- <b>Owner earnings</b> (1986 letter): net income + depreciation and amortization - maintenance capital
+year or more), and drop the margin, capital-spending, and debt tests.</p>
+<p><strong>Quality grade.</strong> Strong: 75% or more of the applicable tests pass. Mixed:
+50% to 75%. Weak: below 50%.</p>
+<h3>Intrinsic value</h3>
+<ul>
+<li><strong>Owner earnings</strong> (1986 letter): net income + depreciation and amortization - maintenance capital
   spending. Maintenance spending is not reported; by default spending up to the depreciation charge
-  counts as maintenance and the rest as growth investment.
-- <b>Discounted value:</b> the 3-year average owner earnings per share grows at the historical rate
+  counts as maintenance and the rest as growth investment.</li>
+<li><strong>Discounted value:</strong> the 3-year average owner earnings per share grows at the historical rate
   (the lower of owner-earnings and EPS growth, between -5% and 12%)
   for five years, fades to 3% by year 10, then grows at 3%
   forever, all discounted at 10% a year. Bear and bull cases move the growth rate down
-  and up by half (at least two points).
-- <b>Banks and insurers:</b> justified price-to-book, (ROE - 3%) / (10% -
-  3%), times book value per share.
-- <b>Price ratios</b> (P/E, P/B, earnings yield, Graham number) use the trailing twelve months&#x27; earnings and the
+  and up by half (at least two points).</li>
+<li><strong>Banks and insurers:</strong> justified price-to-book, (ROE - 3%) / (10% -
+  3%), times book value per share.</li>
+<li><strong>Price ratios</strong> (P/E, P/B, earnings yield, Graham number) use the trailing twelve months' earnings and the
   latest balance sheet from the 10-Q reports filed since the 10-K, as quote services do; intrinsic value and the
-  tests use the 10-K figures.
-- <b>Cross-checks:</b> earnings yield against the 10-year Treasury, the Graham number
+  tests use the 10-K figures.</li>
+<li><strong>Cross-checks:</strong> earnings yield against the 10-year Treasury, the Graham number
   (square root of 22.5 x EPS x book value per share), price-to-book against the level
-  return on equity justifies, and the equity-bond method from *Buffettology* (book value grows at ROE x
-  share retained for 10 years, priced at the company&#x27;s median P/E capped at 25).
-
-### Margin of safety and the market
-
-The buy-below price is intrinsic value minus a margin of safety that depends on the Buffett Indicator:
-
-| Market reading | Buffett Indicator | Margin of safety |
+  return on equity justifies, and the equity-bond method from <em>Buffettology</em> (book value grows at ROE x
+  share retained for 10 years, priced at the company's median P/E capped at 25).</li>
+</ul>
+<h3>Margin of safety and the market</h3>
+<p>The buy-below price is intrinsic value minus a margin of safety that depends on the Buffett Indicator:</p>
+<p>| Market reading | Buffett Indicator | Margin of safety |
 | --- | --- | --- |
 | Significantly undervalued | up to 50% | 15% |
 | Modestly undervalued | up to 75% | 20% |
 | Fair value | up to 90% | 25% |
 | Modestly overvalued | up to 115% | 30% |
-| Significantly overvalued | above 115% | 35% |
-
-### The verdict
-
-| | Below buy-below price | Fair price | Expensive |
+| Significantly overvalued | above 115% | 35% |</p>
+<h3>The verdict</h3>
+<p>| | Below buy-below price | Fair price | Expensive |
 | --- | --- | --- | --- |
 | Strong | Wonderful company at a good price | Wonderful company at a fair price | Wonderful company, wait for a better price |
 | Mixed | Cheap, but is the moat real? | No clear edge | Pass: mixed quality, full price |
-| Weak | Value trap risk | Pass: fails most tests | Pass: fails most tests |
-
-### Benjamin Graham&#x27;s tests (Graham view tab)
-
-| Investor | Test | Passes when |
+| Weak | Value trap risk | Pass: fails most tests | Pass: fails most tests |</p>
+<h3>Benjamin Graham's tests (Graham view tab)</h3>
+<p>| Investor | Test | Passes when |
 | --- | --- | --- |
 | Defensive | Size | Annual sales of $1.0B or more |
 | Defensive | Financial condition | Current ratio 2 or more and long-term debt no more than working capital (not for banks and insurers) |
@@ -17300,25 +17285,19 @@ The buy-below price is intrinsic value minus a margin of safety that depends on 
 | Enterprising | Earnings stability | No loss in 5 years |
 | Enterprising | Dividend | Some current dividend |
 | Enterprising | Earnings growth | EPS above 5 years earlier |
-| Enterprising | Price | Under 120% of net tangible assets per share |
-
-<b>Value:</b> EPS x (8.5 + 2g) x 4.4 / Aaa bond yield, buy below it less a
-33% margin of safety. <b>Net-net:</b> price at most two-thirds of current assets minus all liabilities.
-
-### Berkshire Hathaway&#x27;s position
-
-The Verdict tab shows, for any company searched, what Berkshire&#x27;s latest 13F filing reports: the shares, value
+| Enterprising | Price | Under 120% of net tangible assets per share |</p>
+<p><strong>Value:</strong> EPS x (8.5 + 2g) x 4.4 / Aaa bond yield, buy below it less a
+33% margin of safety. <strong>Net-net:</strong> price at most two-thirds of current assets minus all liabilities.</p>
+<h3>Berkshire Hathaway's position</h3>
+<p>The Verdict tab shows, for any company searched, what Berkshire's latest 13F filing reports: the shares, value
 and percent of its portfolio if it holds the stock, whether it trimmed or added in the last
 4 quarters, or when it sold out. It updates when a new 13F is filed (mid-February,
-mid-May, mid-August, mid-November).
-
-### Limits
-
-Figures come from XBRL tags in 10-K filings; companies tag the same line differently, so a test may show
-&quot;not reported&quot;. One-time charges and buyback-driven negative equity can distort single years, which is
+mid-May, mid-August, mid-November).</p>
+<h3>Limits</h3>
+<p>Figures come from XBRL tags in 10-K filings; companies tag the same line differently, so a test may show
+"not reported". One-time charges and buyback-driven negative equity can distort single years, which is
 why most tests look at ten years. A verdict summarizes published rules of thumb; it is not advice to buy
-or sell, and the thresholds can be changed in `config.py`.
-</p></div></section><hr><div class="cap"><p>Sources: <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">SEC EDGAR XBRL APIs</a> (10-K financial statements), Public.com market data and Nasdaq quotes (prices and market value), and <a href="https://fred.stlouisfed.org/">FRED</a> (Fed Z.1 corporate equities, GDP, S&amp;P 500, 10-year Treasury). Charts use the IBM colorblind-safe palette.</p></div><div class="side"><p>Built 2026-12-30 from the dashboard's data: SEC EDGAR 10-K filings, daily prices and FRED. A rule-based reading of Buffett's published principles for learning, not investment advice.</p></div></main><script>
+or sell, and the thresholds can be changed in <code>config.py</code>.</p></div></section><hr><div class="cap"><p>Sources: <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">SEC EDGAR XBRL APIs</a> (10-K financial statements), Public.com market data and Nasdaq quotes (prices and market value), and <a href="https://fred.stlouisfed.org/">FRED</a> (Fed Z.1 corporate equities, GDP, S&amp;P 500, 10-year Treasury). Charts use the IBM colorblind-safe palette.</p></div><div class="side"><p>Built 2026-12-30 from the dashboard's data: SEC EDGAR 10-K filings, daily prices and FRED. A rule-based reading of Buffett's published principles for learning, not investment advice.</p></div></main><script>
 window.__UI_CFG__={title:"Buffett Check",groups:[
   {title:"Company",items:[["Verdict","shield"],["Moat","spark"],["Financial strength","bar"],["Management","users"]]},
   {title:"Valuation Models",items:[["Valuation","dollar"],["Graham view","book"],["Damodaran view","chart"]]},
