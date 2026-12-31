@@ -675,7 +675,7 @@ CSS = r"""
   }
 
   /* Grid & Columns */
-  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 10px 0 14px; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin: 10px 0 14px; }
   .cols.charts-row { grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; }
   @media (max-width: 600px) { .cols, .cols.charts-row { grid-template-columns: 1fr; } }
   .col { min-width: 0; }
