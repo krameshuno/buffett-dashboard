@@ -412,7 +412,7 @@
   }
 
   /* Grid & Columns */
-  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 10px 0 14px; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin: 10px 0 14px; }
   .cols.charts-row { grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; }
   @media (max-width: 600px) { .cols, .cols.charts-row { grid-template-columns: 1fr; } }
   .col { min-width: 0; }
@@ -605,7 +605,7 @@ const nx=new Date();nx.setSeconds(0,0);if(nx.getMinutes()>=50)nx.setHours(nx.get
 el.textContent=`Checked ${ny(run.updated_at)} · next ~${nx.toLocaleTimeString("en-US",{timeZone:"America/New_York",hour:"numeric",minute:"2-digit"})}`;el.className="live "+(ok?"on":"off");
 el.title=ok?"Checked within the last two hours":"No successful check in the last two hours";}
 catch(e){el.textContent="Prices and data: checked for new data every hour";el.className="live off";}
-setTimeout(live,5*60*1000);})();</script><div class="cap"><p>Does the company pass Warren Buffett&#x27;s tests for a wonderful business, what is it worth, and does today&#x27;s price leave a margin of safety? Figures come from each company&#x27;s 10-K filings with the SEC, daily prices, and the Federal Reserve. Blue marks a pass or a favorable reading, orange a fail. This is a rule-based reading of Buffett&#x27;s published principles for learning, not investment advice.</p></div><label class="pick">Watchlist <select onchange="location.href='../c/'+this.value+'.html'+location.hash"><option value="KO">KO · Coca-Cola</option><option value="AAPL">AAPL · Apple</option><option value="AXP">AXP · American Express</option><option value="MCO">MCO · Moody&#x27;s</option><option value="OXY">OXY · Occidental Petroleum</option><option value="CVX">CVX · Chevron</option><option value="KHC">KHC · Kraft Heinz</option><option value="PEP">PEP · PepsiCo</option><option value="PG">PG · Procter &amp; Gamble</option><option value="CL" selected>CL · Colgate-Palmolive</option><option value="HSY">HSY · Hershey</option><option value="JNJ">JNJ · Johnson &amp; Johnson</option><option value="COST">COST · Costco</option><option value="WMT">WMT · Walmart</option><option value="HD">HD · Home Depot</option><option value="LOW">LOW · Lowe&#x27;s</option><option value="MCD">MCD · McDonald&#x27;s</option><option value="NKE">NKE · Nike</option><option value="V">V · Visa</option><option value="MA">MA · Mastercard</option><option value="MSFT">MSFT · Microsoft</option><option value="GOOGL">GOOGL · Alphabet</option><option value="AMZN">AMZN · Amazon</option><option value="META">META · Meta Platforms</option><option value="NVDA">NVDA · NVIDIA</option><option value="ORCL">ORCL · Oracle</option><option value="ADBE">ADBE · Adobe</option><option value="TXN">TXN · Texas Instruments</option><option value="UNP">UNP · Union Pacific</option><option value="INTC">INTC · Intel</option><option value="F">F · Ford Motor</option><option value="JPM">JPM · JPMorgan Chase</option><option value="BAC">BAC · Bank of America</option><option value="CB">CB · Chubb</option></select></label> <span class="pick srch">or search any company <input id="q" placeholder="Ticker or company name, e.g. UPS" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="qlist" aria-expanded="false"><span id="qlist" role="listbox"></span></span><div class="cap">The 34 watchlist companies open instantly here. Any other company (about 10,000 file with the SEC) is analyzed on this page from its SEC filings, with the same tests (about 10 to 30 seconds).</div><script>(()=>{
+setTimeout(live,5*60*1000);})();</script><div class="cap"><p>Does the company pass Warren Buffett's tests for a wonderful business, what is it worth, and does today's price leave a margin of safety? Figures come from each company's 10-K filings with the SEC, daily prices, and the Federal Reserve. Blue marks a pass or a favorable reading, orange a fail. This is a rule-based reading of Buffett's published principles for learning, not investment advice.</p></div><label class="pick">Watchlist <select onchange="location.href='../c/'+this.value+'.html'+location.hash"><option value="KO">KO · Coca-Cola</option><option value="AAPL">AAPL · Apple</option><option value="AXP">AXP · American Express</option><option value="MCO">MCO · Moody&#x27;s</option><option value="OXY">OXY · Occidental Petroleum</option><option value="CVX">CVX · Chevron</option><option value="KHC">KHC · Kraft Heinz</option><option value="PEP">PEP · PepsiCo</option><option value="PG">PG · Procter &amp; Gamble</option><option value="CL" selected>CL · Colgate-Palmolive</option><option value="HSY">HSY · Hershey</option><option value="JNJ">JNJ · Johnson &amp; Johnson</option><option value="COST">COST · Costco</option><option value="WMT">WMT · Walmart</option><option value="HD">HD · Home Depot</option><option value="LOW">LOW · Lowe&#x27;s</option><option value="MCD">MCD · McDonald&#x27;s</option><option value="NKE">NKE · Nike</option><option value="V">V · Visa</option><option value="MA">MA · Mastercard</option><option value="MSFT">MSFT · Microsoft</option><option value="GOOGL">GOOGL · Alphabet</option><option value="AMZN">AMZN · Amazon</option><option value="META">META · Meta Platforms</option><option value="NVDA">NVDA · NVIDIA</option><option value="ORCL">ORCL · Oracle</option><option value="ADBE">ADBE · Adobe</option><option value="TXN">TXN · Texas Instruments</option><option value="UNP">UNP · Union Pacific</option><option value="INTC">INTC · Intel</option><option value="F">F · Ford Motor</option><option value="JPM">JPM · JPMorgan Chase</option><option value="BAC">BAC · Bank of America</option><option value="CB">CB · Chubb</option></select></label> <span class="pick srch">or search any company <input id="q" placeholder="Ticker or company name, e.g. UPS" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="qlist" aria-expanded="false"><span id="qlist" role="listbox"></span></span><div class="cap">The 34 watchlist companies open instantly here. Any other company (about 10,000 file with the SEC) is analyzed on this page from its SEC filings, with the same tests (about 10 to 30 seconds).</div><script>(()=>{
 const W = new Set(["KO", "AAPL", "AXP", "MCO", "OXY", "CVX", "KHC", "PEP", "PG", "CL", "HSY", "JNJ", "COST", "WMT", "HD", "LOW", "MCD", "NKE", "V", "MA", "MSFT", "GOOGL", "AMZN", "META", "NVDA", "ORCL", "ADBE", "TXN", "UNP", "INTC", "F", "JPM", "BAC", "CB"]), P = "../", q = document.getElementById("q"), box = document.getElementById("qlist");
 let all = null, hits = [], pick = 0;
 const load = () => all || (all = fetch(P + "tickers.json").then(r => r.json()).then(a =>
@@ -651,7 +651,7 @@ q.addEventListener("keydown", async e => {
 });
 box.addEventListener("mousedown", e => { const d = e.target.closest("div[data-i]"); if (d) { e.preventDefault(); go(hits[+d.dataset.i]); } });
 q.addEventListener("blur", () => setTimeout(() => box.classList.remove("on"), 150));
-})()</script><div class="cap"><p>Type a ticker or company name: 34 watchlist companies first, then 10,281 more that file with the SEC. Add a company to the daily watchlist (and its email alerts) in `config.py`.</p></div><nav class="tabs"><button class="tb on" data-i="0">Verdict</button><button class="tb" data-i="1">Moat</button><button class="tb" data-i="2">Financial strength</button><button class="tb" data-i="3">Management</button><button class="tb" data-i="4">Valuation</button><button class="tb" data-i="5">Graham view</button><button class="tb" data-i="6">Damodaran view</button><button class="tb" data-i="7">Market</button><button class="tb" data-i="8">Watchlist</button><button class="tb" data-i="9">Berkshire portfolio</button><button class="tb" data-i="10">How we decide</button></nav><section class="pane on"><h3>Colgate-Palmolive (CL)</h3><div class="cap"><p>Perfumes, Cosmetics &amp; Other Toilet Preparations · latest annual report: fiscal 2025 · price as of 2026-12-30 close</p></div><span class="badge orange">Pass: mixed quality, full price</span><div class="md"><p>Colgate-Palmolive passes 8 of 13 Buffett tests (mixed business). At $94.20 it trades 50% above our base-case intrinsic value of $46.87. With the market significantly overvalued, we ask for a 35% margin of safety, so the buy-below price is $30.46.</p></div><div class="card"><div class="md"><p><b>Berkshire Hathaway&#x27;s position</b></p></div><span class="badge gray">Not held by Berkshire</span><div class="md"><p>Berkshire Hathaway has not reported this stock in any 13F since 2013Q2 (Berkshire&#x27;s 13F for 2026Q3, filed with the SEC on Nov 16, 2026).</p></div></div><div class="md"><p><b>Today&#x27;s price vs. the 10-K&#x27;s fiscal year-end price</b></p></div><div class="tbl"><table class="dataframe">
+})()</script><div class="cap"><p>Type a ticker or company name: 34 watchlist companies first, then 10,281 more that file with the SEC. Add a company to the daily watchlist (and its email alerts) in <code>config.py</code>.</p></div><nav class="tabs"><button class="tb on" data-i="0">Verdict</button><button class="tb" data-i="1">Moat</button><button class="tb" data-i="2">Financial strength</button><button class="tb" data-i="3">Management</button><button class="tb" data-i="4">Valuation</button><button class="tb" data-i="5">Graham view</button><button class="tb" data-i="6">Damodaran view</button><button class="tb" data-i="7">Market</button><button class="tb" data-i="8">Watchlist</button><button class="tb" data-i="9">Berkshire portfolio</button><button class="tb" data-i="10">How we decide</button></nav><section class="pane on"><h3>Colgate-Palmolive (CL)</h3><div class="cap"><p>Perfumes, Cosmetics &amp; Other Toilet Preparations · latest annual report: fiscal 2025 · price as of 2026-12-31 11:51 AM ET</p></div><span class="badge orange">Pass: mixed quality, full price</span><div class="md"><p>Colgate-Palmolive passes 8 of 13 Buffett tests (mixed business). At $93.98 it trades 50% above our base-case intrinsic value of $46.87. With the market significantly overvalued, we ask for a 35% margin of safety, so the buy-below price is $30.46.</p></div><div class="card"><div class="md"><p><strong>Berkshire Hathaway's position</strong></p></div><span class="badge gray">Not held by Berkshire</span><div class="md"><p>Berkshire Hathaway has not reported this stock in any 13F since 2013Q2 (Berkshire's 13F for 2026Q3, filed with the SEC on Nov 16, 2026).</p></div></div><div class="md"><p><strong>Today's price vs. the 10-K's fiscal year-end price</strong></p></div><div class="tbl"><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
       <th>Measure</th>
@@ -662,12 +662,12 @@ q.addEventListener("blur", () => setTimeout(() => box.classList.remove("on"), 15
   <tbody>
     <tr>
       <td>Share price</td>
-      <td>$94.20</td>
+      <td>$93.98</td>
       <td>$79.73</td>
     </tr>
     <tr>
       <td>Price as of</td>
-      <td>2026-12-30 close</td>
+      <td>2026-12-31 11:51 AM ET</td>
       <td>2025-12-31 (fiscal year-end)</td>
     </tr>
     <tr>
@@ -687,12 +687,12 @@ q.addEventListener("blur", () => setTimeout(() => box.classList.remove("on"), 15
     </tr>
     <tr>
       <td>Price / earnings</td>
-      <td>36.7</td>
+      <td>36.6</td>
       <td>30.3</td>
     </tr>
     <tr>
       <td>Price / book</td>
-      <td>261.6</td>
+      <td>261.0</td>
       <td>1197.6</td>
     </tr>
     <tr>
@@ -706,7 +706,7 @@ q.addEventListener("blur", () => setTimeout(() => box.classList.remove("on"), 15
       <td>Pass: mixed quality, full price</td>
     </tr>
   </tbody>
-</table></div><div class="cap"><p>Intrinsic value and the buy-below price come from the 10-K in both columns, so they match. Today&#x27;s price ratios use the latest figures (trailing 12 months to 2026-09-30 earnings, balance sheet of 2026-09-30 book value); the year-end column uses the 10-K&#x27;s. A negative &quot;intrinsic value vs. price&quot; means the price is above value.</p></div><div class="cols"><div class="col"><div class="metric" title="Price as of 2026-12-30 close (Eastern). During trading hours this is the last trade, delayed about 15 minutes; otherwise the closing price."><div class="ml">Share price</div><div class="mv">$94.20</div></div></div><div class="col"><div class="metric" title="Method: Owner earnings (discounted). See the Valuation tab."><div class="ml">Intrinsic value (base case)</div><div class="mv">$46.87</div><div class="delta neg">-50% vs. price</div></div></div><div class="col"><div class="metric" title="Intrinsic value minus the margin of safety. The margin grows when the whole market is expensive (see the Market tab)."><div class="ml">Buy-below price</div><div class="mv">$30.46</div><div class="delta pos">35% margin of safety</div></div></div></div><div class="cols"><div class="col"><div class="metric"><div class="ml">Buffett tests passed</div><div class="mv">8 of 13</div><div class="delta pos">Mixed business</div></div></div><div class="col"><div class="metric" title="Price over earnings per share for the trailing 12 months to 2026-09-30 ($2.57)."><div class="ml">Price / earnings</div><div class="mv">36.7</div><div class="delta pos">10-year median 28.0</div></div></div><div class="col"><div class="metric" title="Book value from the balance sheet of 2026-09-30. Justified: the price-to-book a company&#x27;s 5-year average return on equity supports, (ROE - 3%) / (10% - 3%)."><div class="ml">Price / book</div><div class="mv">261.6</div><div class="delta pos">Justified by ROE: 97.7</div></div></div></div><h3>Price against value</h3><div class="cap"><p>Weekly closing price over 10 years, with today&#x27;s base-case intrinsic value and buy-below price.</p></div><iframe loading="lazy" allowtransparency="true" style="height:368px" srcdoc="&lt;!DOCTYPE html&gt;
+</table></div><div class="cap"><p>Intrinsic value and the buy-below price come from the 10-K in both columns, so they match. Today's price ratios use the latest figures (trailing 12 months to 2026-09-30 earnings, balance sheet of 2026-09-30 book value); the year-end column uses the 10-K's. A negative "intrinsic value vs. price" means the price is above value.</p></div><div class="cols"><div class="col"><div class="metric" title="Price as of 2026-12-31 11:51 AM ET (Eastern). During trading hours this is the last trade, delayed about 15 minutes; otherwise the closing price."><div class="ml">Share price</div><div class="mv">$93.98</div></div></div><div class="col"><div class="metric" title="Method: Owner earnings (discounted). See the Valuation tab."><div class="ml">Intrinsic value (base case)</div><div class="mv">$46.87</div><div class="delta neg">-50% vs. price</div></div></div><div class="col"><div class="metric" title="Intrinsic value minus the margin of safety. The margin grows when the whole market is expensive (see the Market tab)."><div class="ml">Buy-below price</div><div class="mv">$30.46</div><div class="delta pos">35% margin of safety</div></div></div></div><div class="cols"><div class="col"><div class="metric"><div class="ml">Buffett tests passed</div><div class="mv">8 of 13</div><div class="delta pos">Mixed business</div></div></div><div class="col"><div class="metric" title="Price over earnings per share for the trailing 12 months to 2026-09-30 ($2.57)."><div class="ml">Price / earnings</div><div class="mv">36.6</div><div class="delta pos">10-year median 28.0</div></div></div><div class="col"><div class="metric" title="Book value from the balance sheet of 2026-09-30. Justified: the price-to-book a company&#x27;s 5-year average return on equity supports, (ROE - 3%) / (10% - 3%)."><div class="ml">Price / book</div><div class="mv">261.0</div><div class="delta pos">Justified by ROE: 97.7</div></div></div></div><h3>Price against value</h3><div class="cap"><p>Weekly closing price over 10 years, with today's base-case intrinsic value and buy-below price.</p></div><iframe loading="lazy" allowtransparency="true" style="height:368px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html style=&quot;color-scheme:dark&quot;&gt;&lt;head&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: dark; color: #F4F4F4;
@@ -1180,20 +1180,20 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
   setInterval(render, 500);
 });
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
-"></iframe><div class="cols"><div class="col"><div class="card"><div class="md"><p><b>Moat</b></p></div><span class="badge gray">5 of 6 tests passed</span><div class="md"><p>✓ Return on equity: <b>7 of 7 years (latest 1603%)</b>  
-✓ Return on invested capital: <b>10 of 10 years (latest 38%)</b>  
-✓ Gross margin: <b>60%</b>  
-✓ Net profit margin: <b>14%</b>  
-✓ Capital spending / net income: <b>25%</b>  
-✗ Earnings consistency: <b>Up over 10 years; fell in 4</b></p></div></div><div class="card"><div class="md"><p><b>Management</b></p></div><span class="badge orange">1 of 3 tests passed</span><div class="md"><p>✓ Share count: <b>-11% over 10 years</b>  
-✗ The $1 test (5 years): <b>$-3.47 of market value per $1 retained</b>  
-✗ Return on retained earnings: <b>-17%</b></p></div></div></div><div class="col"><div class="card"><div class="md"><p><b>Financial strength</b></p></div><span class="badge gray">2 of 4 tests passed</span><div class="md"><p>✓ Years of earnings to repay debt: <b>3.7 years</b>  
-✗ Debt / equity: <b>145.17</b>  
-✓ Interest coverage: <b>12.4x</b>  
-✗ Current ratio: <b>0.83</b></p></div></div><div class="card"><div class="md"><p><b>Valuation</b></p></div><span class="badge orange">Expensive</span><div class="md"><p>Base-case intrinsic value <b>$46.87</b> (bear $41.91, bull $52.38)  
-Earnings yield <b>2.7%</b> vs. 10-year Treasury <b>5.07%</b> (below the bond by 2.3 pts)  
-Expected return from the equity-bond method: <b>-35.8% a year</b>  
-Graham number (Graham&#x27;s maximum fair price): <b>$4.56</b></p></div></div></div></div><div class="card"><div class="md"><p><b>Three schools of value</b></p></div><div class="cols"><div class="col"><div class="cap"><p>Buffett (quality first, margin of safety)</p></div><span class="badge orange">Pass: mixed quality, full price</span><div class="md"><p>Intrinsic value <b>$46.87</b>, buy below <b>$30.46</b></p></div></div><div class="col"><div class="cap"><p>Graham (safety tests, a cheap price)</p></div><span class="badge orange">Pass: fails Graham&#x27;s tests and his price limits</span><div class="md"><p>Passes <b>4 of 7</b> defensive tests; value <b>$30.27</b>, buy below <b>$20.28</b></p></div></div><div class="col"><div class="cap"><p>Damodaran (story, cash flows, price vs. value)</p></div><span class="badge orange">Overvalued: pass</span><div class="md"><p>Value <b>$45.53</b> (range $31.55 to $61.62)</p></div></div></div><div class="md"><p>Both approaches say the price is too high today, for different reasons: Buffett&#x27;s asks for a margin of safety below intrinsic value; Damodaran&#x27;s finds the market already paying for more than the next decade&#x27;s cash flows deliver. See the Graham view and Damodaran view tabs for their reasoning.</p></div></div></section><section class="pane"><h3>Does it have a durable competitive advantage?</h3><div class="cap"><p>Buffett looks for businesses that earn high returns year after year without needing much new capital. Each cell is one fiscal year: blue clears the test&#x27;s bar, orange falls short.</p></div><iframe loading="lazy" allowtransparency="true" style="height:284px" srcdoc="&lt;!DOCTYPE html&gt;
+"></iframe><div class="cols"><div class="col"><div class="card"><div class="md"><p><strong>Moat</strong></p></div><span class="badge gray">5 of 6 tests passed</span><div class="md"><p>✓ Return on equity: <strong>7 of 7 years (latest 1603%)</strong><br />
+✓ Return on invested capital: <strong>10 of 10 years (latest 38%)</strong><br />
+✓ Gross margin: <strong>60%</strong><br />
+✓ Net profit margin: <strong>14%</strong><br />
+✓ Capital spending / net income: <strong>25%</strong><br />
+✗ Earnings consistency: <strong>Up over 10 years; fell in 4</strong></p></div></div><div class="card"><div class="md"><p><strong>Management</strong></p></div><span class="badge orange">1 of 3 tests passed</span><div class="md"><p>✓ Share count: <strong>-11% over 10 years</strong><br />
+✗ The $1 test (5 years): <strong>$-3.47 of market value per $1 retained</strong><br />
+✗ Return on retained earnings: <strong>-17%</strong></p></div></div></div><div class="col"><div class="card"><div class="md"><p><strong>Financial strength</strong></p></div><span class="badge gray">2 of 4 tests passed</span><div class="md"><p>✓ Years of earnings to repay debt: <strong>3.7 years</strong><br />
+✗ Debt / equity: <strong>145.17</strong><br />
+✓ Interest coverage: <strong>12.4x</strong><br />
+✗ Current ratio: <strong>0.83</strong></p></div></div><div class="card"><div class="md"><p><strong>Valuation</strong></p></div><span class="badge orange">Expensive</span><div class="md"><p>Base-case intrinsic value <strong>$46.87</strong> (bear $41.91, bull $52.38)<br />
+Earnings yield <strong>2.7%</strong> vs. 10-year Treasury <strong>5.07%</strong> (below the bond by 2.3 pts)<br />
+Expected return from the equity-bond method: <strong>-35.7% a year</strong><br />
+Graham number (Graham's maximum fair price): <strong>$4.56</strong></p></div></div></div></div><div class="card"><div class="md"><p><strong>Three schools of value</strong></p></div><div class="cols"><div class="col"><div class="cap"><p>Buffett (quality first, margin of safety)</p></div><span class="badge orange">Pass: mixed quality, full price</span><div class="md"><p>Intrinsic value <strong>$46.87</strong>, buy below <strong>$30.46</strong></p></div></div><div class="col"><div class="cap"><p>Graham (safety tests, a cheap price)</p></div><span class="badge orange">Pass: fails Graham&#x27;s tests and his price limits</span><div class="md"><p>Passes <strong>4 of 7</strong> defensive tests; value <strong>$30.22</strong>, buy below <strong>$20.25</strong></p></div></div><div class="col"><div class="cap"><p>Damodaran (story, cash flows, price vs. value)</p></div><span class="badge orange">Overvalued: pass</span><div class="md"><p>Value <strong>$45.53</strong> (range $31.55 to $61.62)</p></div></div></div><div class="md"><p>Both approaches say the price is too high today, for different reasons: Buffett's asks for a margin of safety below intrinsic value; Damodaran's finds the market already paying for more than the next decade's cash flows deliver. See the Graham view and Damodaran view tabs for their reasoning.</p></div></div></section><section class="pane"><h3>Does it have a durable competitive advantage?</h3><div class="cap"><p>Buffett looks for businesses that earn high returns year after year without needing much new capital. Each cell is one fiscal year: blue clears the test's bar, orange falls short.</p></div><iframe loading="lazy" allowtransparency="true" style="height:284px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html style=&quot;color-scheme:dark&quot;&gt;&lt;head&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: dark; color: #F4F4F4;
@@ -1667,7 +1667,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
   setInterval(render, 500);
 });
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
-"></iframe><div class="cols"><div class="col"><div class="md"><p><b>Returns on capital</b></p></div><iframe loading="lazy" allowtransparency="true" style="height:308px" srcdoc="&lt;!DOCTYPE html&gt;
+"></iframe><div class="cols"><div class="col"><div class="md"><p><strong>Returns on capital</strong></p></div><iframe loading="lazy" allowtransparency="true" style="height:308px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html style=&quot;color-scheme:dark&quot;&gt;&lt;head&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: dark; color: #F4F4F4;
@@ -2141,7 +2141,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
   setInterval(render, 500);
 });
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
-"></iframe></div><div class="col"><div class="md"><p><b>Earnings per share</b></p></div><iframe loading="lazy" allowtransparency="true" style="height:308px" srcdoc="&lt;!DOCTYPE html&gt;
+"></iframe></div><div class="col"><div class="md"><p><strong>Earnings per share</strong></p></div><iframe loading="lazy" allowtransparency="true" style="height:308px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html style=&quot;color-scheme:dark&quot;&gt;&lt;head&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: dark; color: #F4F4F4;
@@ -2615,7 +2615,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
   setInterval(render, 500);
 });
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
-"></iframe></div></div><div class="md"><p><b>Margins</b></p></div><iframe loading="lazy" allowtransparency="true" style="height:308px" srcdoc="&lt;!DOCTYPE html&gt;
+"></iframe></div></div><div class="md"><p><strong>Margins</strong></p></div><iframe loading="lazy" allowtransparency="true" style="height:308px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html style=&quot;color-scheme:dark&quot;&gt;&lt;head&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: dark; color: #F4F4F4;
@@ -3617,7 +3617,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
   setInterval(render, 500);
 });
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
-"></iframe><div class="md"><p><b>Debt and earnings</b></p></div><iframe loading="lazy" allowtransparency="true" style="height:308px" srcdoc="&lt;!DOCTYPE html&gt;
+"></iframe><div class="md"><p><strong>Debt and earnings</strong></p></div><iframe loading="lazy" allowtransparency="true" style="height:308px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html style=&quot;color-scheme:dark&quot;&gt;&lt;head&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: dark; color: #F4F4F4;
@@ -4131,7 +4131,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td></td>
     </tr>
   </tbody>
-</table></div></section><section class="pane"><h3>Is management treating owners well?</h3><div class="cap"><p>Good managers shrink the share count when the stock is cheap, pay out what they cannot reinvest well, and turn every dollar they keep into at least a dollar of market value.</p></div><div class="cols"><div class="col"><div class="md"><p><b>Diluted shares outstanding</b></p></div><iframe loading="lazy" allowtransparency="true" style="height:308px" srcdoc="&lt;!DOCTYPE html&gt;
+</table></div></section><section class="pane"><h3>Is management treating owners well?</h3><div class="cap"><p>Good managers shrink the share count when the stock is cheap, pay out what they cannot reinvest well, and turn every dollar they keep into at least a dollar of market value.</p></div><div class="cols"><div class="col"><div class="md"><p><strong>Diluted shares outstanding</strong></p></div><iframe loading="lazy" allowtransparency="true" style="height:308px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html style=&quot;color-scheme:dark&quot;&gt;&lt;head&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: dark; color: #F4F4F4;
@@ -4605,7 +4605,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
   setInterval(render, 500);
 });
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
-"></iframe></div><div class="col"><div class="md"><p><b>Cash returned to owners</b></p></div><iframe loading="lazy" allowtransparency="true" style="height:308px" srcdoc="&lt;!DOCTYPE html&gt;
+"></iframe></div><div class="col"><div class="md"><p><strong>Cash returned to owners</strong></p></div><iframe loading="lazy" allowtransparency="true" style="height:308px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html style=&quot;color-scheme:dark&quot;&gt;&lt;head&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: dark; color: #F4F4F4;
@@ -5079,7 +5079,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
   setInterval(render, 500);
 });
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
-"></iframe></div></div><div class="md"><p><b>Dividends</b></p></div><div class="cols"><div class="col"><div class="metric"><div class="ml">Annual dividend / share</div><div class="mv">$2.11</div></div></div><div class="col"><div class="metric"><div class="ml">Dividend yield</div><div class="mv">2.24%</div></div></div><div class="col"><div class="metric"><div class="ml">Last dividend date</div><div class="mv">2026-10-20</div></div></div><div class="col"><div class="metric"><div class="ml">Next dividend date</div><div class="mv">Not available</div></div></div></div><div class="cap"><p>Annual dividend and ex-dividend history from Yahoo Finance; yield calculated from the latest share price. Future declared dates appear when published by Nasdaq.</p></div><iframe loading="lazy" allowtransparency="true" style="height:268px" srcdoc="&lt;!DOCTYPE html&gt;
+"></iframe></div></div><div class="md"><p><strong>Dividends</strong></p></div><div class="cols"><div class="col"><div class="metric"><div class="ml">Annual dividend / share</div><div class="mv">$2.11</div></div></div><div class="col"><div class="metric"><div class="ml">Dividend yield</div><div class="mv">2.25%</div></div></div><div class="col"><div class="metric"><div class="ml">Last dividend date</div><div class="mv">2026-10-20</div></div></div><div class="col"><div class="metric"><div class="ml">Next dividend date</div><div class="mv">Not available</div></div></div></div><div class="cap"><p>Annual dividend and ex-dividend history from Yahoo Finance; yield calculated from the latest share price. Future declared dates appear when published by Nasdaq.</p></div><iframe loading="lazy" allowtransparency="true" style="height:268px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html style=&quot;color-scheme:dark&quot;&gt;&lt;head&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: dark; color: #F4F4F4;
@@ -5656,7 +5656,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Growth in earnings per share per dollar of earnings kept.</td>
     </tr>
   </tbody>
-</table></div></section><section class="pane"><h3>What is it worth?</h3><div class="cap"><p>Intrinsic value is the present value of future owner earnings per share: net income plus depreciation, minus the capital spending needed to maintain the business. Change the assumptions below to see how much the answer depends on them.</p></div><div class="cols"><div class="col"></div><div class="col"></div><div class="col"></div><div class="col"></div></div><div class="cols"><div class="col"><div class="metric"><div class="ml">Share price</div><div class="mv">$94.20</div></div></div><div class="col"><div class="metric"><div class="ml">Intrinsic value (base)</div><div class="mv">$46.92</div><div class="delta neg">-50% vs. price</div></div></div><div class="col"><div class="metric"><div class="ml">Buy-below price</div><div class="mv">$30.50</div><div class="delta pos">35% margin of safety</div></div></div><div class="col"><div class="metric"><div class="ml">Reading</div><div class="mv">Expensive</div></div></div></div><div class="md"><p><b>Value per share by method</b></p></div><iframe loading="lazy" allowtransparency="true" style="height:288px" srcdoc="&lt;!DOCTYPE html&gt;
+</table></div></section><section class="pane"><h3>What is it worth?</h3><div class="cap"><p>Intrinsic value is the present value of future owner earnings per share: net income plus depreciation, minus the capital spending needed to maintain the business. Change the assumptions below to see how much the answer depends on them.</p></div><div class="cols"><div class="col"></div><div class="col"></div><div class="col"></div><div class="col"></div></div><div class="cols"><div class="col"><div class="metric"><div class="ml">Share price</div><div class="mv">$93.98</div></div></div><div class="col"><div class="metric"><div class="ml">Intrinsic value (base)</div><div class="mv">$46.92</div><div class="delta neg">-50% vs. price</div></div></div><div class="col"><div class="metric"><div class="ml">Buy-below price</div><div class="mv">$30.50</div><div class="delta pos">35% margin of safety</div></div></div><div class="col"><div class="metric"><div class="ml">Reading</div><div class="mv">Expensive</div></div></div></div><div class="md"><p><strong>Value per share by method</strong></p></div><iframe loading="lazy" allowtransparency="true" style="height:288px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html style=&quot;color-scheme:dark&quot;&gt;&lt;head&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: dark; color: #F4F4F4;
@@ -5675,7 +5675,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
 &lt;script&gt;&lt;/script&gt;
 &lt;script&gt;
 const THEME = {&quot;bg&quot;: &quot;#111726&quot;, &quot;text&quot;: &quot;#F4F4F4&quot;, &quot;muted&quot;: &quot;#A8A8A8&quot;, &quot;grid&quot;: &quot;#333333&quot;, &quot;axis&quot;: &quot;#6F6F6F&quot;, &quot;neutral&quot;: &quot;#3D3D3D&quot;, &quot;positive&quot;: &quot;#648FFF&quot;, &quot;negative&quot;: &quot;#FE6100&quot;};
-const SPEC = {&quot;labels&quot;: [&quot;Bear case&quot;, &quot;Base case&quot;, &quot;Bull case&quot;, &quot;Buy-below price&quot;, &quot;Graham number&quot;, &quot;Justified price-to-book value&quot;, &quot;Share price today&quot;], &quot;values&quot;: [41.958, 46.9175, 52.4343, 30.4963, 4.5632, 6.5075, 94.2], &quot;xLabel&quot;: &quot;Dollars per share&quot;, &quot;fmt&quot;: &quot;,.2f&quot;, &quot;suffix&quot;: &quot;&quot;, &quot;signed&quot;: false, &quot;prefix&quot;: &quot;$&quot;, &quot;highlight&quot;: [&quot;Share price today&quot;], &quot;colors&quot;: null, &quot;height&quot;: 280};
+const SPEC = {&quot;labels&quot;: [&quot;Bear case&quot;, &quot;Base case&quot;, &quot;Bull case&quot;, &quot;Buy-below price&quot;, &quot;Graham number&quot;, &quot;Justified price-to-book value&quot;, &quot;Share price today&quot;], &quot;values&quot;: [41.958, 46.9175, 52.4343, 30.4963, 4.5632, 6.5075, 93.98], &quot;xLabel&quot;: &quot;Dollars per share&quot;, &quot;fmt&quot;: &quot;,.2f&quot;, &quot;suffix&quot;: &quot;&quot;, &quot;signed&quot;: false, &quot;prefix&quot;: &quot;$&quot;, &quot;highlight&quot;: [&quot;Share price today&quot;], &quot;colors&quot;: null, &quot;height&quot;: 280};
 const KIND = &quot;hbar&quot;;
 
 function loadD3(urls, done) {
@@ -6172,18 +6172,18 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
     </tr>
     <tr>
       <td>Equity-bond method: expected return a year</td>
-      <td>-35.8%</td>
+      <td>-35.7%</td>
     </tr>
     <tr>
       <td>Price / earnings (10-year median)</td>
-      <td>36.7 (28.0)</td>
+      <td>36.6 (28.0)</td>
     </tr>
     <tr>
       <td>Price / book (justified by ROE)</td>
-      <td>261.6 (97.7)</td>
+      <td>261.0 (97.7)</td>
     </tr>
   </tbody>
-</table></div><div class="cols"><div class="col"><div class="md"><p><b>Price / earnings at each fiscal year end</b></p></div><iframe loading="lazy" allowtransparency="true" style="height:288px" srcdoc="&lt;!DOCTYPE html&gt;
+</table></div><div class="cols"><div class="col"><div class="md"><p><strong>Price / earnings at each fiscal year end</strong></p></div><iframe loading="lazy" allowtransparency="true" style="height:288px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html style=&quot;color-scheme:dark&quot;&gt;&lt;head&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: dark; color: #F4F4F4;
@@ -6657,7 +6657,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
   setInterval(render, 500);
 });
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
-"></iframe></div><div class="col"><div class="md"><p><b>Price / book at each fiscal year end</b></p></div><iframe loading="lazy" allowtransparency="true" style="height:288px" srcdoc="&lt;!DOCTYPE html&gt;
+"></iframe></div><div class="col"><div class="md"><p><strong>Price / book at each fiscal year end</strong></p></div><iframe loading="lazy" allowtransparency="true" style="height:288px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html style=&quot;color-scheme:dark&quot;&gt;&lt;head&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: dark; color: #F4F4F4;
@@ -7131,7 +7131,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
   setInterval(render, 500);
 });
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
-"></iframe></div></div><div class="md"><p><b>Owner earnings and reported earnings per share</b></p></div><iframe loading="lazy" allowtransparency="true" style="height:288px" srcdoc="&lt;!DOCTYPE html&gt;
+"></iframe></div></div><div class="md"><p><strong>Owner earnings and reported earnings per share</strong></p></div><iframe loading="lazy" allowtransparency="true" style="height:288px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html style=&quot;color-scheme:dark&quot;&gt;&lt;head&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: dark; color: #F4F4F4;
@@ -7605,7 +7605,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
   setInterval(render, 500);
 });
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
-"></iframe></section><section class="pane"><h3>Benjamin Graham&#x27;s view of Colgate-Palmolive (CL): is it safe, and is it cheap?</h3><div class="cap"><p>Benjamin Graham, Buffett&#x27;s teacher, judged a stock by tests anyone can check and bought only at a price well below value. From *The Intelligent Investor* (1973): seven tests for the defensive investor, five looser ones for the enterprising investor, and his value formula, revised in 1974.</p></div><div class="cap"><p>Colgate-Palmolive (CL) at $94.20, price as of 2026-12-30 close; latest annual report fiscal 2025.</p></div><div class="cols"><div class="col"><div class="metric" title="EPS x (8.5 + 2 x growth) x 4.4 / today&#x27;s Aaa bond yield."><div class="ml">Graham&#x27;s value</div><div class="mv">$30.27</div><div class="delta neg">-68% vs. price</div></div></div><div class="col"><div class="metric"><div class="ml">Buy below</div><div class="mv">$20.28</div><div class="delta off">33% margin of safety</div></div></div><div class="col"><div class="metric" title="The most a defensive investor should pay: square root of 22.5 x EPS x book value per share."><div class="ml">Graham number</div><div class="mv">$4.56</div></div></div><div class="col"><div class="metric"><div class="ml">Defensive tests</div><div class="mv">4 of 7</div><div class="delta off">Enterprising 2 of 5</div></div></div></div><span class="badge orange">Pass: fails Graham&#x27;s tests and his price limits</span><div class="md"><p>Passes 4 of 7 of Graham&#x27;s defensive tests and 2 of 5 of his enterprising tests. His formula puts the value at $30.27, 68% below the $94.20 price; with his one-third margin of safety he would buy below $20.28.</p></div><div class="cols"><div class="col"><div class="md"><p><b>Defensive investor (chapter 14)</b></p></div><div class="tbl"><table class="dataframe">
+"></iframe></section><section class="pane"><h3>Benjamin Graham&#x27;s view of Colgate-Palmolive (CL): is it safe, and is it cheap?</h3><div class="cap"><p>Benjamin Graham, Buffett's teacher, judged a stock by tests anyone can check and bought only at a price well below value. From <em>The Intelligent Investor</em> (1973): seven tests for the defensive investor, five looser ones for the enterprising investor, and his value formula, revised in 1974.</p></div><div class="cap"><p>Colgate-Palmolive (CL) at $93.98, price as of 2026-12-31 11:51 AM ET; latest annual report fiscal 2025.</p></div><div class="cols"><div class="col"><div class="metric" title="EPS x (8.5 + 2 x growth) x 4.4 / today&#x27;s Aaa bond yield."><div class="ml">Graham&#x27;s value</div><div class="mv">$30.22</div><div class="delta neg">-68% vs. price</div></div></div><div class="col"><div class="metric"><div class="ml">Buy below</div><div class="mv">$20.25</div><div class="delta off">33% margin of safety</div></div></div><div class="col"><div class="metric" title="The most a defensive investor should pay: square root of 22.5 x EPS x book value per share."><div class="ml">Graham number</div><div class="mv">$4.56</div></div></div><div class="col"><div class="metric"><div class="ml">Defensive tests</div><div class="mv">4 of 7</div><div class="delta off">Enterprising 2 of 5</div></div></div></div><span class="badge orange">Pass: fails Graham&#x27;s tests and his price limits</span><div class="md"><p>Passes 4 of 7 of Graham's defensive tests and 2 of 5 of his enterprising tests. His formula puts the value at $30.22, 68% below the $93.98 price; with his one-third margin of safety he would buy below $20.25.</p></div><div class="cols"><div class="col"><div class="md"><p><strong>Defensive investor (chapter 14)</strong></p></div><div class="tbl"><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
       <th>Test</th>
@@ -7654,19 +7654,19 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
     <tr>
       <td>6. Moderate price to earnings</td>
       <td>Price at most 15 x average earnings of the past 3 years</td>
-      <td>31.7 x $2.97</td>
+      <td>31.6 x $2.97</td>
       <td>✗ Fail</td>
       <td></td>
     </tr>
     <tr>
       <td>7. Moderate price to assets</td>
       <td>Price to book at most 1.5, or P/E x P/B at most 22.5</td>
-      <td>P/B 261.59; P/E x P/B 8297.0</td>
+      <td>P/B 260.98; P/E x P/B 8258.3</td>
       <td>✗ Fail</td>
       <td></td>
     </tr>
   </tbody>
-</table></div></div><div class="col"><div class="md"><p><b>Enterprising investor (chapter 15)</b></p></div><div class="tbl"><table class="dataframe">
+</table></div></div><div class="col"><div class="md"><p><strong>Enterprising investor (chapter 15)</strong></p></div><div class="tbl"><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
       <th>Test</th>
@@ -7713,7 +7713,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Goodwill and other intangible assets exceed shareholders' equity.</td>
     </tr>
   </tbody>
-</table></div></div></div><div class="md"><p><b>Graham&#x27;s measures of value per share</b></p></div><iframe loading="lazy" allowtransparency="true" style="height:218px" srcdoc="&lt;!DOCTYPE html&gt;
+</table></div></div></div><div class="md"><p><strong>Graham's measures of value per share</strong></p></div><iframe loading="lazy" allowtransparency="true" style="height:218px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html style=&quot;color-scheme:dark&quot;&gt;&lt;head&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: dark; color: #F4F4F4;
@@ -7732,7 +7732,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
 &lt;script&gt;&lt;/script&gt;
 &lt;script&gt;
 const THEME = {&quot;bg&quot;: &quot;#111726&quot;, &quot;text&quot;: &quot;#F4F4F4&quot;, &quot;muted&quot;: &quot;#A8A8A8&quot;, &quot;grid&quot;: &quot;#333333&quot;, &quot;axis&quot;: &quot;#6F6F6F&quot;, &quot;neutral&quot;: &quot;#3D3D3D&quot;, &quot;positive&quot;: &quot;#648FFF&quot;, &quot;negative&quot;: &quot;#FE6100&quot;};
-const SPEC = {&quot;labels&quot;: [&quot;Graham&#x27;s formula value&quot;, &quot;Buy below (formula)&quot;, &quot;Graham number&quot;, &quot;Net current asset value&quot;, &quot;Share price today&quot;], &quot;values&quot;: [30.2685, 20.2799, 4.5632, -13.2137, 94.2], &quot;xLabel&quot;: &quot;Dollars per share&quot;, &quot;fmt&quot;: &quot;,.2f&quot;, &quot;suffix&quot;: &quot;&quot;, &quot;signed&quot;: true, &quot;prefix&quot;: &quot;$&quot;, &quot;highlight&quot;: [&quot;Share price today&quot;], &quot;colors&quot;: null, &quot;height&quot;: 210};
+const SPEC = {&quot;labels&quot;: [&quot;Graham&#x27;s formula value&quot;, &quot;Buy below (formula)&quot;, &quot;Graham number&quot;, &quot;Net current asset value&quot;, &quot;Share price today&quot;], &quot;values&quot;: [30.2193, 20.247, 4.5632, -13.2137, 93.98], &quot;xLabel&quot;: &quot;Dollars per share&quot;, &quot;fmt&quot;: &quot;,.2f&quot;, &quot;suffix&quot;: &quot;&quot;, &quot;signed&quot;: true, &quot;prefix&quot;: &quot;$&quot;, &quot;highlight&quot;: [&quot;Share price today&quot;], &quot;colors&quot;: null, &quot;height&quot;: 210};
 const KIND = &quot;hbar&quot;;
 
 function loadD3(urls, done) {
@@ -8187,28 +8187,27 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
   setInterval(render, 500);
 });
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
-"></iframe><div class="cap"><p>Inputs: EPS $2.57 (trailing 12 months to 2026-09-30); growth 4.0% a year (3-year average EPS growth over the record, held between 0% and 15%); bond yield 6.15% (Moody&#x27;s Aaa corporate bond yield). Net current asset value is current assets minus all liabilities, per share: a stock below two-thirds of it is a Graham &quot;net-net&quot;.</p></div><details><summary>How Graham decides, and how it differs from Buffett</summary><div class="md"><p>
-- <b>Defensive investor:</b> buy only companies that pass all seven tests: size (sales of
+"></iframe><div class="cap"><p>Inputs: EPS $2.57 (trailing 12 months to 2026-09-30); growth 4.0% a year (3-year average EPS growth over the record, held between 0% and 15%); bond yield 6.16% (Moody's Aaa corporate bond yield). Net current asset value is current assets minus all liabilities, per share: a stock below two-thirds of it is a Graham "net-net".</p></div><details><summary>How Graham decides, and how it differs from Buffett</summary><div class="md"><ul>
+<li><strong>Defensive investor:</strong> buy only companies that pass all seven tests: size (sales of
   $1.0B or more), a current ratio of 2 with long-term
   debt no more than working capital, ten years of profits, a long dividend record, EPS up a third over ten years,
   a price no more than 15 times three-year average earnings, and a price no more than
-  1.5 times book value (or P/E x P/B no more than 22.5).
-- <b>Enterprising investor:</b> looser tests (current ratio 1.5, debt at most 110% of
+  1.5 times book value (or P/E x P/B no more than 22.5).</li>
+<li><strong>Enterprising investor:</strong> looser tests (current ratio 1.5, debt at most 110% of
   working capital, no loss in five years, some dividend, higher earnings than five years ago) and a price under
-  120% of net tangible assets. Deepest bargains, &quot;net-nets&quot;, sell below two-thirds of current assets minus all liabilities.
-- <b>Value formula (1974):</b> EPS x (8.5 + 2g) x 4.4 / Y, where 8.5 is the P/E of a company with no growth, g the
-  expected growth rate, 4.4% the Aaa bond yield of 1962 and Y today&#x27;s. Buy with a margin of safety of about a third.
-- <b>Recommendation here:</b> all defensive tests passed is a buy for the defensive investor; otherwise a net-net or a
+  120% of net tangible assets. Deepest bargains, "net-nets", sell below two-thirds of current assets minus all liabilities.</li>
+<li><strong>Value formula (1974):</strong> EPS x (8.5 + 2g) x 4.4 / Y, where 8.5 is the P/E of a company with no growth, g the
+  expected growth rate, 4.4% the Aaa bond yield of 1962 and Y today's. Buy with a margin of safety of about a third.</li>
+<li><strong>Recommendation here:</strong> all defensive tests passed is a buy for the defensive investor; otherwise a net-net or a
   company passing every enterprising test is a bargain for the enterprising investor; a company that passes the
-  quality tests but not the two price tests is &quot;sound, too expensive&quot;; one that passes only the price tests is
-  &quot;cheap, but fails the safety tests&quot;; the rest are a pass.
-- <b>Where it differs from Buffett.</b> Graham paid little for assets and diversified widely; Buffett, with Munger,
-  pays a fair price for a wonderful business and holds it. That is why most of Buffett&#x27;s favorites fail Graham&#x27;s
-  price tests: they earn high returns on little book value.
-
-The 10-K data covers about ten years, so the dividend test checks every year on file rather than Graham&#x27;s 20.
-A rule-based reading for learning, not investment advice.
-</p></div></details></section><section class="pane"><h3>Damodaran&#x27;s view: what is the story worth?</h3><div class="cap"><p>A Damodaran-style intrinsic valuation, following the approach Aswath Damodaran (NYU Stern) teaches: tell a story about the business, turn it into revenue growth, margins, reinvestment, and risk, value the cash flows, and act on the gap between price and value. Inputs he publishes: his implied equity risk premium (4.62% on 2026-12-01) and his industry data (betas, margins, sales-to-capital), with the 10-year Treasury rate as the risk-free rate.</p></div><details><summary>Change the story</summary><div class="cols"><div class="col"></div><div class="col"></div><div class="col"></div><div class="col"></div></div></details><div class="cols"><div class="col"><div class="metric"><div class="ml">Value per share</div><div class="mv">$45.58</div><div class="delta neg">-52% vs. price</div></div></div><div class="col"><div class="metric"><div class="ml">Share price</div><div class="mv">$94.20</div></div></div><div class="col"><div class="metric" title="Share of 1,000 simulations of the story&#x27;s uncertain inputs in which the value per share exceeds today&#x27;s price."><div class="ml">Outcomes worth more than the price</div><div class="mv">0%</div></div></div><div class="col"><div class="metric"><div class="ml">Cost of capital</div><div class="mv">9.11%</div><div class="delta pos">Risk premium 4.62%</div></div></div></div><span class="badge orange">Overvalued: pass</span><div class="md"><p><b>The story.</b> Revenue grows 4.4% a year for five years (its pace over the last five), slowing to 5.07% (the risk-free rate) by year 10. The operating margin goes from 16.2% to 19.1% (its five-year median; his &quot;Drugs (Pharmaceutical)&quot; industry averages 29.5%). Growth is not free: each $1 of new revenue needs $0.32 of new capital (sales-to-capital of 3.09, its own last three years).</p></div><div class="md"><p><b>The risk.</b> Cost of capital 9.11%: cost of equity 9.62% (Treasury 5.07% + beta 0.99 x implied risk premium 4.62% as of 2026-12-01), cost of debt 5.47% (a synthetic AAA rating from its interest coverage), 9% debt. It drifts to 8.66%, a mature company&#x27;s, by year 10.</p></div><div class="md"><p><b>The end game.</b> After year 10 the company earns its cost of capital on new investment, so growth adds no value from then on. The terminal value is 54% of the value of operations, which is why the story&#x27;s first ten years matter so much.</p></div><div class="md"><p><b>The value.</b> Operations $53.66 a share, minus debt, plus cash: $45.58 a share.</p></div><div class="md"><p><b>If the moat lasts.</b> The company earns 38% on its capital today. Letting it keep that return on new investment forever (the Buffett view of a durable moat) raises the value to $77.26 a share. Damodaran&#x27;s default assumes competition eventually brings returns down to the cost of capital; how long an edge lasts is the heart of the disagreement.</p></div><div class="md"><p><b>The decision.</b> In 1,000 simulations that vary growth, margins, reinvestment, and risk, values run from $30.31 (10th percentile) to $61.61 (90th), with a median of $44.66. At $94.20, 0% of the outcomes are worth more than the price: <b>overvalued: pass</b>.</p></div><div class="md"><p><b>Range of values from the simulation</b></p></div><div class="cap"><p>Each bar is the share of simulated values in that range. Blue ranges are above today&#x27;s price (the stock would be cheap), orange below it, gold holds the price.</p></div><iframe loading="lazy" allowtransparency="true" style="height:342px" srcdoc="&lt;!DOCTYPE html&gt;
+  quality tests but not the two price tests is "sound, too expensive"; one that passes only the price tests is
+  "cheap, but fails the safety tests"; the rest are a pass.</li>
+<li><strong>Where it differs from Buffett.</strong> Graham paid little for assets and diversified widely; Buffett, with Munger,
+  pays a fair price for a wonderful business and holds it. That is why most of Buffett's favorites fail Graham's
+  price tests: they earn high returns on little book value.</li>
+</ul>
+<p>The 10-K data covers about ten years, so the dividend test checks every year on file rather than Graham's 20.
+A rule-based reading for learning, not investment advice.</p></div></details></section><section class="pane"><h3>Damodaran&#x27;s view: what is the story worth?</h3><div class="cap"><p>A Damodaran-style intrinsic valuation, following the approach Aswath Damodaran (NYU Stern) teaches: tell a story about the business, turn it into revenue growth, margins, reinvestment, and risk, value the cash flows, and act on the gap between price and value. Inputs he publishes: his implied equity risk premium (4.62% on 2026-12-01) and his industry data (betas, margins, sales-to-capital), with the 10-year Treasury rate as the risk-free rate.</p></div><details><summary>Change the story</summary><div class="cols"><div class="col"></div><div class="col"></div><div class="col"></div><div class="col"></div></div></details><div class="cols"><div class="col"><div class="metric"><div class="ml">Value per share</div><div class="mv">$45.58</div><div class="delta neg">-51% vs. price</div></div></div><div class="col"><div class="metric"><div class="ml">Share price</div><div class="mv">$93.98</div></div></div><div class="col"><div class="metric" title="Share of 1,000 simulations of the story&#x27;s uncertain inputs in which the value per share exceeds today&#x27;s price."><div class="ml">Outcomes worth more than the price</div><div class="mv">0%</div></div></div><div class="col"><div class="metric"><div class="ml">Cost of capital</div><div class="mv">9.11%</div><div class="delta pos">Risk premium 4.62%</div></div></div></div><span class="badge orange">Overvalued: pass</span><div class="md"><p><strong>The story.</strong> Revenue grows 4.4% a year for five years (its pace over the last five), slowing to 5.07% (the risk-free rate) by year 10. The operating margin goes from 16.2% to 19.1% (its five-year median; his "Drugs (Pharmaceutical)" industry averages 29.5%). Growth is not free: each $1 of new revenue needs $0.32 of new capital (sales-to-capital of 3.09, its own last three years).</p></div><div class="md"><p><strong>The risk.</strong> Cost of capital 9.11%: cost of equity 9.62% (Treasury 5.07% + beta 0.99 x implied risk premium 4.62% as of 2026-12-01), cost of debt 5.47% (a synthetic AAA rating from its interest coverage), 9% debt. It drifts to 8.66%, a mature company's, by year 10.</p></div><div class="md"><p><strong>The end game.</strong> After year 10 the company earns its cost of capital on new investment, so growth adds no value from then on. The terminal value is 54% of the value of operations, which is why the story's first ten years matter so much.</p></div><div class="md"><p><strong>The value.</strong> Operations $53.66 a share, minus debt, plus cash: $45.58 a share.</p></div><div class="md"><p><strong>If the moat lasts.</strong> The company earns 38% on its capital today. Letting it keep that return on new investment forever (the Buffett view of a durable moat) raises the value to $77.26 a share. Damodaran's default assumes competition eventually brings returns down to the cost of capital; how long an edge lasts is the heart of the disagreement.</p></div><div class="md"><p><strong>The decision.</strong> In 1,000 simulations that vary growth, margins, reinvestment, and risk, values run from $30.31 (10th percentile) to $61.61 (90th), with a median of $44.66. At $93.98, 0% of the outcomes are worth more than the price: <strong>overvalued: pass</strong>.</p></div><div class="md"><p><strong>Range of values from the simulation</strong></p></div><div class="cap"><p>Each bar is the share of simulated values in that range. Blue ranges are above today's price (the stock would be cheap), orange below it, gold holds the price.</p></div><iframe loading="lazy" allowtransparency="true" style="height:342px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html style=&quot;color-scheme:dark&quot;&gt;&lt;head&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: dark; color: #F4F4F4;
@@ -8682,7 +8681,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
   setInterval(render, 500);
 });
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
-"></iframe><div class="md"><p><b>Year by year</b></p></div><div class="tbl"><table class="dataframe">
+"></iframe><div class="md"><p><strong>Year by year</strong></p></div><div class="tbl"><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
       <th>Year</th>
@@ -8808,7 +8807,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>1.73</td>
     </tr>
   </tbody>
-</table></div><div class="md"><p><b>From cash flows to the value of the shares</b> (billions of dollars, present value)</p></div><iframe loading="lazy" allowtransparency="true" style="height:218px" srcdoc="&lt;!DOCTYPE html&gt;
+</table></div><div class="md"><p><strong>From cash flows to the value of the shares</strong> (billions of dollars, present value)</p></div><iframe loading="lazy" allowtransparency="true" style="height:218px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html style=&quot;color-scheme:dark&quot;&gt;&lt;head&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: dark; color: #F4F4F4;
@@ -9282,28 +9281,27 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
   setInterval(render, 500);
 });
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
-"></iframe><details><summary>How Damodaran thinks about buying, and how it differs from Buffett</summary><div class="md"><p>
-- <b>Every valuation starts with a story.</b> The numbers (growth, margins, reinvestment, risk) have to fit a
-  coherent story about the business, and each should be checked against the company&#x27;s history and its industry.
-- <b>Growth is not free.</b> A company grows by reinvesting; the sales-to-capital ratio sets the price of growth,
-  and growth adds value only when the return on that capital beats the cost of capital.
-- <b>Risk is priced by the market.</b> Instead of a fixed discount rate, he uses the equity risk premium implied by
-  current stock prices (4.62% now), updated every month, with bottom-up industry betas.
-- <b>Nothing grows faster than the economy forever.</b> Growth falls to the risk-free rate, and excess returns fade:
-  his default assumes a company earns its cost of capital on new investment after year 10.
-- <b>Act on the gap between price and value.</b> There is no fixed margin of safety; uncertainty is shown as a range
+"></iframe><details><summary>How Damodaran thinks about buying, and how it differs from Buffett</summary><div class="md"><ul>
+<li><strong>Every valuation starts with a story.</strong> The numbers (growth, margins, reinvestment, risk) have to fit a
+  coherent story about the business, and each should be checked against the company's history and its industry.</li>
+<li><strong>Growth is not free.</strong> A company grows by reinvesting; the sales-to-capital ratio sets the price of growth,
+  and growth adds value only when the return on that capital beats the cost of capital.</li>
+<li><strong>Risk is priced by the market.</strong> Instead of a fixed discount rate, he uses the equity risk premium implied by
+  current stock prices (4.62% now), updated every month, with bottom-up industry betas.</li>
+<li><strong>Nothing grows faster than the economy forever.</strong> Growth falls to the risk-free rate, and excess returns fade:
+  his default assumes a company earns its cost of capital on new investment after year 10.</li>
+<li><strong>Act on the gap between price and value.</strong> There is no fixed margin of safety; uncertainty is shown as a range
   of values, and he buys when the price is well below value (here, below the 25th percentile of the simulations,
-  or below the median for a lean buy).
-- <b>Where it differs from this dashboard&#x27;s Buffett approach.</b> Buffett screens for business quality first and
+  or below the median for a lean buy).</li>
+<li><strong>Where it differs from this dashboard's Buffett approach.</strong> Buffett screens for business quality first and
   asks for a margin of safety that grows when the whole market is expensive (the Buffett Indicator). Damodaran
   values any business, good or bad; a mediocre company can be a buy if the price is low enough, and a great one
-  a pass if the price assumes too much. The market&#x27;s mood enters only through the implied risk premium.
-- <b>Be ready to be wrong.</b> He revisits a valuation when the story changes, not when the price moves.
-
-This is a simplified, rule-based version of his method for learning: it leaves out employee options, minority
-interests, cross-holdings, and a probability of failure, and the default story follows the company&#x27;s own record.
-It is not investment advice.
-</p></div></details></section><section class="pane"><h3>How expensive is the whole market?</h3><div class="cap"><p>The Buffett Indicator divides the market value of U.S. corporate equities by GDP. When it is high, bargains are rare, so the dashboard asks for a larger margin of safety.</p></div><div class="cols"><div class="col"><div class="metric" title="Official 2026Q3: 255%. Today&#x27;s figure carries the latest official quarter forward with the S&amp;P 500."><div class="ml">Buffett Indicator</div><div class="mv">244%</div><div class="delta pos">Significantly overvalued</div></div></div><div class="col"><div class="metric" title="Applied to every company&#x27;s intrinsic value to set its buy-below price."><div class="ml">Margin of safety required</div><div class="mv">35%</div></div></div><div class="col"><div class="metric" title="The return a buyer can lock in with no risk. Buffett compares a stock&#x27;s earnings yield with it."><div class="ml">10-year Treasury yield</div><div class="mv">5.07%</div></div></div></div><div class="tbl"><table class="dataframe">
+  a pass if the price assumes too much. The market's mood enters only through the implied risk premium.</li>
+<li><strong>Be ready to be wrong.</strong> He revisits a valuation when the story changes, not when the price moves.</li>
+</ul>
+<p>This is a simplified, rule-based version of his method for learning: it leaves out employee options, minority
+interests, cross-holdings, and a probability of failure, and the default story follows the company's own record.
+It is not investment advice.</p></div></details></section><section class="pane"><h3>How expensive is the whole market?</h3><div class="cap"><p>The Buffett Indicator divides the market value of U.S. corporate equities by GDP. When it is high, bargains are rare, so the dashboard asks for a larger margin of safety.</p></div><div class="cols"><div class="col"><div class="metric" title="Official 2026Q3: 255%. Today&#x27;s figure carries the latest official quarter forward with the S&amp;P 500."><div class="ml">Buffett Indicator</div><div class="mv">244%</div><div class="delta pos">Significantly overvalued</div></div></div><div class="col"><div class="metric" title="Applied to every company&#x27;s intrinsic value to set its buy-below price."><div class="ml">Margin of safety required</div><div class="mv">35%</div></div></div><div class="col"><div class="metric" title="The return a buyer can lock in with no risk. Buffett compares a stock&#x27;s earnings yield with it."><div class="ml">10-year Treasury yield</div><div class="mv">5.07%</div></div></div></div><div class="tbl"><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
       <th>Reading</th>
@@ -9831,7 +9829,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
 &lt;script&gt;&lt;/script&gt;
 &lt;script&gt;
 const THEME = {&quot;bg&quot;: &quot;#111726&quot;, &quot;text&quot;: &quot;#F4F4F4&quot;, &quot;muted&quot;: &quot;#A8A8A8&quot;, &quot;grid&quot;: &quot;#333333&quot;, &quot;axis&quot;: &quot;#6F6F6F&quot;, &quot;neutral&quot;: &quot;#3D3D3D&quot;, &quot;positive&quot;: &quot;#648FFF&quot;, &quot;negative&quot;: &quot;#FE6100&quot;};
-const SPEC = {&quot;rows&quot;: [&quot;JPM \u00b7 JPMorgan Chase&quot;, &quot;MSFT \u00b7 Microsoft&quot;, &quot;GOOGL \u00b7 Alphabet&quot;, &quot;NVDA \u00b7 NVIDIA&quot;, &quot;MA \u00b7 Mastercard&quot;, &quot;AXP \u00b7 American Express&quot;, &quot;JNJ \u00b7 Johnson &amp; Johnson&quot;, &quot;META \u00b7 Meta Platforms&quot;, &quot;KO \u00b7 Coca-Cola&quot;, &quot;MCO \u00b7 Moody&#x27;s&quot;, &quot;AAPL \u00b7 Apple&quot;, &quot;V \u00b7 Visa&quot;, &quot;COST \u00b7 Costco&quot;, &quot;ADBE \u00b7 Adobe&quot;, &quot;PG \u00b7 Procter &amp; Gamble&quot;, &quot;AMZN \u00b7 Amazon&quot;, &quot;TXN \u00b7 Texas Instruments&quot;, &quot;NKE \u00b7 Nike&quot;, &quot;HSY \u00b7 Hershey&quot;, &quot;CB \u00b7 Chubb&quot;, &quot;CVX \u00b7 Chevron&quot;, &quot;HD \u00b7 Home Depot&quot;, &quot;CL \u00b7 Colgate-Palmolive&quot;, &quot;ORCL \u00b7 Oracle&quot;, &quot;MCD \u00b7 McDonald&#x27;s&quot;, &quot;PEP \u00b7 PepsiCo&quot;, &quot;WMT \u00b7 Walmart&quot;, &quot;LOW \u00b7 Lowe&#x27;s&quot;, &quot;INTC \u00b7 Intel&quot;, &quot;BAC \u00b7 Bank of America&quot;, &quot;UNP \u00b7 Union Pacific&quot;, &quot;KHC \u00b7 Kraft Heinz&quot;, &quot;F \u00b7 Ford Motor&quot;, &quot;OXY \u00b7 Occidental Petroleum&quot;], &quot;cols&quot;: [&quot;ROE&quot;, &quot;ROIC&quot;, &quot;Gross&quot;, &quot;Net&quot;, &quot;Capex&quot;, &quot;EPS&quot;, &quot;Debt&quot;, &quot;D/E&quot;, &quot;Interest&quot;, &quot;Current&quot;, &quot;Shares&quot;, &quot;$1 test&quot;, &quot;Retained&quot;, &quot;ROA&quot;, &quot;Book&quot;], &quot;colsAreDates&quot;: false, &quot;values&quot;: [[1.0, null, null, null, null, 1.0, null, null, null, null, 1.0, 1.0, 1.0, 1.0, 1.0], [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, null, null], [1.0, 1.0, 1.0, 1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, null, null], [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, 1.0, 1.0, null, null], [1.0, 1.0, null, 1.0, 1.0, 1.0, 1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, null, null], [1.0, null, null, null, null, -1.0, null, null, null, null, 1.0, 1.0, 1.0, 1.0, 1.0], [1.0, 1.0, 1.0, 1.0, 1.0, -1.0, 1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, null, null], [1.0, 1.0, 1.0, 1.0, -1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, null, null], [1.0, 1.0, 1.0, 1.0, 1.0, -1.0, 1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, null, null], [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, 1.0, 1.0, 1.0, 1.0, -1.0, null, null], [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, 1.0, 1.0, 1.0, 1.0, -1.0, null, null], [1.0, 1.0, null, 1.0, 1.0, 1.0, 1.0, -1.0, 1.0, -1.0, null, 1.0, 1.0, null, null], [1.0, 1.0, -1.0, -1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, null, null], [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, -1.0, null, null], [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, -1.0, null, null], [-1.0, 1.0, 1.0, -1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, 1.0, 1.0, null, null], [1.0, 1.0, 1.0, 1.0, 1.0, -1.0, 1.0, -1.0, 1.0, 1.0, 1.0, -1.0, -1.0, null, null], [1.0, 1.0, 1.0, 1.0, 1.0, -1.0, 1.0, -1.0, null, 1.0, 1.0, -1.0, -1.0, null, null], [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, -1.0, -1.0, 1.0, null, 1.0, -1.0, null, null], [-1.0, null, null, null, null, -1.0, null, null, null, null, 1.0, 1.0, 1.0, null, 1.0], [-1.0, -1.0, 1.0, -1.0, -1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, null, null], [1.0, 1.0, -1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, 1.0, 1.0, 1.0, -1.0, null, null], [1.0, 1.0, 1.0, 1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, -1.0, null, null], [1.0, 1.0, null, 1.0, -1.0, 1.0, -1.0, -1.0, -1.0, 1.0, 1.0, 1.0, -1.0, null, null], [null, 1.0, null, 1.0, 1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 1.0, 1.0, 1.0, null, null], [1.0, 1.0, 1.0, 1.0, -1.0, -1.0, -1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, null, null], [-1.0, 1.0, -1.0, -1.0, -1.0, -1.0, 1.0, 1.0, 1.0, -1.0, 1.0, 1.0, 1.0, null, null], [1.0, 1.0, -1.0, -1.0, 1.0, -1.0, -1.0, -1.0, -1.0, 1.0, 1.0, 1.0, -1.0, null, null], [-1.0, -1.0, 1.0, 1.0, -1.0, -1.0, -1.0, 1.0, -1.0, 1.0, 1.0, null, null, null, null], [-1.0, null, null, null, null, -1.0, null, null, null, null, 1.0, 1.0, 1.0, -1.0, -1.0], [1.0, 1.0, null, 1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 1.0, -1.0, 1.0, null, null], [-1.0, -1.0, -1.0, -1.0, 1.0, -1.0, -1.0, -1.0, -1.0, 1.0, 1.0, null, null, null, null], [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, null, -1.0, 1.0, 1.0, 1.0, -1.0, null, null], [-1.0, -1.0, 1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 1.0, 1.0, null, null]], &quot;fmt&quot;: &quot;.1f&quot;, &quot;suffix&quot;: &quot;&quot;, &quot;center&quot;: 0.0, &quot;legendLabel&quot;: &quot;Test result&quot;, &quot;lowColor&quot;: &quot;#FE6100&quot;, &quot;highColor&quot;: &quot;#648FFF&quot;, &quot;clampQuantile&quot;: 0.95, &quot;showValues&quot;: &quot;all&quot;, &quot;signed&quot;: false, &quot;calendar&quot;: false, &quot;hide&quot;: [[false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]], &quot;text&quot;: [[&quot;\u2713&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2713&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;\u2717&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2717&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;\u2717&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;\u2713&quot;], [&quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;&quot;, &quot;&quot;], [&quot;&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2717&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;\u2717&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;&quot;]], &quot;tips&quot;: [[&quot;Return on equity: 8 of 10 years (latest 16%)&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Earnings consistency: Up over 10 years; fell in 2&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Share count: -26% over 10 years&quot;, &quot;The $1 test (5 years): $2.89 of market value per $1 retained&quot;, &quot;Return on retained earnings: 19%&quot;, &quot;Return on assets: 1.26%&quot;, &quot;Book value per share growth: 7.1% a year&quot;], [&quot;Return on equity: 10 of 10 years (latest 34%)&quot;, &quot;Return on invested capital: 10 of 10 years (latest 31%)&quot;, &quot;Gross margin: 68%&quot;, &quot;Net profit margin: 35%&quot;, &quot;Capital spending / net income: 37%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 1&quot;, &quot;Years of earnings to repay debt: 0.3 years&quot;, &quot;Debt / equity: 0.09&quot;, &quot;Interest coverage: 50.9x&quot;, &quot;Current ratio: 1.23&quot;, &quot;Share count: -7% over 10 years&quot;, &quot;The $1 test (5 years): $2.13 of market value per $1 retained&quot;, &quot;Return on retained earnings: 21%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 9 of 10 years (latest 36%)&quot;, &quot;Return on invested capital: 10 of 10 years (latest 29%)&quot;, &quot;Gross margin: 57%&quot;, &quot;Net profit margin: 22%&quot;, &quot;Capital spending / net income: 54%&quot;, &quot;Earnings consistency: Up over 9 years; fell in 2&quot;, &quot;Years of earnings to repay debt: 0.4 years&quot;, &quot;Debt / equity: 0.12&quot;, &quot;Interest coverage: 175.3x&quot;, &quot;Current ratio: 2.01&quot;, &quot;Share count: -13% over 9 years&quot;, &quot;The $1 test (5 years): $6.19 of market value per $1 retained&quot;, &quot;Return on retained earnings: 24%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 10 of 10 years (latest 101%)&quot;, &quot;Return on invested capital: 10 of 10 years (latest 94%)&quot;, &quot;Gross margin: 62%&quot;, &quot;Net profit margin: 33%&quot;, &quot;Capital spending / net income: 5%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 2&quot;, &quot;Years of earnings to repay debt: 0.1 years&quot;, &quot;Debt / equity: 0.05&quot;, &quot;Interest coverage: 503.4x&quot;, &quot;Current ratio: 3.91&quot;, &quot;Share count: +8% over 10 years&quot;, &quot;The $1 test (5 years): $18.28 of market value per $1 retained&quot;, &quot;Return on retained earnings: 50%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 10 of 10 years (latest 210%)&quot;, &quot;Return on invested capital: 10 of 10 years (latest 94%)&quot;, &quot;Gross margin: Not reported&quot;, &quot;Net profit margin: 45%&quot;, &quot;Capital spending / net income: 5%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 2&quot;, &quot;Years of earnings to repay debt: 1.3 years&quot;, &quot;Debt / equity: 2.46&quot;, &quot;Interest coverage: 26.2x&quot;, &quot;Current ratio: 1.03&quot;, &quot;Share count: -20% over 10 years&quot;, &quot;The $1 test (5 years): $3.56 of market value per $1 retained&quot;, &quot;Return on retained earnings: 20%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 10 of 10 years (latest 34%)&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Earnings consistency: Up over 10 years; fell in 4&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Share count: -31% over 10 years&quot;, &quot;The $1 test (5 years): $4.68 of market value per $1 retained&quot;, &quot;Return on retained earnings: 24%&quot;, &quot;Return on assets: 3.40%&quot;, &quot;Book value per share growth: 8.8% a year&quot;], [&quot;Return on equity: 9 of 10 years (latest 35%)&quot;, &quot;Return on invested capital: 10 of 10 years (latest 28%)&quot;, &quot;Gross margin: 68%&quot;, &quot;Net profit margin: 21%&quot;, &quot;Capital spending / net income: 23%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 4&quot;, &quot;Years of earnings to repay debt: 1.9 years&quot;, &quot;Debt / equity: 0.61&quot;, &quot;Interest coverage: 34.6x&quot;, &quot;Current ratio: 1.03&quot;, &quot;Share count: -14% over 10 years&quot;, &quot;The $1 test (5 years): $1.50 of market value per $1 retained&quot;, &quot;Return on retained earnings: 25%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 10 of 10 years (latest 30%)&quot;, &quot;Return on invested capital: 10 of 10 years (latest 29%)&quot;, &quot;Gross margin: 82%&quot;, &quot;Net profit margin: 34%&quot;, &quot;Capital spending / net income: 61%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 3&quot;, &quot;Years of earnings to repay debt: 1.0 years&quot;, &quot;Debt / equity: 0.27&quot;, &quot;Interest coverage: 71.5x&quot;, &quot;Current ratio: 2.60&quot;, &quot;Share count: -10% over 10 years&quot;, &quot;The $1 test (5 years): $4.29 of market value per $1 retained&quot;, &quot;Return on retained earnings: 17%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 9 of 10 years (latest 46%)&quot;, &quot;Return on invested capital: 8 of 10 years (latest 18%)&quot;, &quot;Gross margin: 61%&quot;, &quot;Net profit margin: 23%&quot;, &quot;Capital spending / net income: 18%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 5&quot;, &quot;Years of earnings to repay debt: 3.5 years&quot;, &quot;Debt / equity: 1.41&quot;, &quot;Interest coverage: 8.3x&quot;, &quot;Current ratio: 1.46&quot;, &quot;Share count: -2% over 10 years&quot;, &quot;The $1 test (5 years): $4.66 of market value per $1 retained&quot;, &quot;Return on retained earnings: 39%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 8 of 8 years (latest 65%)&quot;, &quot;Return on invested capital: 10 of 10 years (latest 31%)&quot;, &quot;Gross margin: 72%&quot;, &quot;Net profit margin: 29%&quot;, &quot;Capital spending / net income: 11%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 2&quot;, &quot;Years of earnings to repay debt: 2.8 years&quot;, &quot;Debt / equity: 1.73&quot;, &quot;Interest coverage: 15.7x&quot;, &quot;Current ratio: 1.74&quot;, &quot;Share count: -12% over 10 years&quot;, &quot;The $1 test (5 years): $5.64 of market value per $1 retained&quot;, &quot;Return on retained earnings: 11%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 10 of 10 years (latest 142%)&quot;, &quot;Return on invested capital: 10 of 10 years (latest 90%)&quot;, &quot;Gross margin: 43%&quot;, &quot;Net profit margin: 25%&quot;, &quot;Capital spending / net income: 12%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 2&quot;, &quot;Years of earnings to repay debt: 0.6 years&quot;, &quot;Debt / equity: 0.71&quot;, &quot;Interest coverage: Little debt&quot;, &quot;Current ratio: 1.02&quot;, &quot;Share count: -33% over 10 years&quot;, &quot;The $1 test (5 years): $5.55 of market value per $1 retained&quot;, &quot;Return on retained earnings: 11%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 10 of 10 years (latest 64%)&quot;, &quot;Return on invested capital: 10 of 10 years (latest 52%)&quot;, &quot;Gross margin: Not reported&quot;, &quot;Net profit margin: 51%&quot;, &quot;Capital spending / net income: 7%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 1&quot;, &quot;Years of earnings to repay debt: 0.9 years&quot;, &quot;Debt / equity: 0.61&quot;, &quot;Interest coverage: 37.1x&quot;, &quot;Current ratio: 0.97&quot;, &quot;Share count: Not reported&quot;, &quot;The $1 test (5 years): $3.11 of market value per $1 retained&quot;, &quot;Return on retained earnings: 15%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 10 of 10 years (latest 28%)&quot;, &quot;Return on invested capital: 10 of 10 years (latest 41%)&quot;, &quot;Gross margin: 13%&quot;, &quot;Net profit margin: 3%&quot;, &quot;Capital spending / net income: 70%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 0&quot;, &quot;Years of earnings to repay debt: 0.7 years&quot;, &quot;Debt / equity: 0.17&quot;, &quot;Interest coverage: 80.6x&quot;, &quot;Current ratio: 1.06&quot;, &quot;Share count: +1% over 10 years&quot;, &quot;The $1 test (5 years): $10.79 of market value per $1 retained&quot;, &quot;Return on retained earnings: 21%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 10 of 10 years (latest 55%)&quot;, &quot;Return on invested capital: 10 of 10 years (latest 62%)&quot;, &quot;Gross margin: 87%&quot;, &quot;Net profit margin: 27%&quot;, &quot;Capital spending / net income: 9%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 1&quot;, &quot;Years of earnings to repay debt: 0.9 years&quot;, &quot;Debt / equity: 0.53&quot;, &quot;Interest coverage: 33.1x&quot;, &quot;Current ratio: 1.00&quot;, &quot;Share count: -16% over 10 years&quot;, &quot;The $1 test (5 years): $-3.43 of market value per $1 retained&quot;, &quot;Return on retained earnings: 10%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 9 of 10 years (latest 30%)&quot;, &quot;Return on invested capital: 9 of 10 years (latest 20%)&quot;, &quot;Gross margin: 50%&quot;, &quot;Net profit margin: 18%&quot;, &quot;Capital spending / net income: 23%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 2&quot;, &quot;Years of earnings to repay debt: 2.1 years&quot;, &quot;Debt / equity: 0.63&quot;, &quot;Interest coverage: 22.5x&quot;, &quot;Current ratio: 0.68&quot;, &quot;Share count: -15% over 10 years&quot;, &quot;The $1 test (5 years): $0.35 of market value per $1 retained&quot;, &quot;Return on retained earnings: 10%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 7 of 10 years (latest 22%)&quot;, &quot;Return on invested capital: 9 of 10 years (latest 20%)&quot;, &quot;Gross margin: 42%&quot;, &quot;Net profit margin: 5%&quot;, &quot;Capital spending / net income: 173%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 1&quot;, &quot;Years of earnings to repay debt: 0.9 years&quot;, &quot;Debt / equity: 0.17&quot;, &quot;Interest coverage: 35.2x&quot;, &quot;Current ratio: 1.05&quot;, &quot;Share count: +13% over 10 years&quot;, &quot;The $1 test (5 years): $4.33 of market value per $1 retained&quot;, &quot;Return on retained earnings: 27%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 10 of 10 years (latest 30%)&quot;, &quot;Return on invested capital: 10 of 10 years (latest 19%)&quot;, &quot;Gross margin: 64%&quot;, &quot;Net profit margin: 35%&quot;, &quot;Capital spending / net income: 26%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 3&quot;, &quot;Years of earnings to repay debt: 2.8 years&quot;, &quot;Debt / equity: 0.86&quot;, &quot;Interest coverage: 11.1x&quot;, &quot;Current ratio: 4.35&quot;, &quot;Share count: -12% over 10 years&quot;, &quot;The $1 test (5 years): $0.81 of market value per $1 retained&quot;, &quot;Return on retained earnings: -5%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 10 of 10 years (latest 22%)&quot;, &quot;Return on invested capital: 10 of 10 years (latest 21%)&quot;, &quot;Gross margin: 44%&quot;, &quot;Net profit margin: 10%&quot;, &quot;Capital spending / net income: 21%&quot;, &quot;Earnings consistency: Down over 10 years; fell in 5&quot;, &quot;Years of earnings to repay debt: 2.6 years&quot;, &quot;Debt / equity: 0.53&quot;, &quot;Interest coverage: Not reported&quot;, &quot;Current ratio: 1.96&quot;, &quot;Share count: -15% over 10 years&quot;, &quot;The $1 test (5 years): $-12.17 of market value per $1 retained&quot;, &quot;Return on retained earnings: -18%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 10 of 10 years (latest 19%)&quot;, &quot;Return on invested capital: 9 of 10 years (latest 12%)&quot;, &quot;Gross margin: 45%&quot;, &quot;Net profit margin: 15%&quot;, &quot;Capital spending / net income: 33%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 2&quot;, &quot;Years of earnings to repay debt: 6.1 years&quot;, &quot;Debt / equity: 1.17&quot;, &quot;Interest coverage: 6.4x&quot;, &quot;Current ratio: 1.19&quot;, &quot;Share count: Not reported&quot;, &quot;The $1 test (5 years): $1.70 of market value per $1 retained&quot;, &quot;Return on retained earnings: -11%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 5 of 10 years (latest 15%)&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Earnings consistency: Up over 10 years; fell in 3&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Share count: -19% over 10 years&quot;, &quot;The $1 test (5 years): $1.59 of market value per $1 retained&quot;, &quot;Return on retained earnings: 21%&quot;, &quot;Not applicable&quot;, &quot;Book value per share growth: 12.0% a year&quot;], [&quot;Return on equity: 1 of 10 years (latest 7%)&quot;, &quot;Return on invested capital: 2 of 10 years (latest 7%)&quot;, &quot;Gross margin: 43%&quot;, &quot;Net profit margin: 8%&quot;, &quot;Capital spending / net income: 93%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 6&quot;, &quot;Years of earnings to repay debt: 3.3 years&quot;, &quot;Debt / equity: 0.22&quot;, &quot;Interest coverage: 17.2x&quot;, &quot;Current ratio: 1.15&quot;, &quot;Share count: -1% over 10 years&quot;, &quot;The $1 test (5 years): $2.66 of market value per $1 retained&quot;, &quot;Return on retained earnings: 40%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 7 of 7 years (latest 146%)&quot;, &quot;Return on invested capital: 10 of 10 years (latest 26%)&quot;, &quot;Gross margin: 34%&quot;, &quot;Net profit margin: 10%&quot;, &quot;Capital spending / net income: 22%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 3&quot;, &quot;Years of earnings to repay debt: 3.8 years&quot;, &quot;Debt / equity: 4.20&quot;, &quot;Interest coverage: 8.7x&quot;, &quot;Current ratio: 1.06&quot;, &quot;Share count: -22% over 10 years&quot;, &quot;The $1 test (5 years): $2.22 of market value per $1 retained&quot;, &quot;Return on retained earnings: 6%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 7 of 7 years (latest 1603%)&quot;, &quot;Return on invested capital: 10 of 10 years (latest 38%)&quot;, &quot;Gross margin: 60%&quot;, &quot;Net profit margin: 14%&quot;, &quot;Capital spending / net income: 25%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 4&quot;, &quot;Years of earnings to repay debt: 3.7 years&quot;, &quot;Debt / equity: 145.17&quot;, &quot;Interest coverage: 12.4x&quot;, &quot;Current ratio: 0.83&quot;, &quot;Share count: -11% over 10 years&quot;, &quot;The $1 test (5 years): $-3.47 of market value per $1 retained&quot;, &quot;Return on retained earnings: -17%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 7 of 8 years (latest 54%)&quot;, &quot;Return on invested capital: 9 of 10 years (latest 13%)&quot;, &quot;Gross margin: Not reported&quot;, &quot;Net profit margin: 23%&quot;, &quot;Capital spending / net income: 57%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 2&quot;, &quot;Years of earnings to repay debt: 7.6 years&quot;, &quot;Debt / equity: 3.05&quot;, &quot;Interest coverage: 4.5x&quot;, &quot;Current ratio: 1.11&quot;, &quot;Share count: -32% over 10 years&quot;, &quot;The $1 test (5 years): $12.66 of market value per $1 retained&quot;, &quot;Return on retained earnings: 11%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: Negative equity&quot;, &quot;Return on invested capital: 10 of 10 years (latest 27%)&quot;, &quot;Gross margin: Not reported&quot;, &quot;Net profit margin: 28%&quot;, &quot;Capital spending / net income: 35%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 3&quot;, &quot;Years of earnings to repay debt: 4.8 years&quot;, &quot;Debt / equity: Negative equity&quot;, &quot;Interest coverage: 7.8x&quot;, &quot;Current ratio: 0.95&quot;, &quot;Share count: -24% over 10 years&quot;, &quot;The $1 test (5 years): $3.76 of market value per $1 retained&quot;, &quot;Return on retained earnings: 25%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 10 of 10 years (latest 43%)&quot;, &quot;Return on invested capital: 10 of 10 years (latest 16%)&quot;, &quot;Gross margin: 55%&quot;, &quot;Net profit margin: 10%&quot;, &quot;Capital spending / net income: 58%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 4&quot;, &quot;Years of earnings to repay debt: 6.0 years&quot;, &quot;Debt / equity: 2.41&quot;, &quot;Interest coverage: 10.3x&quot;, &quot;Current ratio: 0.85&quot;, &quot;Share count: -8% over 10 years&quot;, &quot;The $1 test (5 years): $-0.46 of market value per $1 retained&quot;, &quot;Return on retained earnings: 12%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 7 of 10 years (latest 23%)&quot;, &quot;Return on invested capital: 10 of 10 years (latest 18%)&quot;, &quot;Gross margin: 25%&quot;, &quot;Net profit margin: 2%&quot;, &quot;Capital spending / net income: 112%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 5&quot;, &quot;Years of earnings to repay debt: 2.0 years&quot;, &quot;Debt / equity: 0.45&quot;, &quot;Interest coverage: 12.9x&quot;, &quot;Current ratio: 0.79&quot;, &quot;Share count: -17% over 10 years&quot;, &quot;The $1 test (5 years): $11.21 of market value per $1 retained&quot;, &quot;Return on retained earnings: 19%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 5 of 5 years (latest 342%)&quot;, &quot;Return on invested capital: 10 of 10 years (latest 32%)&quot;, &quot;Gross margin: 33%&quot;, &quot;Net profit margin: 7%&quot;, &quot;Capital spending / net income: 32%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 4&quot;, &quot;Years of earnings to repay debt: 6.0 years&quot;, &quot;Debt / equity: Negative equity&quot;, &quot;Interest coverage: 7.2x&quot;, &quot;Current ratio: 1.08&quot;, &quot;Share count: -40% over 10 years&quot;, &quot;The $1 test (5 years): $1.01 of market value per $1 retained&quot;, &quot;Return on retained earnings: 10%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 5 of 10 years (latest -0%)&quot;, &quot;Return on invested capital: 6 of 10 years (latest -1%)&quot;, &quot;Gross margin: 56%&quot;, &quot;Net profit margin: 16%&quot;, &quot;Capital spending / net income: 94%&quot;, &quot;Earnings consistency: Down over 10 years; fell in 6&quot;, &quot;Years of earnings to repay debt: Loss in the latest year&quot;, &quot;Debt / equity: 0.41&quot;, &quot;Interest coverage: -2.0x&quot;, &quot;Current ratio: 2.02&quot;, &quot;Share count: -7% over 10 years&quot;, &quot;The $1 test (5 years): nan&quot;, &quot;Return on retained earnings: nan&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 5 of 10 years (latest 10%)&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Earnings consistency: Up over 10 years; fell in 3&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Share count: -32% over 10 years&quot;, &quot;The $1 test (5 years): $1.67 of market value per $1 retained&quot;, &quot;Return on retained earnings: 17%&quot;, &quot;Return on assets: 0.86%&quot;, &quot;Book value per share growth: 5.7% a year&quot;], [&quot;Return on equity: 10 of 10 years (latest 40%)&quot;, &quot;Return on invested capital: 10 of 10 years (latest 16%)&quot;, &quot;Gross margin: Not reported&quot;, &quot;Net profit margin: 28%&quot;, &quot;Capital spending / net income: 54%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 4&quot;, &quot;Years of earnings to repay debt: 4.5 years&quot;, &quot;Debt / equity: 1.72&quot;, &quot;Interest coverage: 7.5x&quot;, &quot;Current ratio: 0.91&quot;, &quot;Share count: -31% over 10 years&quot;, &quot;The $1 test (5 years): $-0.13 of market value per $1 retained&quot;, &quot;Return on retained earnings: 14%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 1 of 10 years (latest -13%)&quot;, &quot;Return on invested capital: 0 of 10 years (latest -7%)&quot;, &quot;Gross margin: 34%&quot;, &quot;Net profit margin: 8%&quot;, &quot;Capital spending / net income: 38%&quot;, &quot;Earnings consistency: Down over 10 years; fell in 4&quot;, &quot;Years of earnings to repay debt: Loss in the latest year&quot;, &quot;Debt / equity: 0.51&quot;, &quot;Interest coverage: -4.9x&quot;, &quot;Current ratio: 1.15&quot;, &quot;Share count: +1% over 10 years&quot;, &quot;The $1 test (5 years): nan&quot;, &quot;Return on retained earnings: nan&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 3 of 10 years (latest -20%)&quot;, &quot;Return on invested capital: 7 of 10 years (latest -37%)&quot;, &quot;Gross margin: 15%&quot;, &quot;Net profit margin: 2%&quot;, &quot;Capital spending / net income: 152%&quot;, &quot;Earnings consistency: Down over 10 years; fell in 6&quot;, &quot;Years of earnings to repay debt: Loss in the latest year&quot;, &quot;Debt / equity: nan&quot;, &quot;Interest coverage: -7.3x&quot;, &quot;Current ratio: 1.07&quot;, &quot;Share count: -1% over 10 years&quot;, &quot;The $1 test (5 years): $4.02 of market value per $1 retained&quot;, &quot;Return on retained earnings: -162%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 3 of 10 years (latest 5%)&quot;, &quot;Return on invested capital: 2 of 10 years (latest 5%)&quot;, &quot;Gross margin: 87%&quot;, &quot;Net profit margin: 10%&quot;, &quot;Capital spending / net income: 124%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 5&quot;, &quot;Years of earnings to repay debt: 13.3 years&quot;, &quot;Debt / equity: 0.59&quot;, &quot;Interest coverage: 3.9x&quot;, &quot;Current ratio: 0.94&quot;, &quot;Share count: +31% over 10 years&quot;, &quot;The $1 test (5 years): $1.34 of market value per $1 retained&quot;, &quot;Return on retained earnings: 122%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;]], &quot;extremes&quot;: false, &quot;legendTicks&quot;: [&quot;Fail&quot;, &quot;&quot;, &quot;Pass&quot;], &quot;missingLabel&quot;: &quot;Not applicable&quot;, &quot;height&quot;: 854};
+const SPEC = {&quot;rows&quot;: [&quot;JPM \u00b7 JPMorgan Chase&quot;, &quot;MSFT \u00b7 Microsoft&quot;, &quot;GOOGL \u00b7 Alphabet&quot;, &quot;NVDA \u00b7 NVIDIA&quot;, &quot;MA \u00b7 Mastercard&quot;, &quot;AXP \u00b7 American Express&quot;, &quot;JNJ \u00b7 Johnson &amp; Johnson&quot;, &quot;META \u00b7 Meta Platforms&quot;, &quot;KO \u00b7 Coca-Cola&quot;, &quot;MCO \u00b7 Moody&#x27;s&quot;, &quot;AAPL \u00b7 Apple&quot;, &quot;V \u00b7 Visa&quot;, &quot;COST \u00b7 Costco&quot;, &quot;ADBE \u00b7 Adobe&quot;, &quot;PG \u00b7 Procter &amp; Gamble&quot;, &quot;AMZN \u00b7 Amazon&quot;, &quot;TXN \u00b7 Texas Instruments&quot;, &quot;NKE \u00b7 Nike&quot;, &quot;HSY \u00b7 Hershey&quot;, &quot;CB \u00b7 Chubb&quot;, &quot;CVX \u00b7 Chevron&quot;, &quot;HD \u00b7 Home Depot&quot;, &quot;CL \u00b7 Colgate-Palmolive&quot;, &quot;ORCL \u00b7 Oracle&quot;, &quot;MCD \u00b7 McDonald&#x27;s&quot;, &quot;PEP \u00b7 PepsiCo&quot;, &quot;WMT \u00b7 Walmart&quot;, &quot;LOW \u00b7 Lowe&#x27;s&quot;, &quot;INTC \u00b7 Intel&quot;, &quot;BAC \u00b7 Bank of America&quot;, &quot;UNP \u00b7 Union Pacific&quot;, &quot;KHC \u00b7 Kraft Heinz&quot;, &quot;F \u00b7 Ford Motor&quot;, &quot;OXY \u00b7 Occidental Petroleum&quot;], &quot;cols&quot;: [&quot;ROE&quot;, &quot;ROIC&quot;, &quot;Gross&quot;, &quot;Net&quot;, &quot;Capex&quot;, &quot;EPS&quot;, &quot;Debt&quot;, &quot;D/E&quot;, &quot;Interest&quot;, &quot;Current&quot;, &quot;Shares&quot;, &quot;$1 test&quot;, &quot;Retained&quot;, &quot;ROA&quot;, &quot;Book&quot;], &quot;colsAreDates&quot;: false, &quot;values&quot;: [[1.0, null, null, null, null, 1.0, null, null, null, null, 1.0, 1.0, 1.0, 1.0, 1.0], [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, null, null], [1.0, 1.0, 1.0, 1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, null, null], [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, 1.0, 1.0, null, null], [1.0, 1.0, null, 1.0, 1.0, 1.0, 1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, null, null], [1.0, null, null, null, null, -1.0, null, null, null, null, 1.0, 1.0, 1.0, 1.0, 1.0], [1.0, 1.0, 1.0, 1.0, 1.0, -1.0, 1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, null, null], [1.0, 1.0, 1.0, 1.0, -1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, null, null], [1.0, 1.0, 1.0, 1.0, 1.0, -1.0, 1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, null, null], [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, 1.0, 1.0, 1.0, 1.0, -1.0, null, null], [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, 1.0, 1.0, 1.0, 1.0, -1.0, null, null], [1.0, 1.0, null, 1.0, 1.0, 1.0, 1.0, -1.0, 1.0, -1.0, null, 1.0, 1.0, null, null], [1.0, 1.0, -1.0, -1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, null, null], [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, -1.0, null, null], [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, -1.0, null, null], [-1.0, 1.0, 1.0, -1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, 1.0, 1.0, null, null], [1.0, 1.0, 1.0, 1.0, 1.0, -1.0, 1.0, -1.0, 1.0, 1.0, 1.0, -1.0, -1.0, null, null], [1.0, 1.0, 1.0, 1.0, 1.0, -1.0, 1.0, -1.0, null, 1.0, 1.0, -1.0, -1.0, null, null], [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, -1.0, -1.0, 1.0, null, 1.0, -1.0, null, null], [-1.0, null, null, null, null, -1.0, null, null, null, null, 1.0, 1.0, 1.0, null, 1.0], [-1.0, -1.0, 1.0, -1.0, -1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, null, null], [1.0, 1.0, -1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, 1.0, 1.0, 1.0, -1.0, null, null], [1.0, 1.0, 1.0, 1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, -1.0, null, null], [1.0, 1.0, null, 1.0, -1.0, 1.0, -1.0, -1.0, -1.0, 1.0, 1.0, 1.0, -1.0, null, null], [null, 1.0, null, 1.0, 1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 1.0, 1.0, 1.0, null, null], [1.0, 1.0, 1.0, 1.0, -1.0, -1.0, -1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, null, null], [-1.0, 1.0, -1.0, -1.0, -1.0, -1.0, 1.0, 1.0, 1.0, -1.0, 1.0, 1.0, 1.0, null, null], [1.0, 1.0, -1.0, -1.0, 1.0, -1.0, -1.0, -1.0, -1.0, 1.0, 1.0, 1.0, -1.0, null, null], [-1.0, -1.0, 1.0, 1.0, -1.0, -1.0, -1.0, 1.0, -1.0, 1.0, 1.0, null, null, null, null], [-1.0, null, null, null, null, -1.0, null, null, null, null, 1.0, 1.0, 1.0, -1.0, -1.0], [1.0, 1.0, null, 1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 1.0, -1.0, 1.0, null, null], [-1.0, -1.0, -1.0, -1.0, 1.0, -1.0, -1.0, -1.0, -1.0, 1.0, 1.0, null, null, null, null], [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, null, -1.0, 1.0, 1.0, 1.0, -1.0, null, null], [-1.0, -1.0, 1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 1.0, 1.0, null, null]], &quot;fmt&quot;: &quot;.1f&quot;, &quot;suffix&quot;: &quot;&quot;, &quot;center&quot;: 0.0, &quot;legendLabel&quot;: &quot;Test result&quot;, &quot;lowColor&quot;: &quot;#FE6100&quot;, &quot;highColor&quot;: &quot;#648FFF&quot;, &quot;clampQuantile&quot;: 0.95, &quot;showValues&quot;: &quot;all&quot;, &quot;signed&quot;: false, &quot;calendar&quot;: false, &quot;hide&quot;: [[false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]], &quot;text&quot;: [[&quot;\u2713&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2713&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;\u2717&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2717&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;\u2717&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;\u2713&quot;], [&quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;&quot;, &quot;&quot;], [&quot;&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2717&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;\u2717&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;], [&quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;&quot;, &quot;&quot;], [&quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2717&quot;, &quot;\u2713&quot;, &quot;\u2713&quot;, &quot;&quot;, &quot;&quot;]], &quot;tips&quot;: [[&quot;Return on equity: 8 of 10 years (latest 16%)&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Earnings consistency: Up over 10 years; fell in 2&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Share count: -26% over 10 years&quot;, &quot;The $1 test (5 years): $2.89 of market value per $1 retained&quot;, &quot;Return on retained earnings: 19%&quot;, &quot;Return on assets: 1.26%&quot;, &quot;Book value per share growth: 7.1% a year&quot;], [&quot;Return on equity: 10 of 10 years (latest 34%)&quot;, &quot;Return on invested capital: 10 of 10 years (latest 31%)&quot;, &quot;Gross margin: 68%&quot;, &quot;Net profit margin: 35%&quot;, &quot;Capital spending / net income: 37%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 1&quot;, &quot;Years of earnings to repay debt: 0.3 years&quot;, &quot;Debt / equity: 0.09&quot;, &quot;Interest coverage: 50.9x&quot;, &quot;Current ratio: 1.23&quot;, &quot;Share count: -7% over 10 years&quot;, &quot;The $1 test (5 years): $2.13 of market value per $1 retained&quot;, &quot;Return on retained earnings: 21%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 9 of 10 years (latest 36%)&quot;, &quot;Return on invested capital: 10 of 10 years (latest 29%)&quot;, &quot;Gross margin: 57%&quot;, &quot;Net profit margin: 22%&quot;, &quot;Capital spending / net income: 54%&quot;, &quot;Earnings consistency: Up over 9 years; fell in 2&quot;, &quot;Years of earnings to repay debt: 0.4 years&quot;, &quot;Debt / equity: 0.12&quot;, &quot;Interest coverage: 175.3x&quot;, &quot;Current ratio: 2.01&quot;, &quot;Share count: -13% over 9 years&quot;, &quot;The $1 test (5 years): $6.19 of market value per $1 retained&quot;, &quot;Return on retained earnings: 24%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 10 of 10 years (latest 101%)&quot;, &quot;Return on invested capital: 10 of 10 years (latest 94%)&quot;, &quot;Gross margin: 62%&quot;, &quot;Net profit margin: 33%&quot;, &quot;Capital spending / net income: 5%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 2&quot;, &quot;Years of earnings to repay debt: 0.1 years&quot;, &quot;Debt / equity: 0.05&quot;, &quot;Interest coverage: 503.4x&quot;, &quot;Current ratio: 3.91&quot;, &quot;Share count: +8% over 10 years&quot;, &quot;The $1 test (5 years): $18.28 of market value per $1 retained&quot;, &quot;Return on retained earnings: 50%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 10 of 10 years (latest 210%)&quot;, &quot;Return on invested capital: 10 of 10 years (latest 94%)&quot;, &quot;Gross margin: Not reported&quot;, &quot;Net profit margin: 45%&quot;, &quot;Capital spending / net income: 5%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 2&quot;, &quot;Years of earnings to repay debt: 1.3 years&quot;, &quot;Debt / equity: 2.46&quot;, &quot;Interest coverage: 26.2x&quot;, &quot;Current ratio: 1.03&quot;, &quot;Share count: -20% over 10 years&quot;, &quot;The $1 test (5 years): $3.56 of market value per $1 retained&quot;, &quot;Return on retained earnings: 20%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 10 of 10 years (latest 34%)&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Earnings consistency: Up over 10 years; fell in 4&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Share count: -31% over 10 years&quot;, &quot;The $1 test (5 years): $4.68 of market value per $1 retained&quot;, &quot;Return on retained earnings: 24%&quot;, &quot;Return on assets: 3.40%&quot;, &quot;Book value per share growth: 8.8% a year&quot;], [&quot;Return on equity: 9 of 10 years (latest 35%)&quot;, &quot;Return on invested capital: 10 of 10 years (latest 28%)&quot;, &quot;Gross margin: 68%&quot;, &quot;Net profit margin: 21%&quot;, &quot;Capital spending / net income: 23%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 4&quot;, &quot;Years of earnings to repay debt: 1.9 years&quot;, &quot;Debt / equity: 0.61&quot;, &quot;Interest coverage: 34.6x&quot;, &quot;Current ratio: 1.03&quot;, &quot;Share count: -14% over 10 years&quot;, &quot;The $1 test (5 years): $1.50 of market value per $1 retained&quot;, &quot;Return on retained earnings: 25%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 10 of 10 years (latest 30%)&quot;, &quot;Return on invested capital: 10 of 10 years (latest 29%)&quot;, &quot;Gross margin: 82%&quot;, &quot;Net profit margin: 34%&quot;, &quot;Capital spending / net income: 61%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 3&quot;, &quot;Years of earnings to repay debt: 1.0 years&quot;, &quot;Debt / equity: 0.27&quot;, &quot;Interest coverage: 71.5x&quot;, &quot;Current ratio: 2.60&quot;, &quot;Share count: -10% over 10 years&quot;, &quot;The $1 test (5 years): $4.29 of market value per $1 retained&quot;, &quot;Return on retained earnings: 17%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 9 of 10 years (latest 46%)&quot;, &quot;Return on invested capital: 8 of 10 years (latest 18%)&quot;, &quot;Gross margin: 61%&quot;, &quot;Net profit margin: 23%&quot;, &quot;Capital spending / net income: 18%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 5&quot;, &quot;Years of earnings to repay debt: 3.5 years&quot;, &quot;Debt / equity: 1.41&quot;, &quot;Interest coverage: 8.3x&quot;, &quot;Current ratio: 1.46&quot;, &quot;Share count: -2% over 10 years&quot;, &quot;The $1 test (5 years): $4.66 of market value per $1 retained&quot;, &quot;Return on retained earnings: 39%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 8 of 8 years (latest 65%)&quot;, &quot;Return on invested capital: 10 of 10 years (latest 31%)&quot;, &quot;Gross margin: 72%&quot;, &quot;Net profit margin: 29%&quot;, &quot;Capital spending / net income: 11%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 2&quot;, &quot;Years of earnings to repay debt: 2.8 years&quot;, &quot;Debt / equity: 1.73&quot;, &quot;Interest coverage: 15.7x&quot;, &quot;Current ratio: 1.74&quot;, &quot;Share count: -12% over 10 years&quot;, &quot;The $1 test (5 years): $5.64 of market value per $1 retained&quot;, &quot;Return on retained earnings: 11%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 10 of 10 years (latest 142%)&quot;, &quot;Return on invested capital: 10 of 10 years (latest 90%)&quot;, &quot;Gross margin: 43%&quot;, &quot;Net profit margin: 25%&quot;, &quot;Capital spending / net income: 12%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 2&quot;, &quot;Years of earnings to repay debt: 0.6 years&quot;, &quot;Debt / equity: 0.71&quot;, &quot;Interest coverage: Little debt&quot;, &quot;Current ratio: 1.02&quot;, &quot;Share count: -33% over 10 years&quot;, &quot;The $1 test (5 years): $5.55 of market value per $1 retained&quot;, &quot;Return on retained earnings: 11%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 10 of 10 years (latest 64%)&quot;, &quot;Return on invested capital: 10 of 10 years (latest 52%)&quot;, &quot;Gross margin: Not reported&quot;, &quot;Net profit margin: 51%&quot;, &quot;Capital spending / net income: 7%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 1&quot;, &quot;Years of earnings to repay debt: 0.9 years&quot;, &quot;Debt / equity: 0.61&quot;, &quot;Interest coverage: 37.1x&quot;, &quot;Current ratio: 0.97&quot;, &quot;Share count: Not reported&quot;, &quot;The $1 test (5 years): $3.18 of market value per $1 retained&quot;, &quot;Return on retained earnings: 15%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 10 of 10 years (latest 28%)&quot;, &quot;Return on invested capital: 10 of 10 years (latest 41%)&quot;, &quot;Gross margin: 13%&quot;, &quot;Net profit margin: 3%&quot;, &quot;Capital spending / net income: 70%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 0&quot;, &quot;Years of earnings to repay debt: 0.7 years&quot;, &quot;Debt / equity: 0.17&quot;, &quot;Interest coverage: 80.6x&quot;, &quot;Current ratio: 1.06&quot;, &quot;Share count: +1% over 10 years&quot;, &quot;The $1 test (5 years): $10.79 of market value per $1 retained&quot;, &quot;Return on retained earnings: 21%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 10 of 10 years (latest 55%)&quot;, &quot;Return on invested capital: 10 of 10 years (latest 62%)&quot;, &quot;Gross margin: 87%&quot;, &quot;Net profit margin: 27%&quot;, &quot;Capital spending / net income: 9%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 1&quot;, &quot;Years of earnings to repay debt: 0.9 years&quot;, &quot;Debt / equity: 0.53&quot;, &quot;Interest coverage: 33.1x&quot;, &quot;Current ratio: 1.00&quot;, &quot;Share count: -16% over 10 years&quot;, &quot;The $1 test (5 years): $-3.43 of market value per $1 retained&quot;, &quot;Return on retained earnings: 10%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 9 of 10 years (latest 30%)&quot;, &quot;Return on invested capital: 9 of 10 years (latest 20%)&quot;, &quot;Gross margin: 50%&quot;, &quot;Net profit margin: 18%&quot;, &quot;Capital spending / net income: 23%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 2&quot;, &quot;Years of earnings to repay debt: 2.1 years&quot;, &quot;Debt / equity: 0.63&quot;, &quot;Interest coverage: 22.5x&quot;, &quot;Current ratio: 0.68&quot;, &quot;Share count: -15% over 10 years&quot;, &quot;The $1 test (5 years): $0.35 of market value per $1 retained&quot;, &quot;Return on retained earnings: 10%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 7 of 10 years (latest 22%)&quot;, &quot;Return on invested capital: 9 of 10 years (latest 20%)&quot;, &quot;Gross margin: 42%&quot;, &quot;Net profit margin: 5%&quot;, &quot;Capital spending / net income: 173%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 1&quot;, &quot;Years of earnings to repay debt: 0.9 years&quot;, &quot;Debt / equity: 0.17&quot;, &quot;Interest coverage: 35.2x&quot;, &quot;Current ratio: 1.05&quot;, &quot;Share count: +13% over 10 years&quot;, &quot;The $1 test (5 years): $4.33 of market value per $1 retained&quot;, &quot;Return on retained earnings: 27%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 10 of 10 years (latest 30%)&quot;, &quot;Return on invested capital: 10 of 10 years (latest 19%)&quot;, &quot;Gross margin: 64%&quot;, &quot;Net profit margin: 35%&quot;, &quot;Capital spending / net income: 26%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 3&quot;, &quot;Years of earnings to repay debt: 2.8 years&quot;, &quot;Debt / equity: 0.86&quot;, &quot;Interest coverage: 11.1x&quot;, &quot;Current ratio: 4.35&quot;, &quot;Share count: -12% over 10 years&quot;, &quot;The $1 test (5 years): $0.81 of market value per $1 retained&quot;, &quot;Return on retained earnings: -5%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 10 of 10 years (latest 22%)&quot;, &quot;Return on invested capital: 10 of 10 years (latest 21%)&quot;, &quot;Gross margin: 44%&quot;, &quot;Net profit margin: 10%&quot;, &quot;Capital spending / net income: 21%&quot;, &quot;Earnings consistency: Down over 10 years; fell in 5&quot;, &quot;Years of earnings to repay debt: 2.6 years&quot;, &quot;Debt / equity: 0.53&quot;, &quot;Interest coverage: Not reported&quot;, &quot;Current ratio: 1.96&quot;, &quot;Share count: -15% over 10 years&quot;, &quot;The $1 test (5 years): $-12.17 of market value per $1 retained&quot;, &quot;Return on retained earnings: -18%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 10 of 10 years (latest 19%)&quot;, &quot;Return on invested capital: 9 of 10 years (latest 12%)&quot;, &quot;Gross margin: 45%&quot;, &quot;Net profit margin: 15%&quot;, &quot;Capital spending / net income: 33%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 2&quot;, &quot;Years of earnings to repay debt: 6.1 years&quot;, &quot;Debt / equity: 1.17&quot;, &quot;Interest coverage: 6.4x&quot;, &quot;Current ratio: 1.19&quot;, &quot;Share count: Not reported&quot;, &quot;The $1 test (5 years): $1.70 of market value per $1 retained&quot;, &quot;Return on retained earnings: -11%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 5 of 10 years (latest 15%)&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Earnings consistency: Up over 10 years; fell in 3&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Share count: -19% over 10 years&quot;, &quot;The $1 test (5 years): $1.59 of market value per $1 retained&quot;, &quot;Return on retained earnings: 21%&quot;, &quot;Not applicable&quot;, &quot;Book value per share growth: 12.0% a year&quot;], [&quot;Return on equity: 1 of 10 years (latest 7%)&quot;, &quot;Return on invested capital: 2 of 10 years (latest 7%)&quot;, &quot;Gross margin: 43%&quot;, &quot;Net profit margin: 8%&quot;, &quot;Capital spending / net income: 93%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 6&quot;, &quot;Years of earnings to repay debt: 3.3 years&quot;, &quot;Debt / equity: 0.22&quot;, &quot;Interest coverage: 17.2x&quot;, &quot;Current ratio: 1.15&quot;, &quot;Share count: -1% over 10 years&quot;, &quot;The $1 test (5 years): $2.66 of market value per $1 retained&quot;, &quot;Return on retained earnings: 40%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 7 of 7 years (latest 146%)&quot;, &quot;Return on invested capital: 10 of 10 years (latest 26%)&quot;, &quot;Gross margin: 34%&quot;, &quot;Net profit margin: 10%&quot;, &quot;Capital spending / net income: 22%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 3&quot;, &quot;Years of earnings to repay debt: 3.8 years&quot;, &quot;Debt / equity: 4.20&quot;, &quot;Interest coverage: 8.7x&quot;, &quot;Current ratio: 1.06&quot;, &quot;Share count: -22% over 10 years&quot;, &quot;The $1 test (5 years): $2.22 of market value per $1 retained&quot;, &quot;Return on retained earnings: 6%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 7 of 7 years (latest 1603%)&quot;, &quot;Return on invested capital: 10 of 10 years (latest 38%)&quot;, &quot;Gross margin: 60%&quot;, &quot;Net profit margin: 14%&quot;, &quot;Capital spending / net income: 25%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 4&quot;, &quot;Years of earnings to repay debt: 3.7 years&quot;, &quot;Debt / equity: 145.17&quot;, &quot;Interest coverage: 12.4x&quot;, &quot;Current ratio: 0.83&quot;, &quot;Share count: -11% over 10 years&quot;, &quot;The $1 test (5 years): $-3.47 of market value per $1 retained&quot;, &quot;Return on retained earnings: -17%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 7 of 8 years (latest 54%)&quot;, &quot;Return on invested capital: 9 of 10 years (latest 13%)&quot;, &quot;Gross margin: Not reported&quot;, &quot;Net profit margin: 23%&quot;, &quot;Capital spending / net income: 57%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 2&quot;, &quot;Years of earnings to repay debt: 7.6 years&quot;, &quot;Debt / equity: 3.05&quot;, &quot;Interest coverage: 4.5x&quot;, &quot;Current ratio: 1.11&quot;, &quot;Share count: -32% over 10 years&quot;, &quot;The $1 test (5 years): $12.66 of market value per $1 retained&quot;, &quot;Return on retained earnings: 11%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: Negative equity&quot;, &quot;Return on invested capital: 10 of 10 years (latest 27%)&quot;, &quot;Gross margin: Not reported&quot;, &quot;Net profit margin: 28%&quot;, &quot;Capital spending / net income: 35%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 3&quot;, &quot;Years of earnings to repay debt: 4.8 years&quot;, &quot;Debt / equity: Negative equity&quot;, &quot;Interest coverage: 7.8x&quot;, &quot;Current ratio: 0.95&quot;, &quot;Share count: -24% over 10 years&quot;, &quot;The $1 test (5 years): $3.76 of market value per $1 retained&quot;, &quot;Return on retained earnings: 25%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 10 of 10 years (latest 43%)&quot;, &quot;Return on invested capital: 10 of 10 years (latest 16%)&quot;, &quot;Gross margin: 55%&quot;, &quot;Net profit margin: 10%&quot;, &quot;Capital spending / net income: 58%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 4&quot;, &quot;Years of earnings to repay debt: 6.0 years&quot;, &quot;Debt / equity: 2.41&quot;, &quot;Interest coverage: 10.3x&quot;, &quot;Current ratio: 0.85&quot;, &quot;Share count: -8% over 10 years&quot;, &quot;The $1 test (5 years): $-0.46 of market value per $1 retained&quot;, &quot;Return on retained earnings: 12%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 7 of 10 years (latest 23%)&quot;, &quot;Return on invested capital: 10 of 10 years (latest 18%)&quot;, &quot;Gross margin: 25%&quot;, &quot;Net profit margin: 2%&quot;, &quot;Capital spending / net income: 112%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 5&quot;, &quot;Years of earnings to repay debt: 2.0 years&quot;, &quot;Debt / equity: 0.45&quot;, &quot;Interest coverage: 12.9x&quot;, &quot;Current ratio: 0.79&quot;, &quot;Share count: -17% over 10 years&quot;, &quot;The $1 test (5 years): $11.21 of market value per $1 retained&quot;, &quot;Return on retained earnings: 19%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 5 of 5 years (latest 342%)&quot;, &quot;Return on invested capital: 10 of 10 years (latest 32%)&quot;, &quot;Gross margin: 33%&quot;, &quot;Net profit margin: 7%&quot;, &quot;Capital spending / net income: 32%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 4&quot;, &quot;Years of earnings to repay debt: 6.0 years&quot;, &quot;Debt / equity: Negative equity&quot;, &quot;Interest coverage: 7.2x&quot;, &quot;Current ratio: 1.08&quot;, &quot;Share count: -40% over 10 years&quot;, &quot;The $1 test (5 years): $1.01 of market value per $1 retained&quot;, &quot;Return on retained earnings: 10%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 5 of 10 years (latest -0%)&quot;, &quot;Return on invested capital: 6 of 10 years (latest -1%)&quot;, &quot;Gross margin: 56%&quot;, &quot;Net profit margin: 16%&quot;, &quot;Capital spending / net income: 94%&quot;, &quot;Earnings consistency: Down over 10 years; fell in 6&quot;, &quot;Years of earnings to repay debt: Loss in the latest year&quot;, &quot;Debt / equity: 0.41&quot;, &quot;Interest coverage: -2.0x&quot;, &quot;Current ratio: 2.02&quot;, &quot;Share count: -7% over 10 years&quot;, &quot;The $1 test (5 years): nan&quot;, &quot;Return on retained earnings: nan&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 5 of 10 years (latest 10%)&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Earnings consistency: Up over 10 years; fell in 3&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;, &quot;Share count: -32% over 10 years&quot;, &quot;The $1 test (5 years): $1.67 of market value per $1 retained&quot;, &quot;Return on retained earnings: 17%&quot;, &quot;Return on assets: 0.86%&quot;, &quot;Book value per share growth: 5.7% a year&quot;], [&quot;Return on equity: 10 of 10 years (latest 40%)&quot;, &quot;Return on invested capital: 10 of 10 years (latest 16%)&quot;, &quot;Gross margin: Not reported&quot;, &quot;Net profit margin: 28%&quot;, &quot;Capital spending / net income: 54%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 4&quot;, &quot;Years of earnings to repay debt: 4.5 years&quot;, &quot;Debt / equity: 1.72&quot;, &quot;Interest coverage: 7.5x&quot;, &quot;Current ratio: 0.91&quot;, &quot;Share count: -31% over 10 years&quot;, &quot;The $1 test (5 years): $-0.13 of market value per $1 retained&quot;, &quot;Return on retained earnings: 14%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 1 of 10 years (latest -13%)&quot;, &quot;Return on invested capital: 0 of 10 years (latest -7%)&quot;, &quot;Gross margin: 34%&quot;, &quot;Net profit margin: 8%&quot;, &quot;Capital spending / net income: 38%&quot;, &quot;Earnings consistency: Down over 10 years; fell in 4&quot;, &quot;Years of earnings to repay debt: Loss in the latest year&quot;, &quot;Debt / equity: 0.51&quot;, &quot;Interest coverage: -4.9x&quot;, &quot;Current ratio: 1.15&quot;, &quot;Share count: +1% over 10 years&quot;, &quot;The $1 test (5 years): nan&quot;, &quot;Return on retained earnings: nan&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 3 of 10 years (latest -20%)&quot;, &quot;Return on invested capital: 7 of 10 years (latest -37%)&quot;, &quot;Gross margin: 15%&quot;, &quot;Net profit margin: 2%&quot;, &quot;Capital spending / net income: 152%&quot;, &quot;Earnings consistency: Down over 10 years; fell in 6&quot;, &quot;Years of earnings to repay debt: Loss in the latest year&quot;, &quot;Debt / equity: nan&quot;, &quot;Interest coverage: -7.3x&quot;, &quot;Current ratio: 1.07&quot;, &quot;Share count: -1% over 10 years&quot;, &quot;The $1 test (5 years): $4.02 of market value per $1 retained&quot;, &quot;Return on retained earnings: -162%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;], [&quot;Return on equity: 3 of 10 years (latest 5%)&quot;, &quot;Return on invested capital: 2 of 10 years (latest 5%)&quot;, &quot;Gross margin: 87%&quot;, &quot;Net profit margin: 10%&quot;, &quot;Capital spending / net income: 124%&quot;, &quot;Earnings consistency: Up over 10 years; fell in 5&quot;, &quot;Years of earnings to repay debt: 13.3 years&quot;, &quot;Debt / equity: 0.59&quot;, &quot;Interest coverage: 3.9x&quot;, &quot;Current ratio: 0.94&quot;, &quot;Share count: +31% over 10 years&quot;, &quot;The $1 test (5 years): $1.34 of market value per $1 retained&quot;, &quot;Return on retained earnings: 122%&quot;, &quot;Not applicable&quot;, &quot;Not applicable&quot;]], &quot;extremes&quot;: false, &quot;legendTicks&quot;: [&quot;Fail&quot;, &quot;&quot;, &quot;Pass&quot;], &quot;missingLabel&quot;: &quot;Not applicable&quot;, &quot;height&quot;: 854};
 const KIND = &quot;heatmap&quot;;
 
 function loadD3(urls, done) {
@@ -10311,11 +10309,11 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>JPMorgan Chase</td>
       <td>Wonderful company, wait for a better price</td>
       <td>7 of 7</td>
-      <td>308.22</td>
+      <td>305.17</td>
       <td>239.02</td>
       <td>155.37</td>
       <td>-22.00</td>
-      <td>12.90</td>
+      <td>12.80</td>
       <td>2.20</td>
       <td>170.71</td>
       <td>Overvalued: pass</td>
@@ -10327,13 +10325,13 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Microsoft</td>
       <td>Wonderful company, wait for a better price</td>
       <td>13 of 13</td>
-      <td>462.17</td>
+      <td>454.86</td>
       <td>349.66</td>
       <td>227.28</td>
-      <td>-24.00</td>
-      <td>24.10</td>
-      <td>7.30</td>
-      <td>320.97</td>
+      <td>-23.00</td>
+      <td>23.80</td>
+      <td>7.20</td>
+      <td>320.98</td>
       <td>Overvalued: pass</td>
       <td>Pass: fails Graham's tests and his price limits</td>
       <td>Not held</td>
@@ -10343,11 +10341,11 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Alphabet</td>
       <td>Wonderful company, wait for a better price</td>
       <td>12 of 13</td>
-      <td>282.05</td>
+      <td>279.02</td>
       <td>198.66</td>
       <td>129.13</td>
-      <td>-30.00</td>
-      <td>14.70</td>
+      <td>-29.00</td>
+      <td>14.60</td>
       <td>5.10</td>
       <td>194.71</td>
       <td>Overvalued: pass</td>
@@ -10359,12 +10357,12 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>NVIDIA</td>
       <td>Wonderful company, wait for a better price</td>
       <td>12 of 13</td>
-      <td>136.67</td>
+      <td>134.91</td>
       <td>72.91</td>
       <td>47.39</td>
-      <td>-47.00</td>
-      <td>14.70</td>
-      <td>12.40</td>
+      <td>-46.00</td>
+      <td>14.50</td>
+      <td>12.20</td>
       <td>137.46</td>
       <td>Fairly valued: no edge</td>
       <td>Sound company, too expensive for Graham</td>
@@ -10375,13 +10373,13 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Mastercard</td>
       <td>Wonderful company, wait for a better price</td>
       <td>11 of 12</td>
-      <td>676.52</td>
+      <td>663.99</td>
       <td>353.58</td>
       <td>229.82</td>
-      <td>-48.00</td>
-      <td>35.40</td>
-      <td>87.80</td>
-      <td>509.73</td>
+      <td>-47.00</td>
+      <td>34.70</td>
+      <td>86.10</td>
+      <td>509.76</td>
       <td>Overvalued: pass</td>
       <td>Pass: fails Graham's tests and his price limits</td>
       <td>Sold out</td>
@@ -10391,12 +10389,12 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>American Express</td>
       <td>Wonderful company, wait for a better price</td>
       <td>6 of 7</td>
-      <td>301.47</td>
+      <td>298.30</td>
       <td>210.53</td>
       <td>136.85</td>
-      <td>-30.00</td>
-      <td>17.00</td>
-      <td>5.70</td>
+      <td>-29.00</td>
+      <td>16.80</td>
+      <td>5.60</td>
       <td>112.08</td>
       <td>Overvalued: pass</td>
       <td>Sound company, too expensive for Graham</td>
@@ -10407,13 +10405,13 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Johnson &amp; Johnson</td>
       <td>Wonderful company at a fair price</td>
       <td>11 of 13</td>
-      <td>257.93</td>
+      <td>256.79</td>
       <td>274.02</td>
       <td>178.11</td>
-      <td>6.00</td>
-      <td>39.20</td>
+      <td>7.00</td>
+      <td>39.00</td>
       <td>7.70</td>
-      <td>94.13</td>
+      <td>94.14</td>
       <td>Overvalued: pass</td>
       <td>Pass: fails Graham's tests and his price limits</td>
       <td>Sold out</td>
@@ -10423,13 +10421,13 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Meta Platforms</td>
       <td>Wonderful company, wait for a better price</td>
       <td>11 of 13</td>
-      <td>705.19</td>
+      <td>694.80</td>
       <td>501.40</td>
       <td>325.91</td>
-      <td>-29.00</td>
-      <td>24.10</td>
-      <td>6.70</td>
-      <td>642.84</td>
+      <td>-28.00</td>
+      <td>23.70</td>
+      <td>6.60</td>
+      <td>642.87</td>
       <td>Fairly valued: no edge</td>
       <td>Sound company, too expensive for Graham</td>
       <td>Not held</td>
@@ -10439,12 +10437,12 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Coca-Cola</td>
       <td>Wonderful company, wait for a better price</td>
       <td>11 of 13</td>
-      <td>94.11</td>
+      <td>93.36</td>
       <td>60.90</td>
       <td>39.58</td>
       <td>-35.00</td>
-      <td>27.80</td>
-      <td>10.90</td>
+      <td>27.50</td>
+      <td>10.80</td>
       <td>29.05</td>
       <td>Overvalued: pass</td>
       <td>Pass: fails Graham's tests and his price limits</td>
@@ -10455,13 +10453,13 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Moody's</td>
       <td>Wonderful company, wait for a better price</td>
       <td>11 of 13</td>
-      <td>480.68</td>
+      <td>474.08</td>
       <td>287.71</td>
       <td>187.02</td>
-      <td>-40.00</td>
-      <td>29.30</td>
-      <td>25.50</td>
-      <td>234.75</td>
+      <td>-39.00</td>
+      <td>28.90</td>
+      <td>25.10</td>
+      <td>234.77</td>
       <td>Overvalued: pass</td>
       <td>Pass: fails Graham's tests and his price limits</td>
       <td>Held, unchanged</td>
@@ -10471,12 +10469,12 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Apple</td>
       <td>Wonderful company, wait for a better price</td>
       <td>11 of 13</td>
-      <td>339.98</td>
+      <td>336.20</td>
       <td>184.99</td>
       <td>120.25</td>
-      <td>-46.00</td>
-      <td>37.90</td>
-      <td>44.60</td>
+      <td>-45.00</td>
+      <td>37.40</td>
+      <td>44.20</td>
       <td>114.78</td>
       <td>Overvalued: pass</td>
       <td>Pass: fails Graham's tests and his price limits</td>
@@ -10487,13 +10485,13 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Visa</td>
       <td>Wonderful company, wait for a better price</td>
       <td>9 of 11</td>
-      <td>443.11</td>
-      <td>298.31</td>
-      <td>193.90</td>
+      <td>434.08</td>
+      <td>292.23</td>
+      <td>189.95</td>
       <td>-33.00</td>
       <td>32.20</td>
       <td>21.00</td>
-      <td>363.74</td>
+      <td>356.32</td>
       <td>Fairly valued: no edge</td>
       <td>Pass: fails Graham's tests and his price limits</td>
       <td>Sold out</td>
@@ -10503,12 +10501,12 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Costco</td>
       <td>Wonderful company, wait for a better price</td>
       <td>10 of 13</td>
-      <td>1,053.83</td>
+      <td>1,046.35</td>
       <td>447.53</td>
       <td>290.89</td>
-      <td>-58.00</td>
-      <td>48.10</td>
-      <td>19.60</td>
+      <td>-57.00</td>
+      <td>47.70</td>
+      <td>19.50</td>
       <td>289.05</td>
       <td>Overvalued: pass</td>
       <td>Pass: fails Graham's tests and his price limits</td>
@@ -10519,13 +10517,13 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Adobe</td>
       <td>Cheap, but is the moat real?</td>
       <td>9 of 13</td>
-      <td>201.79</td>
+      <td>200.06</td>
       <td>362.62</td>
       <td>235.70</td>
-      <td>80.00</td>
-      <td>11.30</td>
-      <td>6.80</td>
-      <td>319.13</td>
+      <td>81.00</td>
+      <td>11.20</td>
+      <td>6.70</td>
+      <td>319.16</td>
       <td>Undervalued: buy</td>
       <td>Pass: fails Graham's tests and his price limits</td>
       <td>Not held</td>
@@ -10535,12 +10533,12 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Procter &amp; Gamble</td>
       <td>Pass: mixed quality, full price</td>
       <td>9 of 13</td>
-      <td>173.85</td>
+      <td>172.44</td>
       <td>105.04</td>
       <td>68.28</td>
-      <td>-40.00</td>
-      <td>26.20</td>
-      <td>7.60</td>
+      <td>-39.00</td>
+      <td>26.00</td>
+      <td>7.50</td>
       <td>75.21</td>
       <td>Overvalued: pass</td>
       <td>Pass: fails Graham's tests and his price limits</td>
@@ -10551,13 +10549,13 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Amazon</td>
       <td>Pass: mixed quality, full price</td>
       <td>9 of 13</td>
-      <td>271.84</td>
+      <td>267.89</td>
       <td>125.72</td>
       <td>81.72</td>
-      <td>-54.00</td>
-      <td>22.00</td>
+      <td>-53.00</td>
+      <td>21.70</td>
       <td>4.80</td>
-      <td>63.12</td>
+      <td>63.13</td>
       <td>Overvalued: pass</td>
       <td>Pass: fails Graham's tests and his price limits</td>
       <td>Sold out</td>
@@ -10567,13 +10565,13 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Texas Instruments</td>
       <td>Pass: mixed quality, full price</td>
       <td>9 of 13</td>
-      <td>287.08</td>
+      <td>282.25</td>
       <td>109.57</td>
       <td>71.22</td>
-      <td>-62.00</td>
-      <td>37.20</td>
-      <td>13.80</td>
-      <td>65.56</td>
+      <td>-61.00</td>
+      <td>36.60</td>
+      <td>13.50</td>
+      <td>65.57</td>
       <td>Overvalued: pass</td>
       <td>Pass: fails Graham's tests and his price limits</td>
       <td>Not held</td>
@@ -10583,11 +10581,11 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Nike</td>
       <td>No clear edge</td>
       <td>8 of 12</td>
-      <td>32.47</td>
+      <td>32.26</td>
       <td>42.84</td>
       <td>27.85</td>
-      <td>32.00</td>
-      <td>17.00</td>
+      <td>33.00</td>
+      <td>16.90</td>
       <td>3.10</td>
       <td>35.25</td>
       <td>Modestly undervalued: lean buy</td>
@@ -10599,13 +10597,13 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Hershey</td>
       <td>No clear edge</td>
       <td>8 of 12</td>
-      <td>175.74</td>
-      <td>210.07</td>
-      <td>136.55</td>
+      <td>175.78</td>
+      <td>210.12</td>
+      <td>136.58</td>
       <td>20.00</td>
       <td>18.70</td>
       <td>6.90</td>
-      <td>165.92</td>
+      <td>165.96</td>
       <td>Fairly valued: no edge</td>
       <td>Pass: fails Graham's tests and his price limits</td>
       <td>Not held</td>
@@ -10615,7 +10613,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Chubb</td>
       <td>Pass: mixed quality, full price</td>
       <td>4 of 6</td>
-      <td>364.23</td>
+      <td>363.90</td>
       <td>291.32</td>
       <td>189.36</td>
       <td>-20.00</td>
@@ -10631,13 +10629,13 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Chevron</td>
       <td>No clear edge</td>
       <td>8 of 13</td>
-      <td>213.12</td>
+      <td>214.16</td>
       <td>245.55</td>
       <td>159.61</td>
       <td>15.00</td>
-      <td>15.60</td>
+      <td>15.70</td>
       <td>2.20</td>
-      <td>190.15</td>
+      <td>190.14</td>
       <td>Fairly valued: no edge</td>
       <td>Pass: fails Graham's tests and his price limits</td>
       <td>Held, buying and selling</td>
@@ -10647,13 +10645,13 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Home Depot</td>
       <td>No clear edge</td>
       <td>8 of 13</td>
-      <td>324.49</td>
+      <td>318.20</td>
       <td>328.63</td>
       <td>213.61</td>
-      <td>1.00</td>
-      <td>22.50</td>
-      <td>17.80</td>
-      <td>185.75</td>
+      <td>3.00</td>
+      <td>22.10</td>
+      <td>17.50</td>
+      <td>185.82</td>
       <td>Overvalued: pass</td>
       <td>Pass: fails Graham's tests and his price limits</td>
       <td>Not held</td>
@@ -10663,12 +10661,12 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Colgate-Palmolive</td>
       <td>Pass: mixed quality, full price</td>
       <td>8 of 13</td>
-      <td>94.20</td>
+      <td>93.98</td>
       <td>46.87</td>
       <td>30.46</td>
       <td>-50.00</td>
-      <td>36.70</td>
-      <td>261.60</td>
+      <td>36.60</td>
+      <td>261.00</td>
       <td>45.53</td>
       <td>Overvalued: pass</td>
       <td>Pass: fails Graham's tests and his price limits</td>
@@ -10677,15 +10675,15 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
     <tr>
       <td>ORCL</td>
       <td>Oracle</td>
-      <td>Pass: mixed quality, full price</td>
+      <td>No clear edge</td>
       <td>7 of 12</td>
-      <td>113.42</td>
+      <td>110.29</td>
       <td>112.13</td>
       <td>72.88</td>
-      <td>-1.00</td>
-      <td>19.40</td>
-      <td>4.30</td>
-      <td>41.75</td>
+      <td>2.00</td>
+      <td>18.80</td>
+      <td>4.20</td>
+      <td>41.80</td>
       <td>Overvalued: pass</td>
       <td>Pass: fails Graham's tests and his price limits</td>
       <td>Sold out</td>
@@ -10695,13 +10693,13 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>McDonald's</td>
       <td>Pass: mixed quality, full price</td>
       <td>6 of 11</td>
-      <td>288.72</td>
+      <td>286.77</td>
       <td>248.46</td>
       <td>161.50</td>
-      <td>-14.00</td>
-      <td>22.80</td>
+      <td>-13.00</td>
+      <td>22.70</td>
       <td></td>
-      <td>165.33</td>
+      <td>165.35</td>
       <td>Overvalued: pass</td>
       <td>Pass: fails Graham's tests and his price limits</td>
       <td>Not held</td>
@@ -10711,7 +10709,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>PepsiCo</td>
       <td>Pass: mixed quality, full price</td>
       <td>7 of 13</td>
-      <td>138.78</td>
+      <td>138.98</td>
       <td>119.11</td>
       <td>77.42</td>
       <td>-14.00</td>
@@ -10727,11 +10725,11 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Walmart</td>
       <td>Pass: mixed quality, full price</td>
       <td>7 of 13</td>
-      <td>123.30</td>
+      <td>122.96</td>
       <td>42.96</td>
       <td>27.92</td>
       <td>-65.00</td>
-      <td>47.10</td>
+      <td>46.90</td>
       <td>9.80</td>
       <td>36.99</td>
       <td>Overvalued: pass</td>
@@ -10743,13 +10741,13 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Lowe's</td>
       <td>Pass: fails most tests</td>
       <td>6 of 13</td>
-      <td>215.55</td>
+      <td>211.93</td>
       <td>301.72</td>
       <td>196.12</td>
-      <td>40.00</td>
-      <td>18.10</td>
+      <td>42.00</td>
+      <td>17.80</td>
       <td></td>
-      <td>90.36</td>
+      <td>90.42</td>
       <td>Overvalued: pass</td>
       <td>Pass: fails Graham's tests and his price limits</td>
       <td>Not held</td>
@@ -10759,7 +10757,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Intel</td>
       <td>Pass: fails most tests</td>
       <td>5 of 11</td>
-      <td>56.57</td>
+      <td>55.52</td>
       <td></td>
       <td></td>
       <td></td>
@@ -10775,11 +10773,11 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Bank of America</td>
       <td>Pass: fails most tests</td>
       <td>3 of 7</td>
-      <td>46.70</td>
+      <td>46.37</td>
       <td>40.27</td>
       <td>26.18</td>
-      <td>-14.00</td>
-      <td>11.10</td>
+      <td>-13.00</td>
+      <td>11.00</td>
       <td>1.10</td>
       <td>41.91</td>
       <td>Overvalued: pass</td>
@@ -10791,13 +10789,13 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Union Pacific</td>
       <td>Pass: fails most tests</td>
       <td>5 of 12</td>
-      <td>291.18</td>
+      <td>288.13</td>
       <td>176.84</td>
       <td>114.95</td>
       <td>-39.00</td>
-      <td>22.70</td>
-      <td>7.90</td>
-      <td>127.87</td>
+      <td>22.50</td>
+      <td>7.80</td>
+      <td>127.90</td>
       <td>Overvalued: pass</td>
       <td>Pass: fails Graham's tests and his price limits</td>
       <td>Not held</td>
@@ -10807,13 +10805,13 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Kraft Heinz</td>
       <td>Pass: fails most tests</td>
       <td>3 of 11</td>
-      <td>23.98</td>
+      <td>23.96</td>
       <td></td>
       <td></td>
       <td></td>
       <td></td>
       <td>0.80</td>
-      <td>-3.40</td>
+      <td>-3.41</td>
       <td>Equity worth nothing on this story</td>
       <td>Pass: fails Graham's tests and his price limits</td>
       <td>Held, unchanged</td>
@@ -10823,10 +10821,10 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Ford Motor</td>
       <td>Pass: fails most tests</td>
       <td>3 of 12</td>
-      <td>12.43</td>
+      <td>12.32</td>
       <td>7.13</td>
       <td>4.64</td>
-      <td>-43.00</td>
+      <td>-42.00</td>
       <td></td>
       <td>1.40</td>
       <td>-5.75</td>
@@ -10839,11 +10837,11 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Occidental Petroleum</td>
       <td>Pass: fails most tests</td>
       <td>3 of 13</td>
-      <td>52.84</td>
+      <td>53.06</td>
       <td>47.86</td>
       <td>31.11</td>
-      <td>-9.00</td>
-      <td>7.10</td>
+      <td>-10.00</td>
+      <td>7.20</td>
       <td>1.20</td>
       <td>27.86</td>
       <td>Overvalued: pass</td>
@@ -10851,7 +10849,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Held, unchanged</td>
     </tr>
   </tbody>
-</table></div></section><section class="pane"><h3>What Buffett&#x27;s company owns</h3><div class="cap"><p>From Berkshire Hathaway&#x27;s 13F filings with the SEC, 2013Q2 to 2026Q3 (holdings on September 30, 2026). A 13F lists U.S.-listed stocks at quarter end and is filed up to 45 days later, so it shows what Berkshire owned then, not today. It leaves out cash, Treasury bills, wholly owned businesses, and stocks listed abroad (such as its Japanese trading houses). Values are at quarter-end prices.</p></div><div class="cols"><div class="col"><div class="metric"><div class="ml">Portfolio value, 2026Q3</div><div class="mv">$304.2B</div></div></div><div class="col"><div class="metric"><div class="ml">Stocks held</div><div class="mv">30</div><div class="delta pos">Top 5 are 68% of the portfolio</div></div></div><div class="col"><div class="metric"><div class="ml">Stocks sold / bought in 2026Q3</div><div class="mv">6 / 5</div><div class="delta pos">1 new, 0 sold out</div></div></div><div class="col"><div class="metric"><div class="ml">Never trimmed (3+ years held)</div><div class="mv">8</div><div class="delta pos">American Express, Coca-Cola, Occidental Petroleum</div></div></div></div><div class="md"><p><b>Holdings at the end of 2026Q3</b></p></div><iframe loading="lazy" allowtransparency="true" style="height:558px" srcdoc="&lt;!DOCTYPE html&gt;
+</table></div></section><section class="pane"><h3>What Buffett&#x27;s company owns</h3><div class="cap"><p>From Berkshire Hathaway's 13F filings with the SEC, 2013Q2 to 2026Q3 (holdings on September 30, 2026). A 13F lists U.S.-listed stocks at quarter end and is filed up to 45 days later, so it shows what Berkshire owned then, not today. It leaves out cash, Treasury bills, wholly owned businesses, and stocks listed abroad (such as its Japanese trading houses). Values are at quarter-end prices.</p></div><div class="cols"><div class="col"><div class="metric"><div class="ml">Portfolio value, 2026Q3</div><div class="mv">$304.2B</div></div></div><div class="col"><div class="metric"><div class="ml">Stocks held</div><div class="mv">30</div><div class="delta pos">Top 5 are 68% of the portfolio</div></div></div><div class="col"><div class="metric"><div class="ml">Stocks sold / bought in 2026Q3</div><div class="mv">6 / 5</div><div class="delta pos">1 new, 0 sold out</div></div></div><div class="col"><div class="metric"><div class="ml">Never trimmed (3+ years held)</div><div class="mv">8</div><div class="delta pos">American Express, Coca-Cola, Occidental Petroleum</div></div></div></div><div class="md"><p><strong>Holdings at the end of 2026Q3</strong></p></div><iframe loading="lazy" allowtransparency="true" style="height:558px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html style=&quot;color-scheme:dark&quot;&gt;&lt;head&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: dark; color: #F4F4F4;
@@ -11702,7 +11700,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>Search it above</td>
     </tr>
   </tbody>
-</table></div><div class="md"><p><b>Every stock held and sold (30 held now, 60 sold)</b></p></div><div class="cap"><p>One row for every stock Berkshire held in this period, however small. Blue cells are quarters it was held, with its percent of the portfolio inside; an orange &quot;Sold&quot; cell is the quarter it was sold completely; empty cells are quarters it was not held. Stocks held now come first, by size, then sold stocks, most recent sale first. Positions bought before the 13F data begins show the year Berkshire first bought them (Coca-Cola 1988, American Express 1991, Moody&#x27;s 2000). For example, Domino&#x27;s Pizza never reached 1% of the portfolio, so it appears here but not in the heat maps below.</p></div><iframe loading="lazy" allowtransparency="true" style="height:2094px" srcdoc="&lt;!DOCTYPE html&gt;
+</table></div><div class="md"><p><strong>Every stock held and sold (30 held now, 60 sold)</strong></p></div><div class="cap"><p>One row for every stock Berkshire held in this period, however small. Blue cells are quarters it was held, with its percent of the portfolio inside; an orange "Sold" cell is the quarter it was sold completely; empty cells are quarters it was not held. Stocks held now come first, by size, then sold stocks, most recent sale first. Positions bought before the 13F data begins show the year Berkshire first bought them (Coca-Cola 1988, American Express 1991, Moody's 2000). For example, Domino's Pizza never reached 1% of the portfolio, so it appears here but not in the heat maps below.</p></div><iframe loading="lazy" allowtransparency="true" style="height:2094px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html style=&quot;color-scheme:dark&quot;&gt;&lt;head&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: dark; color: #F4F4F4;
@@ -12176,7 +12174,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
   setInterval(render, 500);
 });
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
-"></iframe><div class="md"><p><b>Share of the portfolio, quarter by quarter</b></p></div><div class="cap"><p>Each cell is the stock&#x27;s percent of Berkshire&#x27;s 13F portfolio at quarter end. Darker blue is a bigger position; empty cells are quarters it was not held. Shares can stay the same while the percent moves with the stock price.</p></div><iframe loading="lazy" allowtransparency="true" style="height:972px" srcdoc="&lt;!DOCTYPE html&gt;
+"></iframe><div class="md"><p><strong>Share of the portfolio, quarter by quarter</strong></p></div><div class="cap"><p>Each cell is the stock's percent of Berkshire's 13F portfolio at quarter end. Darker blue is a bigger position; empty cells are quarters it was not held. Shares can stay the same while the percent moves with the stock price.</p></div><iframe loading="lazy" allowtransparency="true" style="height:972px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html style=&quot;color-scheme:dark&quot;&gt;&lt;head&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: dark; color: #F4F4F4;
@@ -12650,7 +12648,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
   setInterval(render, 500);
 });
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
-"></iframe><div class="md"><p><b>Buying and selling, quarter by quarter</b></p></div><div class="cap"><p>Change in the number of shares held from the quarter before, in percent (stock splits are not counted as purchases). Blue cells are purchases, orange cells are sales; &quot;New&quot; is a new position and &quot;Out&quot; a stock sold completely.</p></div><iframe loading="lazy" allowtransparency="true" style="height:972px" srcdoc="&lt;!DOCTYPE html&gt;
+"></iframe><div class="md"><p><strong>Buying and selling, quarter by quarter</strong></p></div><div class="cap"><p>Change in the number of shares held from the quarter before, in percent (stock splits are not counted as purchases). Blue cells are purchases, orange cells are sales; "New" is a new position and "Out" a stock sold completely.</p></div><iframe loading="lazy" allowtransparency="true" style="height:972px" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html style=&quot;color-scheme:dark&quot;&gt;&lt;head&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;style&gt;
   html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: dark; color: #F4F4F4;
@@ -13124,7 +13122,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
   setInterval(render, 500);
 });
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
-"></iframe><div class="md"><p><b>Held steadily</b></p></div><div class="cap"><p>Current holdings by how long the share count has gone without a sale. Coca-Cola and American Express shares have not changed since before 2013Q2, the first 13F in this data.</p></div><div class="tbl"><table class="dataframe">
+"></iframe><div class="md"><p><strong>Held steadily</strong></p></div><div class="cap"><p>Current holdings by how long the share count has gone without a sale. Coca-Cola and American Express shares have not changed since before 2013Q2, the first 13F in this data.</p></div><div class="tbl"><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
       <th>Company</th>
@@ -13408,7 +13406,7 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>78%</td>
     </tr>
   </tbody>
-</table></div><div class="md"><p><b>Every trim and sale</b></p></div><div class="tbl"><table class="dataframe">
+</table></div><div class="md"><p><strong>Every trim and sale</strong></p></div><div class="tbl"><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
       <th>Quarter</th>
@@ -17283,16 +17281,12 @@ loadD3([&quot;https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js&quot;, &quot;
       <td>0.01</td>
     </tr>
   </tbody>
-</table></div><div class="cap"><p>Approximate value sold uses the quarter-end price; the actual sale prices are not reported.</p></div></section><section class="pane"><div class="md"><p>
-### The four questions
-
-Buffett asks whether a business is <b>good</b> (a durable competitive advantage), <b>soundly financed</b>,
-<b>run for its owners</b>, and <b>sensibly priced</b>. The first three become yes-or-no tests on ten years of
-10-K figures; the fourth becomes an intrinsic value estimate with a margin of safety.
-
-### Tests for operating companies
-
-| Group | Test | Passes when |
+</table></div><div class="cap"><p>Approximate value sold uses the quarter-end price; the actual sale prices are not reported.</p></div></section><section class="pane"><div class="md"><h3>The four questions</h3>
+<p>Buffett asks whether a business is <strong>good</strong> (a durable competitive advantage), <strong>soundly financed</strong>,
+<strong>run for its owners</strong>, and <strong>sensibly priced</strong>. The first three become yes-or-no tests on ten years of
+10-K figures; the fourth becomes an intrinsic value estimate with a margin of safety.</p>
+<h3>Tests for operating companies</h3>
+<p>| Group | Test | Passes when |
 | --- | --- | --- |
 | Moat | Return on equity | 15% or more in 8 of 10 years |
 | Moat | Return on invested capital | 12% or more in 8 of 10 years (after-tax operating profit / debt plus equity minus cash) |
@@ -17306,58 +17300,49 @@ Buffett asks whether a business is <b>good</b> (a durable competitive advantage)
 | Financial strength | Current ratio | 1.0 or more |
 | Management | Share count | Flat or falling over 10 years (up to 2% allowed) |
 | Management | The $1 test | Market value rose at least $1 for each $1 of earnings kept over 5 years (1984 letter) |
-| Management | Return on retained earnings | EPS growth / retained EPS over 5 years at least 12% |
-
-<b>Banks and insurers</b> keep return on equity (10% or more), add return on assets
+| Management | Return on retained earnings | EPS growth / retained EPS over 5 years at least 12% |</p>
+<p><strong>Banks and insurers</strong> keep return on equity (10% or more), add return on assets
 for banks (1% or more) and book value per share growth (6% a
-year or more), and drop the margin, capital-spending, and debt tests.
-
-<b>Quality grade.</b> Strong: 75% or more of the applicable tests pass. Mixed:
-50% to 75%. Weak: below 50%.
-
-### Intrinsic value
-
-- <b>Owner earnings</b> (1986 letter): net income + depreciation and amortization - maintenance capital
+year or more), and drop the margin, capital-spending, and debt tests.</p>
+<p><strong>Quality grade.</strong> Strong: 75% or more of the applicable tests pass. Mixed:
+50% to 75%. Weak: below 50%.</p>
+<h3>Intrinsic value</h3>
+<ul>
+<li><strong>Owner earnings</strong> (1986 letter): net income + depreciation and amortization - maintenance capital
   spending. Maintenance spending is not reported; by default spending up to the depreciation charge
-  counts as maintenance and the rest as growth investment.
-- <b>Discounted value:</b> the 3-year average owner earnings per share grows at the historical rate
+  counts as maintenance and the rest as growth investment.</li>
+<li><strong>Discounted value:</strong> the 3-year average owner earnings per share grows at the historical rate
   (the lower of owner-earnings and EPS growth, between -5% and 12%)
   for five years, fades to 3% by year 10, then grows at 3%
   forever, all discounted at 10% a year. Bear and bull cases move the growth rate down
-  and up by half (at least two points).
-- <b>Banks and insurers:</b> justified price-to-book, (ROE - 3%) / (10% -
-  3%), times book value per share.
-- <b>Price ratios</b> (P/E, P/B, earnings yield, Graham number) use the trailing twelve months&#x27; earnings and the
+  and up by half (at least two points).</li>
+<li><strong>Banks and insurers:</strong> justified price-to-book, (ROE - 3%) / (10% -
+  3%), times book value per share.</li>
+<li><strong>Price ratios</strong> (P/E, P/B, earnings yield, Graham number) use the trailing twelve months' earnings and the
   latest balance sheet from the 10-Q reports filed since the 10-K, as quote services do; intrinsic value and the
-  tests use the 10-K figures.
-- <b>Cross-checks:</b> earnings yield against the 10-year Treasury, the Graham number
+  tests use the 10-K figures.</li>
+<li><strong>Cross-checks:</strong> earnings yield against the 10-year Treasury, the Graham number
   (square root of 22.5 x EPS x book value per share), price-to-book against the level
-  return on equity justifies, and the equity-bond method from *Buffettology* (book value grows at ROE x
-  share retained for 10 years, priced at the company&#x27;s median P/E capped at 25).
-
-### Margin of safety and the market
-
-The buy-below price is intrinsic value minus a margin of safety that depends on the Buffett Indicator:
-
-| Market reading | Buffett Indicator | Margin of safety |
+  return on equity justifies, and the equity-bond method from <em>Buffettology</em> (book value grows at ROE x
+  share retained for 10 years, priced at the company's median P/E capped at 25).</li>
+</ul>
+<h3>Margin of safety and the market</h3>
+<p>The buy-below price is intrinsic value minus a margin of safety that depends on the Buffett Indicator:</p>
+<p>| Market reading | Buffett Indicator | Margin of safety |
 | --- | --- | --- |
 | Significantly undervalued | up to 50% | 15% |
 | Modestly undervalued | up to 75% | 20% |
 | Fair value | up to 90% | 25% |
 | Modestly overvalued | up to 115% | 30% |
-| Significantly overvalued | above 115% | 35% |
-
-### The verdict
-
-| | Below buy-below price | Fair price | Expensive |
+| Significantly overvalued | above 115% | 35% |</p>
+<h3>The verdict</h3>
+<p>| | Below buy-below price | Fair price | Expensive |
 | --- | --- | --- | --- |
 | Strong | Wonderful company at a good price | Wonderful company at a fair price | Wonderful company, wait for a better price |
 | Mixed | Cheap, but is the moat real? | No clear edge | Pass: mixed quality, full price |
-| Weak | Value trap risk | Pass: fails most tests | Pass: fails most tests |
-
-### Benjamin Graham&#x27;s tests (Graham view tab)
-
-| Investor | Test | Passes when |
+| Weak | Value trap risk | Pass: fails most tests | Pass: fails most tests |</p>
+<h3>Benjamin Graham's tests (Graham view tab)</h3>
+<p>| Investor | Test | Passes when |
 | --- | --- | --- |
 | Defensive | Size | Annual sales of $1.0B or more |
 | Defensive | Financial condition | Current ratio 2 or more and long-term debt no more than working capital (not for banks and insurers) |
@@ -17370,25 +17355,19 @@ The buy-below price is intrinsic value minus a margin of safety that depends on 
 | Enterprising | Earnings stability | No loss in 5 years |
 | Enterprising | Dividend | Some current dividend |
 | Enterprising | Earnings growth | EPS above 5 years earlier |
-| Enterprising | Price | Under 120% of net tangible assets per share |
-
-<b>Value:</b> EPS x (8.5 + 2g) x 4.4 / Aaa bond yield, buy below it less a
-33% margin of safety. <b>Net-net:</b> price at most two-thirds of current assets minus all liabilities.
-
-### Berkshire Hathaway&#x27;s position
-
-The Verdict tab shows, for any company searched, what Berkshire&#x27;s latest 13F filing reports: the shares, value
+| Enterprising | Price | Under 120% of net tangible assets per share |</p>
+<p><strong>Value:</strong> EPS x (8.5 + 2g) x 4.4 / Aaa bond yield, buy below it less a
+33% margin of safety. <strong>Net-net:</strong> price at most two-thirds of current assets minus all liabilities.</p>
+<h3>Berkshire Hathaway's position</h3>
+<p>The Verdict tab shows, for any company searched, what Berkshire's latest 13F filing reports: the shares, value
 and percent of its portfolio if it holds the stock, whether it trimmed or added in the last
 4 quarters, or when it sold out. It updates when a new 13F is filed (mid-February,
-mid-May, mid-August, mid-November).
-
-### Limits
-
-Figures come from XBRL tags in 10-K filings; companies tag the same line differently, so a test may show
-&quot;not reported&quot;. One-time charges and buyback-driven negative equity can distort single years, which is
+mid-May, mid-August, mid-November).</p>
+<h3>Limits</h3>
+<p>Figures come from XBRL tags in 10-K filings; companies tag the same line differently, so a test may show
+"not reported". One-time charges and buyback-driven negative equity can distort single years, which is
 why most tests look at ten years. A verdict summarizes published rules of thumb; it is not advice to buy
-or sell, and the thresholds can be changed in `config.py`.
-</p></div></section><hr><div class="cap"><p>Sources: <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">SEC EDGAR XBRL APIs</a> (10-K financial statements), Public.com market data and Nasdaq quotes (prices and market value), and <a href="https://fred.stlouisfed.org/">FRED</a> (Fed Z.1 corporate equities, GDP, S&amp;P 500, 10-year Treasury). Charts use the IBM colorblind-safe palette.</p></div><div class="side"><p>Built 2026-12-31 from the dashboard's data: SEC EDGAR 10-K filings, daily prices and FRED. A rule-based reading of Buffett's published principles for learning, not investment advice.</p></div></main><script>
+or sell, and the thresholds can be changed in <code>config.py</code>.</p></div></section><hr><div class="cap"><p>Sources: <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">SEC EDGAR XBRL APIs</a> (10-K financial statements), Public.com market data and Nasdaq quotes (prices and market value), and <a href="https://fred.stlouisfed.org/">FRED</a> (Fed Z.1 corporate equities, GDP, S&amp;P 500, 10-year Treasury). Charts use the IBM colorblind-safe palette.</p></div><div class="side"><p>Built 2026-12-31 from the dashboard's data: SEC EDGAR 10-K filings, daily prices and FRED. A rule-based reading of Buffett's published principles for learning, not investment advice.</p></div></main><script>
 window.__UI_CFG__={title:"Buffett Check",groups:[
   {title:"Company",items:[["Verdict","shield"],["Moat","spark"],["Financial strength","bar"],["Management","users"]]},
   {title:"Valuation Models",items:[["Valuation","dollar"],["Graham view","book"],["Damodaran view","chart"]]},
