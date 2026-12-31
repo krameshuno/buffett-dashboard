@@ -21,7 +21,7 @@
   },
   "dividends": {
     "latest_period": "2026-12-31",
-    "updated_at": "2026-12-31 12:52 UTC"
+    "updated_at": "2026-12-31 13:53 UTC"
   },
   "fundamentals": {
     "latest_period": "2026-12-30",
@@ -29,7 +29,7 @@
   },
   "fundamentals_tags": {
     "latest_period": "00e62e82e4ba",
-    "updated_at": "2026-12-31 12:51 UTC"
+    "updated_at": "2026-12-31 13:51 UTC"
   },
   "market": {
     "latest_period": "2026-12-30",
@@ -37,6 +37,6 @@
   },
   "prices": {
     "latest_period": "2026-12-31",
-    "updated_at": "2026-12-31 12:51 UTC"
+    "updated_at": "2026-12-31 13:52 UTC"
   }
 }
