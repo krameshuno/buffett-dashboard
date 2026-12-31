@@ -617,17 +617,26 @@ with T_MGMT:
         _r = _ds.iloc[0]
         _pays = bool(_r.get("pays_dividend"))
         if _pays:
+            _today = pd.Timestamp.utcnow().strftime("%Y-%m-%d")
+            _ann = float(_r["annualized_dividend"]) if pd.notna(_r.get("annualized_dividend")) else None
+            _price = float(v["price"]) if pd.notna(v.get("price")) and float(v["price"]) > 0 else None
+            _yld = float(_r["yield_pct"]) if pd.notna(_r.get("yield_pct")) else (
+                round(_ann / _price * 100, 2) if (_ann and _price) else None
+            )
+            _ex = str(_r.get("ex_date") or "").strip() if pd.notna(_r.get("ex_date")) else ""
+            _pay = str(_r.get("pay_date") or "").strip() if pd.notna(_r.get("pay_date")) else ""
+            _lp = str(_r.get("last_paid_date") or "").strip() if ("last_paid_date" in _r and pd.notna(_r.get("last_paid_date"))) else ""
+            # Last dividend date = most recent date <= today (never duplicates the next date)
+            _last_dt = _lp or (_pay if _pay and _pay <= _today else (_ex if _ex and _ex <= _today else ""))
+            # Next dividend date = strictly future date (> today), else honestly "Not available"
+            _next_dt = (_pay if _pay and _pay > _today else (_ex if _ex and _ex > _today else ""))
             _dk = st.columns(4)
-            _ann = _r.get("annualized_dividend")
-            _yld = _r.get("yield_pct")
-            _lp = _r.get("last_paid_date") if "last_paid_date" in _r else ""
-            _pay = _r.get("pay_date")
-            _pay_shown = str(_pay) if pd.notna(_pay) and str(_pay).strip() else (str(_lp) if pd.notna(_lp) and str(_lp).strip() else "—")
-            _pay_lbl = "Pay date (last / next)" if str(_r.get("source") or "") == "nasdaq" else "Last dividend date (ex-div)"
-            _dk[0].metric("Annual dividend / share", f"${float(_ann):,.2f}" if pd.notna(_ann) else "—")
-            _dk[1].metric("Dividend yield", f"{float(_yld):.2f}%" if pd.notna(_yld) else "—")
-            _dk[2].metric("Next / latest ex-div date", str(_r.get("ex_date") or "—"))
-            _dk[3].metric(_pay_lbl, _pay_shown)
+            _dk[0].metric("Annual dividend / share", f"${_ann:,.2f}" if _ann is not None else "—")
+            _dk[1].metric("Dividend yield", f"{_yld:.2f}%" if _yld is not None else "—")
+            _dk[2].metric("Last dividend date", _last_dt or "Not available")
+            _dk[3].metric("Next dividend date", _next_dt or "Not available")
+            if str(_r.get("source") or "") == "yahoo":
+                st.caption("Annual dividend and ex-dividend history from Yahoo Finance; yield calculated from the latest share price. Future declared dates appear when published by Nasdaq.")
         else:
             st.caption("This company does not currently pay a dividend.")
     elif _has_sec_div:
@@ -644,7 +653,8 @@ with T_MGMT:
         _dh_yr = _dh.assign(year=pd.to_datetime(_dh["ex_date"]).dt.year).groupby("year", as_index=False)["amount"].sum().sort_values("year")
         d3.bar_chart(_dh_yr["year"].astype(str).tolist(), _dh_yr["amount"].tolist(), dates=False, fmt=",.2f",
                      y_label="Annual dividend per share ($)", height=260, value_label="Dividends / share ($)")
-        _show = _dh.head(12)[["ex_date", "pay_date", "amount", "type"]].rename(
+        _cols_keep = ["ex_date"] + (["pay_date"] if _dh["pay_date"].fillna("").astype(str).str.strip().ne("").any() else []) + ["amount", "type"]
+        _show = _dh.head(12)[_cols_keep].rename(
             columns={"ex_date": "Ex-div date", "pay_date": "Pay date", "amount": "Amount / share ($)", "type": "Type"})
         st.dataframe(_show, hide_index=True, width="stretch")
     elif _has_sec_div:
