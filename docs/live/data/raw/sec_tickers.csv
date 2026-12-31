@@ -931,6 +931,7 @@ AXIN,2057030,Axiom Intelligence Acquisition Corp 1
 AXINR,2057030,Axiom Intelligence Acquisition Corp 1
 AXINU,2057030,Axiom Intelligence Acquisition Corp 1
 AXM,2130999,"Axiom Solutions International, Inc."
+AXMVV,2130999,"Axiom Solutions International, Inc."
 AXNX,1998560,Axonex AI Group Ltd
 AXON,1069183,"AXON ENTERPRISE, INC."
 AXP,4962,AMERICAN EXPRESS CO
@@ -1469,6 +1470,7 @@ BREZR,2095443,Breeze Acquisition Corp. II
 BRFAF,1001085,BROOKFIELD Corp /ON/
 BRFCF,1001085,BROOKFIELD Corp /ON/
 BRFH,1487197,BARFRESH FOOD GROUP INC.
+BRGGF,1867834,Bragg Gaming Group Inc.
 BRIA,2000230,BrilliA Inc
 BRID,14177,BRIDGFORD FOODS CORP
 BRIPF,1406234,Brookfield Infrastructure Partners L.P.
@@ -2223,6 +2225,7 @@ COYA,1835022,"Coya Therapeutics, Inc."
 CP,16875,CANADIAN PACIFIC KANSAS CITY LTD/CN
 CPA,1345105,"Copa Holdings, S.A."
 CPAC,1221029,CEMENTOS PACASMAYO SAA
+CPACY,1221029,CEMENTOS PACASMAYO SAA
 CPAY,1175454,"CORPAY, INC."
 CPB,16732,CAMPBELL'S Co
 CPBI,1979332,"Central Plains Bancshares, Inc."
@@ -2365,6 +2368,7 @@ CSR,798359,CENTERSPACE
 CSRVF,1910903,Scotia Metals Corp.
 CSTAF,1834032,Constellation Acquisition Corp I
 CSTE,1504379,Caesarstone Ltd.
+CSTEQ,1504379,Caesarstone Ltd.
 CSTL,1447362,CASTLE BIOSCIENCES INC
 CSTM,1563411,CONSTELLIUM SE
 CSTUF,1834032,Constellation Acquisition Corp I
@@ -2379,6 +2383,7 @@ CTA-PB,30554,"EIDP, Inc."
 CTAA,2094073,Clearthink 1 Acquisition Corp.
 CTAAR,2094073,Clearthink 1 Acquisition Corp.
 CTAAU,2094073,Clearthink 1 Acquisition Corp.
+CTAB,2164352,ClearThink 2 Acquisition Corp.
 CTAS,723254,CINTAS CORP
 CTATF,2070829,"Contemporary Amperex Technology Co., Limited/ADR"
 CTBI,350852,COMMUNITY TRUST BANCORP INC /KY/
@@ -2692,6 +2697,7 @@ DMII,2040475,Drugs Made In America Acquisition II Corp.
 DMIIR,2040475,Drugs Made In America Acquisition II Corp.
 DMIIU,2040475,Drugs Made In America Acquisition II Corp.
 DMLP,1172358,"DORCHESTER MINERALS, L.P."
+DMNT,1996450,"DMINT, Inc."
 DMO,1478102,Western Asset Mortgage Opportunity Fund Inc.
 DMRA,1800315,"Damora Therapeutics, Inc."
 DMRC,2119322,Digimarc Corp
@@ -2991,6 +2997,7 @@ ELLO,946394,Ellomay Capital Ltd.
 ELMD,1488917,"Electromed, Inc."
 ELMT,2101698,Elmet Group Co.
 ELOG,2013320,Eastern International Ltd.
+ELOS,2086584,Edge Total Intelligence Inc.
 ELOX,1035354,"Eloxx Pharmaceuticals, Inc."
 ELPC,1041792,ENERGY CO OF PARANA
 ELPW,2015691,Elong Power Holding Ltd.
@@ -3047,7 +3054,6 @@ ENBRF,895728,ENBRIDGE INC
 ENBSF,895728,ENBRIDGE INC
 ENDI,1908984,ENDI Corp.
 ENDMF,1524326,Enduro Metals Corp.
-ENDV,1528172,"ENDONOVO THERAPEUTICS, INC."
 ENFFF,895728,ENBRIDGE INC
 ENGN,1980845,enGene Therapeutics Inc.
 ENGNW,1980845,enGene Therapeutics Inc.
@@ -3472,6 +3478,7 @@ FLC,1245648,FLAHERTY & CRUMRINE TOTAL RETURN FUND INC
 FLD,1889123,"Fold Holdings, Inc."
 FLDDW,1889123,"Fold Holdings, Inc."
 FLEX,866374,FLEX LTD.
+FLEXV,866374,FLEX LTD.
 FLG,910073,"FLAGSTAR BANK, NATIONAL ASSOCIATION"
 FLG-PA,910073,"FLAGSTAR BANK, NATIONAL ASSOCIATION"
 FLG-PU,910073,"FLAGSTAR BANK, NATIONAL ASSOCIATION"
@@ -3483,6 +3490,7 @@ FLNA,1069530,"FILANA THERAPEUTICS, INC."
 FLNC,1868941,"Fluence Energy, Inc."
 FLNCF,2065932,Freelancer Ltd
 FLNG,1772253,Flex LNG Ltd.
+FLNK,2166611,Fidelity Chainlink Fund
 FLNT,1460329,"Fluent, Inc."
 FLO,1128928,FLOWERS FOODS INC
 FLOC,2035149,Flowco Holdings Inc.
@@ -3590,6 +3598,7 @@ FOIL,2006960,Londian Wason New Energy Tech Inc.
 FOR,1406587,Forestar Group Inc.
 FORFF,1666175,Fortis Inc.
 FORM,1039399,FORMFACTOR INC
+FORP,2110730,Forest One Network Enterprise Sdn. Bhd.
 FORR,1023313,"FORRESTER RESEARCH, INC."
 FORTY,1045986,FORMULA SYSTEMS (1985) LTD
 FOSL,883569,"Fossil Group, Inc."
@@ -4066,6 +4075,7 @@ GOOGM,1652044,Alphabet Inc.
 GOOGN,1652044,Alphabet Inc.
 GOOS,1690511,Canada Goose Holdings Inc.
 GORO,1515964,Goldgroup Mining Inc.
+GOSC,1858939,Giant Oak Acquisition Corp
 GOSS,1728117,"Gossamer Bio, Inc."
 GOTU,1768259,Gaotu Techedu Inc.
 GOTV,2076148,"FullPAC, Inc."
@@ -4498,6 +4508,7 @@ HTH,1265131,Hilltop Holdings Inc.
 HTHIF,47710,HITACHI LTD
 HTHIY,47710,HITACHI LTD
 HTHT,1483994,H World Group Ltd
+HTI,1928948,High-Trend International Group
 HTLD,799233,HEARTLAND EXPRESS INC
 HTLM,2023153,HomesToLife Ltd
 HTO,766829,H2O AMERICA
@@ -4828,7 +4839,7 @@ IPVVW,2105274,"InterPrivate Investment Partners V, Inc."
 IPW,1830072,iPower Inc.
 IPWR,1507957,Ideal Power Inc.
 IPX,1898601,IPERIONX Ltd
-IPXX,1970622,"USA Rare Earth, Inc."
+IPXX,2128045,Inflection Point Mach X Bleichroeder Corp.
 IPXXU,2128045,Inflection Point Mach X Bleichroeder Corp.
 IPXXW,2128045,Inflection Point Mach X Bleichroeder Corp.
 IQ,1722608,"iQIYI, Inc."
@@ -5074,6 +5085,7 @@ KBON,2088749,Karbon Capital Partners Corp.
 KBONU,2088749,Karbon Capital Partners Corp.
 KBONW,2088749,Karbon Capital Partners Corp.
 KBR,1357615,"KBR, INC."
+KBR-WI,1357615,"KBR, INC."
 KBSR,1482430,"KBS Real Estate Investment Trust III, Inc."
 KBSX,2014254,FST Corp.
 KC,1795589,Kingsoft Cloud Holdings Ltd
@@ -5579,6 +5591,7 @@ LVLU,1780201,"Lulu's Fashion Lounge Holdings, Inc."
 LVO,1491419,"LiveOne, Inc."
 LVS,1300514,LAS VEGAS SANDS CORP
 LVWR,1898795,"LiveWire Group, Inc."
+LVWRQ,1898795,"LiveWire Group, Inc."
 LVWWQ,1898795,"LiveWire Group, Inc."
 LW,1679273,"Lamb Weston Holdings, Inc."
 LWAC,2061379,LightWave Acquisition Corp.
@@ -6152,6 +6165,7 @@ MWG,1941500,Multi Ways Holdings Ltd
 MWH,2065636,"SOLV Energy, Inc."
 MWYN,2030522,"Marwynn Holdings, Inc."
 MX,1325702,MAGNACHIP SEMICONDUCTOR Corp
+MXAI,2160391,Madara AI & Frontier Technologies Fund
 MXC,66418,MEXCO ENERGY CORP
 MXCT,1287098,"MAXCYTE, INC."
 MXE,863900,MEXICO EQUITY & INCOME FUND INC
@@ -6893,7 +6907,6 @@ ORNJY,2093314,OranjeBTC S.A. Educacao E Investmentimento/ADR
 ORRCF,1390352,OROCO RESOURCE CORP
 ORRF,826154,ORRSTOWN FINANCIAL SERVICES INC
 ORXCF,1070304,ORIX CORP
-OSAC,2155556,Orange Street Acquisition Corp
 OSBC,357173,OLD SECOND BANCORP INC
 OSBK,1076691,OCONEE FINANCIAL CORP
 OSCR,1568651,"Oscar Health, Inc."
@@ -6929,7 +6942,6 @@ OTLK,1649989,"Outlook Therapeutics, Inc."
 OTLY,1843586,Oatly Group AB
 OTTR,1466593,Otter Tail Corp
 OUNZ,1546652,VanEck Merk Gold ETF
-OURA,2133022,Oura Inc.
 OUST,1816581,"Ouster, Inc."
 OUT,1579877,OUTFRONT Media Inc.
 OVBC,894671,OHIO VALLEY BANC CORP
@@ -7177,7 +7189,6 @@ PH,76334,Parker-Hannifin Corp
 PHAR,1828316,Pharming Group N.V.
 PHAT,1783183,"Phathom Pharmaceuticals, Inc."
 PHCAF,2145424,Phoenix Metals Corp.
-PHD,1305767,"Pioneer Floating Rate Fund, Inc."
 PHG,313216,KONINKLIJKE PHILIPS NV
 PHI,78150,PLDT Inc.
 PHIN,1968915,PHINIA INC.
@@ -8266,7 +8277,7 @@ SGIHY,2027330,"Sugi Holdings Co., Ltd./ADR"
 SGIPF,2027330,"Sugi Holdings Co., Ltd./ADR"
 SGLA,1433551,Sino Green Land Corp.
 SGLD,1467093,Scorpio Gold Corp
-SGLY,1422892,Singularity Future Technology Ltd.
+SGLY,1422892,Compower Ltd.
 SGMIY,2155709,SG Micro Corp/ADR
 SGML,1848309,Sigma Lithium Corp
 SGMT,1400118,Sagimet Biosciences Inc.
@@ -8415,7 +8426,6 @@ SLMT,1939965,Solmate Infrastructure PLC
 SLN,1479615,Silence Therapeutics plc
 SLNCF,1479615,Silence Therapeutics plc
 SLND,1883814,"Southland Holdings, Inc."
-SLND-WT,1883814,"Southland Holdings, Inc."
 SLNG,1043186,"Stabilis Solutions, Inc."
 SLNH,64463,"Soluna Holdings, Inc"
 SLNHP,64463,"Soluna Holdings, Inc"
@@ -8640,7 +8650,6 @@ SR,1126956,SPIRE INC
 SRAD,1836470,Sportradar Group AG
 SRAIF,2134599,Stadler Rail AG/ADR
 SRALY,2134599,Stadler Rail AG/ADR
-SRAV,2006028,Source Agriventures Inc.
 SRBEF,2075141,VusionGroup
 SRBK,1951276,"SR Bancorp, Inc."
 SRCE,34782,1ST SOURCE CORP
@@ -9394,6 +9403,7 @@ TYOYY,354516,TAIYO YUDEN CO LTD /ADR/
 TYRA,1863127,"Tyra Biosciences, Inc."
 TYTMF,1447101,Tokyo Tatemono Co Ltd
 TZIC,2101664,"Trinzic, Inc."
+TZIC-WI,2101664,"Trinzic, Inc."
 TZOO,1133311,TRAVELZOO
 U,1810806,Unity Software Inc.
 UA,1336917,"Under Armour, Inc."
@@ -9477,6 +9487,7 @@ UNCJY,2153327,Unicaja Banco S.A/ADR
 UNCY,1766140,"Unicycive Therapeutics, Inc."
 UNF,717954,UNIFIRST CORP
 UNFI,1020859,UNITED NATURAL FOODS INC
+UNFYF,2086584,Edge Total Intelligence Inc.
 UNG,1376227,"United States Natural Gas Fund, LP"
 UNH,731766,UNITEDHEALTH GROUP INC
 UNIC,2155226,Unlimited Unicorn Opportunities Fund I
